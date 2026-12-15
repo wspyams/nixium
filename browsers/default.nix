@@ -1,0 +1,17 @@
+{ lib }:
+let
+  files = lib.filterAttrs (name: _: name != "default.nix" && lib.hasSuffix ".nix" name) (
+    builtins.readDir ./.
+  );
+in
+lib.mapAttrs' (
+  file: _:
+  lib.nameValuePair (lib.removeSuffix ".nix" file) (
+    {
+      linuxOnly = false;
+      userExtensions = true;
+      flagsArgument = "commandLineArgs";
+    }
+    // import (./. + "/${file}")
+  )
+) files
