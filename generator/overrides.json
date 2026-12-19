@@ -1,0 +1,457 @@
+{
+  "localState": [
+    "background_mode.enabled",
+    "brave.ens.offchain_resolve_method",
+    "brave.ens.resolve_method",
+    "brave.local_ai.on_device_speech_model_enabled",
+    "brave.shields.adblock_only_mode_enabled",
+    "brave.shields.fb_embed_default",
+    "brave.shields.linkedin_embed_default",
+    "brave.shields.twitter_embed_default",
+    "brave.sns.resolve_method",
+    "brave.tabs.compact_horizontal_tabs",
+    "brave.unstoppable_domains.resolve_method",
+    "browser.hovercard.image_previews_enabled",
+    "browser.hovercard.memory_usage_enabled",
+    "dns_over_https.automatic_mode_fallback_to_doh",
+    "dns_over_https.mode",
+    "dns_over_https.templates",
+    "glic.hotkey_global_scope_enabled",
+    "glic.launcher_enabled",
+    "hardware_acceleration_mode.enabled",
+    "helium.browser.default_browser_infobar_rejected",
+    "helium.browser.ui_density",
+    "helium.crash_reporting.mode",
+    "helium.protected_content_enabled",
+    "helium.widevine_consent",
+    "intl.app_locale",
+    "omnibox_everywhere.background_mode",
+    "omnibox_everywhere.enabled",
+    "omnibox_everywhere.hotkey",
+    "omnibox_everywhere.launch_on_startup",
+    "performance_tuning.battery_saver_mode.state",
+    "performance_tuning.discard_ring_treatment.enabled",
+    "performance_tuning.high_efficiency_mode.aggressiveness",
+    "performance_tuning.high_efficiency_mode.state",
+    "performance_tuning.high_efficiency_mode.time_before_discard_in_minutes",
+    "performance_tuning.intervention_notification.enabled",
+    "proxy",
+    "proxy_override_rules",
+    "settings.a11y.overscroll_history_navigation",
+    "settings.toast.alert_level",
+    "tor.bridges"
+  ],
+  "extra": {
+    "helium": {
+      "helium.browser.custom_accelerators": "object",
+      "helium.completed_onboarding": "boolean",
+      "helium.containers.list": "list",
+      "helium.containers.new_tab_target": "object",
+      "helium.services.disable_schema_alerts": "boolean",
+      "helium.browser.default_browser_infobar_rejected": "boolean",
+      "helium.crash_reporting.mode": "number",
+      "helium.widevine_consent": "boolean"
+    }
+  },
+  "disabledFlags": {
+    "chromium": [
+      "GOOGLE_CHROME_BRANDING"
+    ],
+    "ungoogled-chromium": [
+      "GOOGLE_CHROME_BRANDING"
+    ],
+    "brave": [
+      "GOOGLE_CHROME_BRANDING"
+    ],
+    "brave-origin": [
+      "GOOGLE_CHROME_BRANDING"
+    ],
+    "helium": [
+      "GOOGLE_CHROME_BRANDING"
+    ],
+    "microsoft-edge": [
+      "GOOGLE_CHROME_BRANDING"
+    ],
+    "google-chrome": [
+      "CHROMIUM_BRANDING"
+    ],
+    "google-chrome-beta": [
+      "CHROMIUM_BRANDING"
+    ],
+    "google-chrome-dev": [
+      "CHROMIUM_BRANDING"
+    ]
+  },
+  "names": {
+    "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kCompose)": "optimization_guide.compose_setting_state",
+    "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kContextualCueing)": "optimization_guide.contextual_cueing_setting_state",
+    "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kPasswordChangeSubmission)": "optimization_guide.password_change_submission_setting_state",
+    "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kWallpaperSearch)": "optimization_guide.wallpaper_search_setting_state"
+  },
+  "types": {
+    "autofill.autofill_ai.opt_in_status": "object",
+    "translate_allowlists": "object",
+    "translate_site_blocklist_with_time": "object"
+  },
+  "values": {
+    "bookmark_bar.visibility_state": {
+      "always": 0,
+      "new-tab": 1,
+      "never": 2
+    },
+    "session.restore_on_startup": {
+      "last-session": 1,
+      "urls": 4,
+      "new-tab": 5,
+      "last-session-and-urls": 6
+    },
+    "profile.cookie_controls_mode": {
+      "off": 0,
+      "block": 1,
+      "block-in-incognito": 2
+    },
+    "net.network_prediction_options": {
+      "standard": 0,
+      "off": 2,
+      "extended": 3
+    },
+    "performance_tuning.high_efficiency_mode.state": {
+      "off": 0,
+      "on": 2
+    },
+    "performance_tuning.high_efficiency_mode.aggressiveness": {
+      "moderate": 0,
+      "balanced": 1,
+      "maximum": 2
+    },
+    "performance_tuning.battery_saver_mode.state": {
+      "off": 0,
+      "low-battery": 1,
+      "on-battery": 2,
+      "always": 3
+    },
+    "extensions.theme.system_theme": {
+      "default": 0,
+      "gtk": 1,
+      "qt": 2
+    },
+    "settings.a11y.requested_page_colors": {
+      "system": 0,
+      "off": 1,
+      "dusk": 2,
+      "desert": 3,
+      "night-sky": 4,
+      "aquatic": 5,
+      "white": 6
+    },
+    "settings.toast.alert_level": {
+      "all": 0,
+      "actionable": 1
+    },
+    "browser.clear_data.time_period": {
+      "last-hour": 0,
+      "last-day": 1,
+      "last-week": 2,
+      "last-4-weeks": 3,
+      "all-time": 4,
+      "older-than-30-days": 5,
+      "last-15-minutes": 6
+    },
+    "cpu_performance_tier_override": {
+      "default": -1,
+      "unknown": 0,
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "ultra": 4
+    },
+    "safebrowsing.bundle": {
+      "standard": 0,
+      "enhanced": 1
+    },
+    "profile.default_content_setting_values.protected_media_identifier": {
+      "default": 0,
+      "allow": 1,
+      "block": 2,
+      "ask": 3
+    },
+    "omnibox_everywhere.show_shortcuts": {
+      "default": 0,
+      "off": 1,
+      "on": 2
+    },
+    "contextual_search.drive_consent_state": {
+      "not-ready": 0,
+      "restricted": 1,
+      "consent": 2,
+      "no-consent": 3
+    },
+    "glic.assistant_selection": {
+      "auto": 0,
+      "consumer": 1,
+      "enterprise": 2
+    },
+    "browser.gemini_settings": {
+      "on": 0,
+      "off": 1
+    },
+    "contextual_cueing.chrome_suggestions_settings": {
+      "on": 0,
+      "off": 1
+    },
+    "contextual_tasks.smart_tab_sharing_settings": {
+      "on": 0,
+      "off": 1
+    },
+    "autofill.personal_context.find_and_fill_with_gemini_settings": {
+      "allow": 0,
+      "allow-without-logging": 1,
+      "off": 2
+    },
+    "incognito.mode_availability": {
+      "on": 0,
+      "off": 1,
+      "forced": 2
+    },
+    "helium.browser.layout": {
+      "classic": 0,
+      "compact": 1,
+      "vertical": 2,
+      "dynamic": 3
+    },
+    "helium.browser.ui_density": {
+      "default": 0,
+      "spacious": 1
+    },
+    "helium.crash_reporting.mode": {
+      "off": -1,
+      "ask": 0,
+      "automatic": 1
+    },
+    "brave.tabs.hover_mode": {
+      "tooltip": 0,
+      "card": 1,
+      "card-with-preview": 2
+    },
+    "brave.tabs.min_width_mode": {
+      "default": 0,
+      "minimum": 1,
+      "medium": 2,
+      "large": 3,
+      "full": 4
+    },
+    "brave.sidebar.sidebar_show_option": {
+      "always": 0,
+      "on-hover": 1,
+      "never": 3
+    },
+    "brave.new_tab_page.shows_options": {
+      "dashboard": 0,
+      "homepage": 1,
+      "blank": 2
+    },
+    "brave.request_otr.request_otr_action_option": {
+      "ask": 0,
+      "always": 1,
+      "never": 2
+    },
+    "brave.wallet.transaction_simulation_opt_in_status": {
+      "unset": 1,
+      "on": 2,
+      "off": 3
+    },
+    "brave.ens.offchain_resolve_method": {
+      "ask": 0,
+      "off": 1,
+      "on": 2
+    },
+    "optimization_guide.compose_setting_state": {
+      "default": 0,
+      "on": 1,
+      "off": 2
+    },
+    "optimization_guide.contextual_cueing_setting_state": {
+      "default": 0,
+      "on": 1,
+      "off": 2
+    },
+    "optimization_guide.password_change_submission_setting_state": {
+      "default": 0,
+      "on": 1,
+      "off": 2
+    },
+    "optimization_guide.wallpaper_search_setting_state": {
+      "default": 0,
+      "on": 1,
+      "off": 2
+    },
+    "optimization_guide.model_execution.autofill_prediction_improvements_enterprise_policy_allowed": {
+      "allow": 0,
+      "allow-without-logging": 1,
+      "off": 2
+    },
+    "optimization_guide.model_execution.compose_enterprise_policy_allowed": {
+      "allow": 0,
+      "allow-without-logging": 1,
+      "off": 2
+    },
+    "optimization_guide.model_execution.history_search_enterprise_policy_allowed": {
+      "allow": 0,
+      "allow-without-logging": 1,
+      "off": 2
+    },
+    "optimization_guide.model_execution.tab_compare_settings_enterprise_policy": {
+      "allow": 0,
+      "allow-without-logging": 1,
+      "off": 2
+    },
+    "optimization_guide.model_execution.wallpaper_search_enterprise_policy_allowed": {
+      "allow": 0,
+      "allow-without-logging": 1,
+      "off": 2
+    },
+    "brave.ens.resolve_method": {
+      "ask": 0,
+      "off": 1,
+      "on": 3
+    },
+    "brave.sns.resolve_method": {
+      "ask": 0,
+      "off": 1,
+      "on": 3
+    },
+    "brave.unstoppable_domains.resolve_method": {
+      "ask": 0,
+      "off": 1,
+      "on": 3
+    },
+    "brave.wallet.default_wallet2": {
+      "none": 1,
+      "prefer-extension": 3,
+      "brave": 4
+    },
+    "brave.wallet.default_solana_wallet": {
+      "none": 1,
+      "prefer-extension": 3,
+      "brave": 4
+    },
+    "brave.wallet.default_cardano_wallet": {
+      "none": 1,
+      "prefer-extension": 3,
+      "brave": 4
+    },
+    "RestoreOnStartup": {
+      "new-tab": 5
+    },
+    "ChromeVariations": {
+      "on": 0,
+      "critical-fixes": 1,
+      "off": 2
+    },
+    "DefaultCookiesSetting": {
+      "allow": 1,
+      "block": 2
+    },
+    "SafeBrowsingProtectionLevel": {
+      "none": 0
+    },
+    "DefaultBraveFingerprintingV2Setting": {
+      "off": 1,
+      "standard": 3
+    },
+    "DownloadRestrictions": {
+      "default": 0,
+      "block-dangerous": 1,
+      "block-potentially-dangerous": 2,
+      "block-all": 3,
+      "block-malicious": 4
+    },
+    "DeveloperToolsAvailability": {
+      "block-for-forced-extensions": 0
+    },
+    "ComponentUpdatesMode": {
+      "all": 0,
+      "critical-only": 1,
+      "none": 2
+    },
+    "ConfigureNTPFeedTabVisibility": {
+      "both": 0,
+      "work": 1,
+      "discover": 2
+    },
+    "FeatureFlagOverridesControl": {
+      "off": 0,
+      "on": 1,
+      "command-line": 2
+    },
+    "AutoImportAtFirstRun": {
+      "off": 4,
+      "default-browser": 0,
+      "internet-explorer": 1,
+      "google-chrome": 2,
+      "safari": 3,
+      "mozilla-firefox": 5
+    },
+    "SearchInSidebarEnabled": {
+      "on": 0,
+      "off-in-kids-mode": 1,
+      "off": 2
+    },
+    "vivaldi.bookmarks.bar.display": {
+      "icon-except-folders": 3
+    },
+    "vivaldi.calendar.status.button_style": {
+      "image-and-text": 2
+    },
+    "vivaldi.clock.button_style": {
+      "image-and-text": 2
+    },
+    "vivaldi.mail.status.button_style": {
+      "image-and-text": 2
+    },
+    "vivaldi.mail.compose_format": {
+      "rich-text": 0,
+      "plain-text": 1
+    },
+    "vivaldi.mail.preferred_rendering": {
+      "plain-text": 1
+    },
+    "vivaldi.tabs.activation.on_clone": {
+      "right-of-current": 0,
+      "last": 1
+    },
+    "vivaldi.tabs.new_page.link": {
+      "start-page": 0,
+      "blank-page": 2
+    },
+    "vivaldi.tabs.new_placement": {
+      "right-of-current": 0,
+      "directly-right-of-current": 1,
+      "last": 2,
+      "stack-with-related": 3
+    },
+    "vivaldi.webpages.capture.capture_mode": {
+      "full-page": 0
+    },
+    "NewTabPageAllowedBackgroundTypes": {
+      "no-image-of-the-day": 1,
+      "no-custom-image": 2,
+      "none": 3
+    },
+    "ChromeSuggestionsSettings": {
+      "on": 0,
+      "off": 1
+    },
+    "CpuPerformanceTierOverride": {
+      "unknown": 0,
+      "low": 1,
+      "mid": 2,
+      "high": 3,
+      "ultra": 4
+    },
+    "EnableProxyOverrideRulesForAllUsers": {
+      "off": 0,
+      "on": 1
+    }
+  }
+}
