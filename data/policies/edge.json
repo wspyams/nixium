@@ -1,0 +1,2803 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "policies": {
+    "AADWebSiteSSOUsingThisProfileEnabled": {
+      "type": "boolean"
+    },
+    "AIGenThemesEnabled": {
+      "type": "boolean"
+    },
+    "AccessControlAllowMethodsInCORSPreflightSpecConformant": {
+      "type": "boolean"
+    },
+    "AccessibilityImageLabelsEnabled": {
+      "type": "boolean"
+    },
+    "AdditionalDnsQueryTypesEnabled": {
+      "type": "boolean"
+    },
+    "AdditionalSearchBoxEnabled": {
+      "type": "boolean"
+    },
+    "AddressBarClipboardSuggestEnabled": {
+      "type": "boolean"
+    },
+    "AddressBarEditingEnabled": {
+      "type": "boolean"
+    },
+    "AddressBarTrendingSuggestEnabled": {
+      "type": "boolean"
+    },
+    "AddressBarWorkSearchResultsEnabled": {
+      "type": "boolean"
+    },
+    "AdsSettingForIntrusiveAdsSites": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "AdsTransparencyEnabled": {
+      "type": "boolean"
+    },
+    "AllHttpAuthSchemesAllowedForOrigins": {
+      "type": "strings"
+    },
+    "AllHttpAuthSchemesAllowedForProxies": {
+      "type": "strings"
+    },
+    "AllowBackForwardCacheForCacheControlNoStorePageEnabled": {
+      "type": "boolean"
+    },
+    "AllowCrossOriginAuthPrompt": {
+      "type": "boolean"
+    },
+    "AllowDeletingBrowserHistory": {
+      "type": "boolean"
+    },
+    "AllowFileSelectionDialogs": {
+      "type": "boolean"
+    },
+    "AllowSocketPoolSizeRandomizationForProxies": {
+      "type": "boolean"
+    },
+    "AllowSurfGame": {
+      "type": "boolean"
+    },
+    "AllowTrackingForUrls": {
+      "type": "strings"
+    },
+    "AllowWebAuthnWithBrokenTlsCerts": {
+      "type": "boolean"
+    },
+    "AllowedDomainsForApps": {
+      "type": "string"
+    },
+    "AlternateErrorPagesEnabled": {
+      "type": "boolean"
+    },
+    "AlwaysOpenPdfExternally": {
+      "type": "boolean"
+    },
+    "AmbientAuthenticationInPrivateModesEnabled": {
+      "names": {
+        "all": 3,
+        "guest-and-regular": 2,
+        "in-private-and-regular": 1,
+        "regular-only": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "AskBeforeCloseEnabled": {
+      "type": "boolean"
+    },
+    "AudioCaptureAllowed": {
+      "type": "boolean"
+    },
+    "AudioCaptureAllowedUrls": {
+      "type": "strings"
+    },
+    "AudioSandboxEnabled": {
+      "type": "boolean"
+    },
+    "AuthNegotiateDelegateAllowlist": {
+      "type": "string"
+    },
+    "AuthNegotiateDelegateByKdcPolicy": {
+      "type": "boolean"
+    },
+    "AuthSchemes": {
+      "type": "string"
+    },
+    "AuthServerAllowlist": {
+      "type": "string"
+    },
+    "AutoDiscardSleepingTabsEnabled": {
+      "type": "boolean"
+    },
+    "AutoImportAtFirstRun": {
+      "names": {
+        "default-browser": 0,
+        "google-chrome": 2,
+        "internet-explorer": 1,
+        "mozilla-firefox": 5,
+        "off": 4,
+        "safari": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        },
+        {
+          "caption": "",
+          "value": 5
+        }
+      ]
+    },
+    "AutoLaunchProtocolsComponentEnabled": {
+      "type": "boolean"
+    },
+    "AutoLaunchProtocolsFromOrigins": {
+      "type": "any"
+    },
+    "AutoOpenAllowedForURLs": {
+      "type": "strings"
+    },
+    "AutoOpenFileTypes": {
+      "type": "strings"
+    },
+    "AutoSelectCertificateForUrls": {
+      "type": "strings"
+    },
+    "AutofillMembershipsEnabled": {
+      "type": "boolean"
+    },
+    "AutofillSettings": {
+      "type": "any"
+    },
+    "AutomaticDownloadsAllowedForUrls": {
+      "type": "strings"
+    },
+    "AutomaticDownloadsBlockedForUrls": {
+      "type": "strings"
+    },
+    "AutomaticFullscreenAllowedForUrls": {
+      "type": "strings"
+    },
+    "AutomaticFullscreenBlockedForUrls": {
+      "type": "strings"
+    },
+    "AutomaticProfileSwitchingSiteList": {
+      "type": "any"
+    },
+    "AutoplayAllowed": {
+      "type": "boolean"
+    },
+    "AutoplayAllowlist": {
+      "type": "strings"
+    },
+    "BasicAuthOverHttpEnabled": {
+      "type": "boolean"
+    },
+    "BingAdsSuppression": {
+      "type": "boolean"
+    },
+    "BlockExternalExtensions": {
+      "type": "boolean"
+    },
+    "BlockThirdPartyCookies": {
+      "type": "boolean"
+    },
+    "BlueprintGWAAvailability": {
+      "names": {
+        "available": 1,
+        "unavailable": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "BrowserAddProfileEnabled": {
+      "type": "boolean"
+    },
+    "BrowserGuestModeEnabled": {
+      "type": "boolean"
+    },
+    "BrowserGuestModeEnforced": {
+      "type": "boolean"
+    },
+    "BrowserNetworkTimeQueriesEnabled": {
+      "type": "boolean"
+    },
+    "BrowserSignin": {
+      "names": {
+        "force": 2,
+        "off": 0,
+        "on": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "BrowsingDataLifetime": {
+      "type": "any"
+    },
+    "BuiltInAIAPIsEnabled": {
+      "type": "boolean"
+    },
+    "BuiltInDnsClientEnabled": {
+      "type": "boolean"
+    },
+    "CACertificateManagementAllowed": {
+      "names": {
+        "all": 0,
+        "none": 2,
+        "user-only": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "CACertificates": {
+      "type": "strings"
+    },
+    "CACertificatesWithConstraints": {
+      "type": "any"
+    },
+    "CADistrustedCertificates": {
+      "type": "strings"
+    },
+    "CAHintCertificates": {
+      "type": "strings"
+    },
+    "CAPlatformIntegrationEnabled": {
+      "type": "boolean"
+    },
+    "CORSNonWildcardRequestHeadersSupport": {
+      "type": "boolean"
+    },
+    "CertificateTransparencyEnforcementDisabledForCas": {
+      "type": "strings"
+    },
+    "CertificateTransparencyEnforcementDisabledForUrls": {
+      "type": "strings"
+    },
+    "ClearBrowsingDataOnExit": {
+      "type": "boolean"
+    },
+    "ClearCachedImagesAndFilesOnExit": {
+      "type": "boolean"
+    },
+    "ClipboardAllowedForUrls": {
+      "type": "strings"
+    },
+    "ClipboardBlockedForUrls": {
+      "type": "strings"
+    },
+    "CloudManagementEnrollmentToken": {
+      "type": "string"
+    },
+    "CommandLineFlagSecurityWarningsEnabled": {
+      "type": "boolean"
+    },
+    "ComponentUpdatesEnabled": {
+      "type": "boolean"
+    },
+    "ComponentUpdatesMode": {
+      "names": {
+        "all": 0,
+        "critical-only": 1,
+        "none": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "ComposeInlineEnabled": {
+      "type": "boolean"
+    },
+    "CompressionDictionaryTransportEnabled": {
+      "type": "boolean"
+    },
+    "ConfigureDoNotTrack": {
+      "type": "boolean"
+    },
+    "ConfigureFriendlyURLFormat": {
+      "names": {
+        "plain-text": 1,
+        "titled-hyperlink": 3,
+        "web-preview": 4
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        }
+      ]
+    },
+    "ConfigureNTPFeedTabVisibility": {
+      "names": {
+        "both": 0,
+        "discover": 2,
+        "work": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "ConfigureOnlineTextToSpeech": {
+      "type": "boolean"
+    },
+    "ConfigureShare": {
+      "names": {
+        "allow": 0,
+        "block": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "ControlDefaultStateOfAllowExtensionFromOtherStoresSettingEnabled": {
+      "type": "boolean"
+    },
+    "CookiesAllowedForUrls": {
+      "type": "strings"
+    },
+    "CookiesBlockedForUrls": {
+      "type": "strings"
+    },
+    "CookiesSessionOnlyForUrls": {
+      "type": "strings"
+    },
+    "CopilotAddressBarSuggestionsEnabled": {
+      "type": "boolean"
+    },
+    "CopilotBrowserUseAllowList": {
+      "type": "strings"
+    },
+    "CopilotBrowserUseBlockList": {
+      "type": "strings"
+    },
+    "CopilotCoworkToolActionsEnabled": {
+      "type": "boolean"
+    },
+    "CopilotNewTabPageEnabled": {
+      "type": "boolean"
+    },
+    "CopilotPageContext": {
+      "type": "boolean"
+    },
+    "CpuPerformanceTierOverride": {
+      "names": {
+        "high": 3,
+        "low": 1,
+        "mid": 2,
+        "ultra": 4,
+        "unknown": 0
+      },
+      "type": "integer"
+    },
+    "CreatePasskeysInICloudKeychain": {
+      "type": "boolean"
+    },
+    "CustomHelpLink": {
+      "type": "string"
+    },
+    "DNSInterceptionChecksEnabled": {
+      "type": "boolean"
+    },
+    "DataURLWhitespacePreservationEnabled": {
+      "type": "boolean"
+    },
+    "DataUrlInSvgUseEnabled": {
+      "type": "boolean"
+    },
+    "DataUrlInWebWorkerOpaqueOriginEnabled": {
+      "type": "boolean"
+    },
+    "DefaultAutomaticDownloadsSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultBrowserSettingEnabled": {
+      "type": "boolean"
+    },
+    "DefaultClipboardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultCookiesSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2,
+        "session-only": 4
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 4
+        }
+      ]
+    },
+    "DefaultDownloadDirectory": {
+      "type": "string"
+    },
+    "DefaultFileSystemReadGuardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultFileSystemWriteGuardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultGeolocationSetting": {
+      "names": {
+        "allow": 1,
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultIdleDetectionSetting": {
+      "names": {
+        "allow": 1,
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultImagesSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultInsecureContentSetting": {
+      "names": {
+        "allow-exceptions": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultJavaScriptJitSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultJavaScriptOptimizerSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultJavaScriptSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultLocalFontsSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultNotificationsSetting": {
+      "names": {
+        "allow": 1,
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultPopupsSetting": {
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultPrinterSelection": {
+      "type": "string"
+    },
+    "DefaultSearchProviderContextMenuAccessAllowed": {
+      "type": "boolean"
+    },
+    "DefaultSearchProviderEnabled": {
+      "type": "boolean"
+    },
+    "DefaultSearchProviderEncodings": {
+      "type": "strings"
+    },
+    "DefaultSearchProviderImageURL": {
+      "type": "string"
+    },
+    "DefaultSearchProviderImageURLPostParams": {
+      "type": "string"
+    },
+    "DefaultSearchProviderKeyword": {
+      "type": "string"
+    },
+    "DefaultSearchProviderName": {
+      "type": "string"
+    },
+    "DefaultSearchProviderSearchURL": {
+      "type": "string"
+    },
+    "DefaultSearchProviderSuggestURL": {
+      "type": "string"
+    },
+    "DefaultSensorsSetting": {
+      "names": {
+        "allow": 1,
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultSerialGuardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultShareAdditionalOSRegionSetting": {
+      "names": {
+        "always": 1,
+        "limited": 0,
+        "never": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultWebBluetoothGuardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultWebHidGuardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultWebUsbGuardSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultWindowManagementSetting": {
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "DefinePreferredLanguages": {
+      "type": "string"
+    },
+    "DeletingUndecryptablePasswordsEnabled": {
+      "type": "boolean"
+    },
+    "DeveloperToolsAvailability": {
+      "names": {
+        "allow": 1,
+        "block": 2,
+        "block-for-forced-extensions": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "DeveloperToolsAvailabilityAllowlist": {
+      "type": "strings"
+    },
+    "DeveloperToolsAvailabilityBlocklist": {
+      "type": "strings"
+    },
+    "DiagnosticData": {
+      "names": {
+        "off": 0,
+        "optional-data": 2,
+        "required-data": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "Disable3DAPIs": {
+      "type": "boolean"
+    },
+    "DisableAuthNegotiateCnameLookup": {
+      "type": "boolean"
+    },
+    "DisableScreenshots": {
+      "type": "boolean"
+    },
+    "DiskCacheDir": {
+      "type": "string"
+    },
+    "DiskCacheSize": {
+      "type": "integer"
+    },
+    "DnsOverHttpsMode": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "automatic"
+        },
+        {
+          "caption": "",
+          "value": "off"
+        },
+        {
+          "caption": "",
+          "value": "secure"
+        }
+      ]
+    },
+    "DnsOverHttpsTemplates": {
+      "type": "string"
+    },
+    "DoNotSilentlyBlockProtocolsFromOrigins": {
+      "type": "any"
+    },
+    "DoubleClickCloseTabEnabled": {
+      "type": "boolean"
+    },
+    "DownloadDirectory": {
+      "type": "string"
+    },
+    "DownloadRestrictions": {
+      "names": {
+        "block-all": 3,
+        "block-dangerous": 1,
+        "block-malicious": 4,
+        "block-potentially-dangerous": 2,
+        "default": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        }
+      ]
+    },
+    "EdgeAssetDeliveryServiceEnabled": {
+      "type": "boolean"
+    },
+    "EdgeAutofillMlEnabled": {
+      "type": "boolean"
+    },
+    "EdgeDisableDialProtocolForCastDiscovery": {
+      "type": "boolean"
+    },
+    "EdgeEDropEnabled": {
+      "type": "boolean"
+    },
+    "EdgeEntraCopilotPageContext": {
+      "type": "boolean"
+    },
+    "EdgeHistoryAISearchEnabled": {
+      "type": "boolean"
+    },
+    "EdgeManagementExtensionsFeedbackEnabled": {
+      "type": "boolean"
+    },
+    "EdgeManagementPolicyOverridesPlatformPolicy": {
+      "type": "boolean"
+    },
+    "EdgeManagementUserPolicyOverridesCloudMachinePolicy": {
+      "type": "boolean"
+    },
+    "EdgeOpenExternalLinksWithAppSpecifiedProfile": {
+      "type": "boolean"
+    },
+    "EdgeOpenExternalLinksWithPrimaryWorkProfileEnabled": {
+      "type": "boolean"
+    },
+    "EdgeOpenInSidebarEnabled": {
+      "type": "boolean"
+    },
+    "EdgeReadingModeServiceBasedExtractionEnabled": {
+      "type": "boolean"
+    },
+    "EdgeShoppingAssistantEnabled": {
+      "type": "boolean"
+    },
+    "EdgeSidebarAppUrlHostAllowList": {
+      "type": "strings"
+    },
+    "EdgeSidebarAppUrlHostBlockList": {
+      "type": "strings"
+    },
+    "EdgeSidebarAppUrlHostForceList": {
+      "type": "strings"
+    },
+    "EdgeSidebarCustomizeEnabled": {
+      "type": "boolean"
+    },
+    "EdgeWorkspacesEnabled": {
+      "type": "boolean"
+    },
+    "EditFavoritesEnabled": {
+      "type": "boolean"
+    },
+    "EditProfileEnabled": {
+      "type": "boolean"
+    },
+    "EfficiencyMode": {
+      "names": {
+        "active-when-unplugged": 2,
+        "active-when-unplugged-battery-low": 3,
+        "always-active": 0,
+        "balanced-savings": 4,
+        "maximum-savings": 5,
+        "never-active": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        },
+        {
+          "caption": "",
+          "value": 5
+        }
+      ]
+    },
+    "EfficiencyModeEnabled": {
+      "type": "boolean"
+    },
+    "EfficiencyModeOnPowerEnabled": {
+      "type": "boolean"
+    },
+    "EnableAuthNegotiatePort": {
+      "type": "boolean"
+    },
+    "EnableMediaRouter": {
+      "type": "boolean"
+    },
+    "EnableOnlineRevocationChecks": {
+      "type": "boolean"
+    },
+    "EnableProxyOverrideRulesForAllUsers": {
+      "names": {
+        "off": 0,
+        "on": 1
+      },
+      "type": "integer"
+    },
+    "EnableUnsafeSwiftShader": {
+      "type": "boolean"
+    },
+    "EncryptedClientHelloEnabled": {
+      "type": "boolean"
+    },
+    "EnhanceSecurityMode": {
+      "names": {
+        "balanced": 1,
+        "basic": 3,
+        "standard": 0,
+        "strict": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "EnhanceSecurityModeBypassListDomains": {
+      "type": "strings"
+    },
+    "EnhanceSecurityModeEnforceListDomains": {
+      "type": "strings"
+    },
+    "EnhanceSecurityModeIndicatorUIEnabled": {
+      "type": "boolean"
+    },
+    "EnterpriseHardwarePlatformAPIEnabled": {
+      "type": "boolean"
+    },
+    "ExemptFileTypeDownloadWarnings": {
+      "type": "any"
+    },
+    "ExperimentationAndConfigurationServiceControl": {
+      "names": {
+        "configurations-only": 1,
+        "full": 2,
+        "restricted": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "ExplicitlyAllowedNetworkPorts": {
+      "type": "strings"
+    },
+    "ExtensionAllowedTypes": {
+      "type": "strings"
+    },
+    "ExtensionDeveloperModeSettings": {
+      "names": {
+        "allow": 0,
+        "block": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "ExtensionExtendedBackgroundLifetimeForPortConnectionsToUrls": {
+      "type": "strings"
+    },
+    "ExtensionInstallAllowlist": {
+      "type": "strings"
+    },
+    "ExtensionInstallBlocklist": {
+      "type": "strings"
+    },
+    "ExtensionInstallForcelist": {
+      "type": "strings"
+    },
+    "ExtensionInstallSources": {
+      "type": "strings"
+    },
+    "ExtensionInstallTypeBlocklist": {
+      "type": "strings"
+    },
+    "ExtensionManifestV2Availability": {
+      "names": {
+        "default": 0,
+        "enable-for-forced-extensions": 3,
+        "off": 1,
+        "on": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "ExtensionSettings": {
+      "type": "any"
+    },
+    "ExtensionsPerformanceDetectorEnabled": {
+      "type": "boolean"
+    },
+    "ExternalProtocolDialogShowAlwaysOpenCheckbox": {
+      "type": "boolean"
+    },
+    "FamilySafetySettingsEnabled": {
+      "type": "boolean"
+    },
+    "FavoritesBarEnabled": {
+      "type": "boolean"
+    },
+    "FeatureFlagOverridesControl": {
+      "names": {
+        "command-line": 2,
+        "off": 0,
+        "on": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "FetchKeepaliveDurationSecondsOnShutdown": {
+      "type": "integer"
+    },
+    "FileOrDirectoryPickerWithoutGestureAllowedForOrigins": {
+      "type": "strings"
+    },
+    "FileSystemReadAskForUrls": {
+      "type": "strings"
+    },
+    "FileSystemReadBlockedForUrls": {
+      "type": "strings"
+    },
+    "FileSystemWriteAskForUrls": {
+      "type": "strings"
+    },
+    "FileSystemWriteBlockedForUrls": {
+      "type": "strings"
+    },
+    "ForceBingSafeSearch": {
+      "names": {
+        "moderate": 1,
+        "no-restrictions": 0,
+        "strict": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "ForceEphemeralProfiles": {
+      "type": "boolean"
+    },
+    "ForceForegroundPriorityForAllTabs": {
+      "type": "boolean"
+    },
+    "ForceForegroundPriorityForUrls": {
+      "type": "strings"
+    },
+    "ForceGoogleSafeSearch": {
+      "type": "boolean"
+    },
+    "ForcePermissionPolicyUnloadDefaultEnabled": {
+      "type": "boolean"
+    },
+    "ForceSync": {
+      "type": "boolean"
+    },
+    "ForceSyncTypes": {
+      "type": "strings"
+    },
+    "ForceYouTubeRestrict": {
+      "names": {
+        "moderate": 1,
+        "off": 0,
+        "strict": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "GenAILocalFoundationalModelSettings": {
+      "names": {
+        "allow": 0,
+        "block": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "GeolocationBlockedForUrls": {
+      "type": "strings"
+    },
+    "GloballyScopeHTTPAuthCacheEnabled": {
+      "type": "boolean"
+    },
+    "GoToIntranetSiteForSingleWordEntryInAddressBar": {
+      "type": "boolean"
+    },
+    "GuidedSwitchEnabled": {
+      "type": "boolean"
+    },
+    "HSTSPolicyBypassList": {
+      "type": "strings"
+    },
+    "HappyEyeballsV3Enabled": {
+      "type": "boolean"
+    },
+    "HardwareAccelerationModeEnabled": {
+      "type": "boolean"
+    },
+    "HeadlessModeEnabled": {
+      "type": "boolean"
+    },
+    "HideFirstRunExperience": {
+      "type": "boolean"
+    },
+    "HideRestoreDialogEnabled": {
+      "type": "boolean"
+    },
+    "HomepageIsNewTabPage": {
+      "type": "boolean"
+    },
+    "HomepageLocation": {
+      "type": "string"
+    },
+    "HttpAllowlist": {
+      "type": "strings"
+    },
+    "HttpHeaderInjection": {
+      "type": "any"
+    },
+    "HttpsOnlyMode": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "allowed"
+        },
+        {
+          "caption": "",
+          "value": "disallowed"
+        },
+        {
+          "caption": "",
+          "value": "force_balanced_enabled"
+        },
+        {
+          "caption": "",
+          "value": "force_enabled"
+        }
+      ]
+    },
+    "HttpsUpgradesEnabled": {
+      "type": "boolean"
+    },
+    "HubsSidebarEnabled": {
+      "type": "boolean"
+    },
+    "IPv6ReachabilityOverrideEnabled": {
+      "type": "boolean"
+    },
+    "IdleDetectionAllowedForUrls": {
+      "type": "strings"
+    },
+    "IdleDetectionBlockedForUrls": {
+      "type": "strings"
+    },
+    "IdleTimeout": {
+      "type": "integer"
+    },
+    "IdleTimeoutActions": {
+      "type": "strings"
+    },
+    "ImagesAllowedForUrls": {
+      "type": "strings"
+    },
+    "ImagesBlockedForUrls": {
+      "type": "strings"
+    },
+    "ImportAutofillFormData": {
+      "type": "boolean"
+    },
+    "ImportBrowserSettings": {
+      "type": "boolean"
+    },
+    "ImportCookies": {
+      "type": "boolean"
+    },
+    "ImportExtensions": {
+      "type": "boolean"
+    },
+    "ImportFavorites": {
+      "type": "boolean"
+    },
+    "ImportHistory": {
+      "type": "boolean"
+    },
+    "ImportHomepage": {
+      "type": "boolean"
+    },
+    "ImportOpenTabs": {
+      "type": "boolean"
+    },
+    "ImportPaymentInfo": {
+      "type": "boolean"
+    },
+    "ImportSavedPasswords": {
+      "type": "boolean"
+    },
+    "ImportSearchEngine": {
+      "type": "boolean"
+    },
+    "ImportShortcuts": {
+      "type": "boolean"
+    },
+    "InAppSupportEnabled": {
+      "type": "boolean"
+    },
+    "InPrivateModeAvailability": {
+      "names": {
+        "forced": 2,
+        "off": 1,
+        "on": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "InPrivateModeUrlAllowlist": {
+      "type": "strings"
+    },
+    "InPrivateModeUrlBlocklist": {
+      "type": "strings"
+    },
+    "InsecureContentAllowedForUrls": {
+      "type": "strings"
+    },
+    "InsecureContentBlockedForUrls": {
+      "type": "strings"
+    },
+    "IntensiveWakeUpThrottlingEnabled": {
+      "type": "boolean"
+    },
+    "IntranetRedirectBehavior": {
+      "names": {
+        "default": 0,
+        "disable-interception-checks-disable-infobar": 1,
+        "disable-interception-checks-enable-infobar": 2,
+        "enable-interception-checks-enable-infobar": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "IsolateOrigins": {
+      "type": "string"
+    },
+    "JavaScriptAllowedForUrls": {
+      "type": "strings"
+    },
+    "JavaScriptBlockedForUrls": {
+      "type": "strings"
+    },
+    "JavaScriptJitAllowedForSites": {
+      "type": "strings"
+    },
+    "JavaScriptJitBlockedForSites": {
+      "type": "strings"
+    },
+    "JavaScriptOptimizerAllowedForSites": {
+      "type": "strings"
+    },
+    "JavaScriptOptimizerBlockedForSites": {
+      "type": "strings"
+    },
+    "LocalFontsAllowedForUrls": {
+      "type": "strings"
+    },
+    "LocalFontsBlockedForUrls": {
+      "type": "strings"
+    },
+    "LocalNetworkAccessAllowedForUrls": {
+      "type": "strings"
+    },
+    "LocalNetworkAccessBlockedForUrls": {
+      "type": "strings"
+    },
+    "LocalNetworkAccessIpAddressSpaceOverrides": {
+      "type": "strings"
+    },
+    "LocalNetworkAccessPermissionsPolicyDefaultEnabled": {
+      "type": "boolean"
+    },
+    "LocalNetworkAccessRestrictionsTemporaryOptOut": {
+      "type": "boolean"
+    },
+    "LocalNetworkAllowedForUrls": {
+      "type": "strings"
+    },
+    "LocalNetworkBlockedForUrls": {
+      "type": "strings"
+    },
+    "LocalProvidersEnabled": {
+      "type": "boolean"
+    },
+    "LoopbackNetworkAllowedForUrls": {
+      "type": "strings"
+    },
+    "LoopbackNetworkBlockedForUrls": {
+      "type": "strings"
+    },
+    "M365AuthPopupsInWorkEnabled": {
+      "type": "boolean"
+    },
+    "M365LinksAutoOpenCopilotEnabled": {
+      "type": "boolean"
+    },
+    "MAMEnabled": {
+      "type": "boolean"
+    },
+    "MSAWebSiteSSOUsingThisProfileAllowed": {
+      "type": "boolean"
+    },
+    "ManagedConfigurationPerOrigin": {
+      "type": "any"
+    },
+    "ManagedFavorites": {
+      "type": "any"
+    },
+    "ManagedSearchEngines": {
+      "type": "any"
+    },
+    "MandatoryExtensionsForInPrivateNavigation": {
+      "type": "strings"
+    },
+    "MaxConnectionsPerProxy": {
+      "type": "integer"
+    },
+    "MaxConnectionsPerProxyForWebSocket": {
+      "type": "integer"
+    },
+    "MediaRouterCastAllowAllIPs": {
+      "type": "boolean"
+    },
+    "Microsoft365CopilotChatIconEnabled": {
+      "type": "boolean"
+    },
+    "MicrosoftEdgeInsiderPromotionEnabled": {
+      "type": "boolean"
+    },
+    "MicrosoftEditorProofingEnabled": {
+      "type": "boolean"
+    },
+    "MicrosoftEditorSynonymsEnabled": {
+      "type": "boolean"
+    },
+    "NativeMessagingAllowlist": {
+      "type": "strings"
+    },
+    "NativeMessagingBlocklist": {
+      "type": "strings"
+    },
+    "NativeMessagingUserLevelHosts": {
+      "type": "boolean"
+    },
+    "NetworkPredictionOptions": {
+      "names": {
+        "always": 0,
+        "never": 2,
+        "wifi-only": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "NewTabPageAllowedBackgroundTypes": {
+      "names": {
+        "no-custom-image": 2,
+        "no-image-of-the-day": 1,
+        "none": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "NewTabPageAppLauncherEnabled": {
+      "type": "boolean"
+    },
+    "NewTabPageBingChatEnabled": {
+      "type": "boolean"
+    },
+    "NewTabPageCompanyLogoBackplateColor": {
+      "type": "string"
+    },
+    "NewTabPageCompanyLogoEnabled": {
+      "type": "boolean"
+    },
+    "NewTabPageContentEnabled": {
+      "type": "boolean"
+    },
+    "NewTabPageHideDefaultTopSites": {
+      "type": "boolean"
+    },
+    "NewTabPageLocation": {
+      "type": "string"
+    },
+    "NewTabPageManagedQuickLinks": {
+      "type": "any"
+    },
+    "NewTabPagePrerenderEnabled": {
+      "type": "boolean"
+    },
+    "NewTabPageQuickLinksEnabled": {
+      "type": "boolean"
+    },
+    "NewTabPageSearchBox": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "bing"
+        },
+        {
+          "caption": "",
+          "value": "redirect"
+        }
+      ]
+    },
+    "NonMicrosoftAccountSignInEnabled": {
+      "type": "boolean"
+    },
+    "NotificationsAllowedForUrls": {
+      "type": "strings"
+    },
+    "NotificationsBlockedForUrls": {
+      "type": "strings"
+    },
+    "NtlmV2Enabled": {
+      "type": "boolean"
+    },
+    "OnBulkDataEntryEnterpriseConnector": {
+      "type": "any"
+    },
+    "OnFileAttachedEnterpriseConnector": {
+      "type": "any"
+    },
+    "OnPrintEnterpriseConnector": {
+      "type": "any"
+    },
+    "OnSecurityEventEnterpriseConnector": {
+      "type": "any"
+    },
+    "OopPrintDriversAllowed": {
+      "type": "boolean"
+    },
+    "OrganizationLogoOverlayOnAppIconEnabled": {
+      "type": "boolean"
+    },
+    "OrganizationalBrandingOnWorkProfileUIEnabled": {
+      "type": "boolean"
+    },
+    "OriginAgentClusterDefaultEnabled": {
+      "type": "boolean"
+    },
+    "OriginKeyedProcessesEnabled": {
+      "type": "boolean"
+    },
+    "OverrideSecurityRestrictionsOnInsecureOrigin": {
+      "type": "strings"
+    },
+    "PDFSecureMode": {
+      "type": "boolean"
+    },
+    "PDFXFAEnabled": {
+      "type": "boolean"
+    },
+    "PacMyIpAddressIPv4ProbeAddress": {
+      "type": "string"
+    },
+    "PacMyIpAddressIPv6ProbeAddress": {
+      "type": "string"
+    },
+    "PartitionedBlobUrlUsage": {
+      "type": "boolean"
+    },
+    "PasswordDeleteOnBrowserCloseEnabled": {
+      "type": "boolean"
+    },
+    "PasswordExportEnabled": {
+      "type": "boolean"
+    },
+    "PasswordGeneratorEnabled": {
+      "type": "boolean"
+    },
+    "PasswordManagerBlocklist": {
+      "type": "strings"
+    },
+    "PasswordManagerEnabled": {
+      "type": "boolean"
+    },
+    "PasswordManagerPasskeysEnabled": {
+      "type": "boolean"
+    },
+    "PasswordManagerRestrictLengthEnabled": {
+      "type": "boolean"
+    },
+    "PasswordMonitorAllowed": {
+      "type": "boolean"
+    },
+    "PasswordProtectionChangePasswordURL": {
+      "type": "string"
+    },
+    "PasswordProtectionLoginURLs": {
+      "type": "strings"
+    },
+    "PasswordProtectionWarningTrigger": {
+      "names": {
+        "off": 0,
+        "on-password-reuse": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "PasswordRevealEnabled": {
+      "type": "boolean"
+    },
+    "PaymentMethodQueryEnabled": {
+      "type": "boolean"
+    },
+    "PdfLocalFileAccessAllowedForDomains": {
+      "type": "strings"
+    },
+    "PdfViewerOutOfProcessIframeEnabled": {
+      "type": "boolean"
+    },
+    "PersonalizationReportingEnabled": {
+      "type": "boolean"
+    },
+    "PersonalizeTopSitesInCustomizeSidebarEnabled": {
+      "type": "boolean"
+    },
+    "PictureInPictureOverlayEnabled": {
+      "type": "boolean"
+    },
+    "PinBrowserEssentialsToolbarButton": {
+      "type": "boolean"
+    },
+    "PopupsAllowedForUrls": {
+      "type": "strings"
+    },
+    "PopupsBlockedForUrls": {
+      "type": "strings"
+    },
+    "PreciseGeolocationAllowedForUrls": {
+      "type": "strings"
+    },
+    "PreferSlowCiphers": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "cnsa"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        }
+      ]
+    },
+    "PreferSlowKexAlgorithms": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "cnsa2"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        }
+      ]
+    },
+    "PrefetchWithServiceWorkerEnabled": {
+      "type": "boolean"
+    },
+    "PreventSmartScreenPromptOverride": {
+      "type": "boolean"
+    },
+    "PreventSmartScreenPromptOverrideForFiles": {
+      "type": "boolean"
+    },
+    "PreventTyposquattingPromptOverride": {
+      "type": "boolean"
+    },
+    "PrimaryPasswordSetting": {
+      "names": {
+        "autofill-off": 3,
+        "automatically": 0,
+        "with-custom-primary-password": 2,
+        "with-device-password": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "PrintHeaderFooter": {
+      "type": "boolean"
+    },
+    "PrintPdfAsImageDefault": {
+      "type": "boolean"
+    },
+    "PrintPreviewStickySettings": {
+      "type": "any"
+    },
+    "PrintPreviewUseSystemDefaultPrinter": {
+      "type": "boolean"
+    },
+    "PrintRasterizePdfDpi": {
+      "type": "integer"
+    },
+    "PrintStickySettings": {
+      "names": {
+        "disable-all": 1,
+        "disable-pdf": 2,
+        "disable-webpage": 3,
+        "enable-all": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "PrinterTypeDenyList": {
+      "type": "strings"
+    },
+    "PrintingAllowedBackgroundGraphicsModes": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "any"
+        },
+        {
+          "caption": "",
+          "value": "disabled"
+        },
+        {
+          "caption": "",
+          "value": "enabled"
+        }
+      ]
+    },
+    "PrintingBackgroundGraphicsDefault": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "disabled"
+        },
+        {
+          "caption": "",
+          "value": "enabled"
+        }
+      ]
+    },
+    "PrintingEnabled": {
+      "type": "boolean"
+    },
+    "PrintingPaperSizeDefault": {
+      "type": "any"
+    },
+    "PrintingWebpageLayout": {
+      "names": {
+        "landscape": 1,
+        "portrait": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "ProactiveAuthWorkflowEnabled": {
+      "type": "boolean"
+    },
+    "ProfilePickerAvailability": {
+      "type": "boolean"
+    },
+    "ProfileTypeInProfileButtonEnabled": {
+      "type": "boolean"
+    },
+    "PromptForDownloadLocation": {
+      "type": "boolean"
+    },
+    "PromptOnMultipleMatchingCertificates": {
+      "type": "boolean"
+    },
+    "ProxySettings": {
+      "type": "any"
+    },
+    "QRCodeGeneratorEnabled": {
+      "type": "boolean"
+    },
+    "QuicAllowed": {
+      "type": "boolean"
+    },
+    "QuickViewOfficeFilesEnabled": {
+      "type": "boolean"
+    },
+    "ReadAloudEnabled": {
+      "type": "boolean"
+    },
+    "ReduceIPAddressChangeNotificationEnabled": {
+      "type": "boolean"
+    },
+    "RegisteredProtocolHandlers": {
+      "type": "any"
+    },
+    "RelaunchFastIfOutdated": {
+      "type": "integer"
+    },
+    "RelaunchNotification": {
+      "names": {
+        "recommended": 1,
+        "required": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "RelaunchNotificationPeriod": {
+      "type": "integer"
+    },
+    "RelaunchWindow": {
+      "type": "any"
+    },
+    "RemixAvailability": {
+      "names": {
+        "force-enabled": 1,
+        "off": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "RemixBulkExtractionAllowed": {
+      "type": "boolean"
+    },
+    "RemixCustomRemixesAllowed": {
+      "type": "boolean"
+    },
+    "RemixDomainBlocklist": {
+      "type": "strings"
+    },
+    "RemoteDebuggingAllowed": {
+      "type": "boolean"
+    },
+    "ResolveNavigationErrorsUseWebService": {
+      "type": "boolean"
+    },
+    "RestoreOnStartup": {
+      "names": {
+        "last-session": 1,
+        "last-session-and-urls": 6,
+        "new-tab": 5,
+        "urls": 4
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 4
+        },
+        {
+          "caption": "",
+          "value": 5
+        },
+        {
+          "caption": "",
+          "value": 6
+        }
+      ]
+    },
+    "RestoreOnStartupURLs": {
+      "type": "strings"
+    },
+    "RestoreOnStartupUserURLsEnabled": {
+      "type": "boolean"
+    },
+    "RestorePdfView": {
+      "type": "boolean"
+    },
+    "RestrictBackgroundFetchFromServiceWorkerEnabled": {
+      "type": "boolean"
+    },
+    "RestrictSigninToPattern": {
+      "type": "string"
+    },
+    "SSLErrorOverrideAllowed": {
+      "type": "boolean"
+    },
+    "SSLErrorOverrideAllowedForOrigins": {
+      "type": "strings"
+    },
+    "SameOriginTabCaptureAllowedByOrigins": {
+      "type": "strings"
+    },
+    "SandboxExternalProtocolBlocked": {
+      "type": "boolean"
+    },
+    "SaveCookiesOnExit": {
+      "type": "strings"
+    },
+    "SavingBrowserHistoryDisabled": {
+      "type": "boolean"
+    },
+    "ScarewareBlockerAllowListDomains": {
+      "type": "strings"
+    },
+    "ScarewareBlockerBlocksDetectedSitesEnabled": {
+      "type": "boolean"
+    },
+    "ScarewareBlockerProtectionEnabled": {
+      "type": "boolean"
+    },
+    "ScarewareBlockerSendDetectedSitesToSmartScreenEnabled": {
+      "type": "boolean"
+    },
+    "ScreenCaptureAllowed": {
+      "type": "boolean"
+    },
+    "ScreenCaptureAllowedByOrigins": {
+      "type": "strings"
+    },
+    "ScreenCaptureWithoutGestureAllowedForOrigins": {
+      "type": "strings"
+    },
+    "ScrollToTextFragmentEnabled": {
+      "type": "boolean"
+    },
+    "SeamlessWebToBrowserSignInEnabled": {
+      "type": "boolean"
+    },
+    "SearchFiltersEnabled": {
+      "type": "boolean"
+    },
+    "SearchForImageEnabled": {
+      "type": "boolean"
+    },
+    "SearchInSidebarEnabled": {
+      "names": {
+        "off": 2,
+        "off-in-kids-mode": 1,
+        "on": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "SearchSuggestEnabled": {
+      "type": "boolean"
+    },
+    "SecurityKeyPermitAttestation": {
+      "type": "strings"
+    },
+    "SensorsAllowedForUrls": {
+      "type": "strings"
+    },
+    "SensorsBlockedForUrls": {
+      "type": "strings"
+    },
+    "SerialAllowAllPortsForUrls": {
+      "type": "strings"
+    },
+    "SerialAllowUsbDevicesForUrls": {
+      "type": "any"
+    },
+    "SerialAskForUrls": {
+      "type": "strings"
+    },
+    "SerialBlockedForUrls": {
+      "type": "strings"
+    },
+    "ServiceWorkerAutoPreloadEnabled": {
+      "type": "boolean"
+    },
+    "ServiceWorkerToControlSrcdocIframeEnabled": {
+      "type": "boolean"
+    },
+    "SetNTPDefaultFeedTab": {
+      "names": {
+        "discover": 1,
+        "work": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "ShareBrowsingHistoryWithCopilotSearchAllowed": {
+      "type": "boolean"
+    },
+    "SharedArrayBufferUnrestrictedAccessAllowed": {
+      "type": "boolean"
+    },
+    "SharedLinksEnabled": {
+      "type": "boolean"
+    },
+    "SharedWorkerBlobURLFixEnabled": {
+      "type": "boolean"
+    },
+    "SharedWorkerExtendedLifetimeEnabled": {
+      "type": "boolean"
+    },
+    "ShowAcrobatSubscriptionButton": {
+      "type": "boolean"
+    },
+    "ShowCastIconInToolbar": {
+      "type": "boolean"
+    },
+    "ShowDownloadsInsecureWarningsEnabled": {
+      "type": "boolean"
+    },
+    "ShowDownloadsToolbarButton": {
+      "type": "boolean"
+    },
+    "ShowHomeButton": {
+      "type": "boolean"
+    },
+    "ShowMicrosoftRewards": {
+      "type": "boolean"
+    },
+    "ShowPDFDefaultRecommendationsEnabled": {
+      "type": "boolean"
+    },
+    "ShowRecommendationsEnabled": {
+      "type": "boolean"
+    },
+    "ShowTabPreviewEnabled": {
+      "type": "boolean"
+    },
+    "SignedHTTPExchangeEnabled": {
+      "type": "boolean"
+    },
+    "SilentPrintingEnabled": {
+      "type": "boolean"
+    },
+    "SitePerProcess": {
+      "type": "boolean"
+    },
+    "SleepingTabsBlockedForUrls": {
+      "type": "strings"
+    },
+    "SleepingTabsEnabled": {
+      "type": "boolean"
+    },
+    "SleepingTabsTimeout": {
+      "names": {
+        "1-hour": 3600,
+        "12-hours": 43200,
+        "15-minutes": 900,
+        "2-hours": 7200,
+        "3-hours": 10800,
+        "30-minutes": 1800,
+        "30-seconds": 30,
+        "5-minutes": 300,
+        "6-hours": 21600
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 30
+        },
+        {
+          "caption": "",
+          "value": 300
+        },
+        {
+          "caption": "",
+          "value": 900
+        },
+        {
+          "caption": "",
+          "value": 1800
+        },
+        {
+          "caption": "",
+          "value": 3600
+        },
+        {
+          "caption": "",
+          "value": 7200
+        },
+        {
+          "caption": "",
+          "value": 10800
+        },
+        {
+          "caption": "",
+          "value": 21600
+        },
+        {
+          "caption": "",
+          "value": 43200
+        }
+      ]
+    },
+    "SmartActionsBlockList": {
+      "type": "strings"
+    },
+    "SmartScreenAllowListDomains": {
+      "type": "strings"
+    },
+    "SmartScreenDnsRequestsEnabled": {
+      "type": "boolean"
+    },
+    "SmartScreenEnabled": {
+      "type": "boolean"
+    },
+    "SmartScreenPuaEnabled": {
+      "type": "boolean"
+    },
+    "SpawnNtpOnLastTabCloseEnabled": {
+      "type": "boolean"
+    },
+    "SpeechRecognitionEnabled": {
+      "type": "boolean"
+    },
+    "SpellcheckEnabled": {
+      "type": "boolean"
+    },
+    "SplitScreenEnabled": {
+      "type": "boolean"
+    },
+    "StandardizedBrowserZoomEnabled": {
+      "type": "boolean"
+    },
+    "StaticStorageQuotaEnabled": {
+      "type": "boolean"
+    },
+    "StrictMimetypeCheckForWorkerScriptsEnabled": {
+      "type": "boolean"
+    },
+    "SuppressUnsupportedOSWarning": {
+      "type": "boolean"
+    },
+    "SwitchIntranetSitesToWorkProfile": {
+      "type": "boolean"
+    },
+    "SyncDisabled": {
+      "type": "boolean"
+    },
+    "SyncTypesListDisabled": {
+      "type": "strings"
+    },
+    "TLS13EarlyDataEnabled": {
+      "type": "boolean"
+    },
+    "TLSCipherSuiteDenyList": {
+      "type": "strings"
+    },
+    "TabCaptureAllowedByOrigins": {
+      "type": "strings"
+    },
+    "TabServicesEnabled": {
+      "type": "boolean"
+    },
+    "TaskManagerEndProcessEnabled": {
+      "type": "boolean"
+    },
+    "TextPredictionEnabled": {
+      "type": "boolean"
+    },
+    "TotalMemoryLimitMb": {
+      "type": "integer"
+    },
+    "TrackingPrevention": {
+      "names": {
+        "balanced": 2,
+        "basic": 1,
+        "off": 0,
+        "strict": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        }
+      ]
+    },
+    "TranslateEnabled": {
+      "type": "boolean"
+    },
+    "TyposquattingAllowListDomains": {
+      "type": "strings"
+    },
+    "TyposquattingCheckerEnabled": {
+      "type": "boolean"
+    },
+    "URLAllowlist": {
+      "type": "strings"
+    },
+    "URLBlocklist": {
+      "type": "strings"
+    },
+    "UpdateOnZeroWindowEnabled": {
+      "type": "boolean"
+    },
+    "UpdatePolicyOverride": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "automatic-silent-only"
+        },
+        {
+          "caption": "",
+          "value": "manual-only"
+        }
+      ]
+    },
+    "UploadFromPhoneEnabled": {
+      "type": "boolean"
+    },
+    "UrlDiagnosticDataEnabled": {
+      "type": "boolean"
+    },
+    "UseSystemPrintDialog": {
+      "type": "boolean"
+    },
+    "UserDataDir": {
+      "type": "string"
+    },
+    "UserDataSnapshotRetentionLimit": {
+      "type": "integer"
+    },
+    "UserFeedbackAllowed": {
+      "type": "boolean"
+    },
+    "VerticalTabsAllowed": {
+      "type": "boolean"
+    },
+    "VideoCaptureAllowed": {
+      "type": "boolean"
+    },
+    "VideoCaptureAllowedUrls": {
+      "type": "strings"
+    },
+    "VisualSearchEnabled": {
+      "type": "boolean"
+    },
+    "WPADQuickCheckEnabled": {
+      "type": "boolean"
+    },
+    "WarnBeforeQuittingEnabled": {
+      "type": "boolean"
+    },
+    "WebAppInstallByUserEnabled": {
+      "type": "boolean"
+    },
+    "WebAppInstallForceList": {
+      "type": "any"
+    },
+    "WebAppSettings": {
+      "type": "any"
+    },
+    "WebAudioOutputBufferingEnabled": {
+      "type": "boolean"
+    },
+    "WebAuthenticationRemoteDesktopAllowedOrigins": {
+      "type": "strings"
+    },
+    "WebCaptureEnabled": {
+      "type": "boolean"
+    },
+    "WebHidAllowAllDevicesForUrls": {
+      "type": "strings"
+    },
+    "WebHidAllowDevicesForUrls": {
+      "type": "any"
+    },
+    "WebHidAllowDevicesWithHidUsagesForUrls": {
+      "type": "any"
+    },
+    "WebHidAskForUrls": {
+      "type": "strings"
+    },
+    "WebHidBlockedForUrls": {
+      "type": "strings"
+    },
+    "WebRtcIPHandlingUrl": {
+      "type": "any"
+    },
+    "WebRtcLocalIpsAllowedUrls": {
+      "type": "strings"
+    },
+    "WebRtcLocalhostIpHandling": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "default_public_and_private_interfaces"
+        },
+        {
+          "caption": "",
+          "value": "default_public_interface_only"
+        },
+        {
+          "caption": "",
+          "value": "disable_non_proxied_udp"
+        }
+      ]
+    },
+    "WebRtcPostQuantumKeyAgreement": {
+      "type": "boolean"
+    },
+    "WebRtcUdpPortRange": {
+      "type": "string"
+    },
+    "WebToBrowserSignInEnabled": {
+      "type": "boolean"
+    },
+    "WebUsbAllowDevicesForUrls": {
+      "type": "any"
+    },
+    "WebUsbAskForUrls": {
+      "type": "strings"
+    },
+    "WebUsbBlockedForUrls": {
+      "type": "strings"
+    },
+    "WhatsNewPageForEntraProfilesEnabled": {
+      "type": "boolean"
+    },
+    "WindowCaptureAllowedByOrigins": {
+      "type": "strings"
+    },
+    "WindowManagementAllowedForUrls": {
+      "type": "strings"
+    },
+    "WindowManagementBlockedForUrls": {
+      "type": "strings"
+    },
+    "WorkspacesNavigationSettings": {
+      "type": "any"
+    },
+    "XSLTEnabled": {
+      "type": "boolean"
+    }
+  }
+}

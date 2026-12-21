@@ -1,0 +1,5935 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "localState": {
+    "browser.confirm_to_quit": {
+      "type": "boolean"
+    },
+    "browser.hovercard.memory_usage_enabled": {
+      "type": "boolean"
+    },
+    "dns_over_https.mode": {
+      "type": "string"
+    },
+    "dns_over_https.templates": {
+      "type": "string"
+    },
+    "hardware_acceleration_mode.enabled": {
+      "type": "boolean"
+    },
+    "intl.app_locale": {
+      "type": "string"
+    },
+    "performance_tuning.battery_saver_mode.state": {
+      "names": {
+        "always": 3,
+        "low-battery": 1,
+        "off": 0,
+        "on-battery": 2
+      },
+      "type": "integer"
+    },
+    "performance_tuning.high_efficiency_mode.aggressiveness": {
+      "names": {
+        "balanced": 1,
+        "maximum": 2,
+        "moderate": 0
+      },
+      "type": "integer"
+    },
+    "performance_tuning.high_efficiency_mode.state": {
+      "names": {
+        "off": 0,
+        "on": 2
+      },
+      "type": "integer"
+    },
+    "performance_tuning.high_efficiency_mode.time_before_discard_in_minutes": {
+      "type": "integer"
+    },
+    "qr_code_generator_enabled": {
+      "type": "boolean"
+    },
+    "ssl.rev_checking.enabled": {
+      "type": "boolean"
+    },
+    "vivaldi.ClientHintsBrand": {
+      "type": "integer"
+    },
+    "vivaldi.ClientHintsBrandAppendVivaldi": {
+      "type": "boolean"
+    },
+    "vivaldi.ClientHintsCustomBrand": {
+      "type": "string"
+    },
+    "vivaldi.ClientHintsCustomBrandVersion": {
+      "type": "string"
+    },
+    "vivaldi.CrashReportLastUuidSeen": {
+      "type": "string"
+    },
+    "vivaldi.CrashReportingConsentDialogLastSeenTime": {
+      "type": "number"
+    },
+    "vivaldi.CrashReportingConsentGranted": {
+      "type": "boolean"
+    },
+    "vivaldi.PreferredColorScheme": {
+      "type": "integer"
+    },
+    "vivaldi.autoupdate.enabled": {
+      "type": "boolean"
+    },
+    "vivaldi.autoupdate.standalone": {
+      "type": "boolean"
+    },
+    "vivaldi.translate.language_list": {
+      "type": "list"
+    }
+  },
+  "policies": [
+    "chromium"
+  ],
+  "preferences": {
+    "alternate_error_pages.enabled": {
+      "type": "boolean"
+    },
+    "apps.fullscreen.allowed": {
+      "type": "boolean"
+    },
+    "autofill.credit_card_enabled": {
+      "type": "boolean"
+    },
+    "autofill.payment_methods_mandatory_reauth": {
+      "type": "boolean"
+    },
+    "autofill.profile_enabled": {
+      "type": "boolean"
+    },
+    "browser.allow_javascript_apple_events": {
+      "type": "boolean"
+    },
+    "browser.show_home_button": {
+      "type": "boolean"
+    },
+    "credentials_enable_service": {
+      "type": "boolean"
+    },
+    "custom_handlers.enabled": {
+      "type": "boolean"
+    },
+    "download.default_directory": {
+      "type": "string"
+    },
+    "enable_a_ping": {
+      "type": "boolean"
+    },
+    "enable_do_not_track": {
+      "type": "boolean"
+    },
+    "extensions.chrome_url_overrides": {
+      "type": "object"
+    },
+    "history.saving_disabled": {
+      "type": "boolean"
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "homepage_is_newtabpage": {
+      "type": "boolean"
+    },
+    "https_only_mode_enabled": {
+      "type": "boolean"
+    },
+    "incognito.mode_availability": {
+      "names": {
+        "forced": 2,
+        "off": 1,
+        "on": 0
+      },
+      "type": "integer"
+    },
+    "intl.accept_languages": {
+      "type": "object"
+    },
+    "media_router.media_remoting.enabled": {
+      "type": "boolean"
+    },
+    "net.network_prediction_options": {
+      "names": {
+        "extended": 3,
+        "off": 2,
+        "standard": 0
+      },
+      "type": "integer"
+    },
+    "payments.can_make_payment_enabled": {
+      "type": "boolean"
+    },
+    "plugins.always_open_pdf_externally": {
+      "type": "boolean"
+    },
+    "profile.content_settings.exceptions.ar": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.automatic_downloads": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.autoplay": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.background_sync": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.bluetooth_scanning": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.clipboard": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.cookies": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.file_system_write_guard": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.geolocation": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.hid_guard": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.idle_detection": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.images": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.javascript": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.key_shortcuts": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.local_fonts": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.media_stream_camera": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.media_stream_mic": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.midi_sysex": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.notifications": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.payment_handler": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.permission_autoblocking_data": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.popups": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.sensors": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.serial_guard": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.site_engagement": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.sound": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.subresource_filter": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.usb_guard": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.vr": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.webid_api": {
+      "type": "object"
+    },
+    "profile.content_settings.exceptions.window_placement": {
+      "type": "object"
+    },
+    "profile.name": {
+      "type": "string"
+    },
+    "safebrowsing.enabled": {
+      "type": "boolean"
+    },
+    "safety_hub.unused_site_permissions_revocation.enabled": {
+      "type": "boolean"
+    },
+    "search.suggest_enabled": {
+      "type": "boolean"
+    },
+    "session.restore_on_startup": {
+      "names": {
+        "last-session": 1,
+        "last-session-and-urls": 6,
+        "new-tab": 5,
+        "urls": 4
+      },
+      "type": "integer"
+    },
+    "session.startup_urls": {
+      "type": "list"
+    },
+    "settings.a11y.caretbrowsing.enabled": {
+      "type": "boolean"
+    },
+    "settings.a11y.caretbrowsing.show_dialog": {
+      "type": "boolean"
+    },
+    "sync.managed": {
+      "type": "boolean"
+    },
+    "vivaldi.actions": {
+      "default": [
+        {
+          "COMMAND_ADD_BOOKMARK": {
+            "shortcuts": [
+              "ctrl+d"
+            ]
+          },
+          "COMMAND_APPEND_SELECTION_TO_NOTE": {
+            "shortcuts": []
+          },
+          "COMMAND_BREAKMODE_TOGGLE": {
+            "shortcuts": [
+              "ctrl+."
+            ]
+          },
+          "COMMAND_CALENDAR_CREATE_EVENT": {
+            "shortcuts": [
+              "c"
+            ]
+          },
+          "COMMAND_CALENDAR_GOTO_DATE": {
+            "shortcuts": [
+              "g"
+            ]
+          },
+          "COMMAND_CALENDAR_REFRESH": {
+            "shortcuts": [
+              "r"
+            ]
+          },
+          "COMMAND_CALENDAR_SEARCH": {
+            "shortcuts": [
+              "/"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEWMODE_AGENDA": {
+            "shortcuts": [
+              "a"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEWMODE_DAY": {
+            "shortcuts": [
+              "d"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEWMODE_MONTH": {
+            "shortcuts": [
+              "m"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEWMODE_MULTIWEEK": {
+            "shortcuts": [
+              "n"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEWMODE_WEEK": {
+            "shortcuts": [
+              "w"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEWMODE_YEAR": {
+            "shortcuts": [
+              "y"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEW_NEXT_PERIOD": {
+            "shortcuts": [
+              "k",
+              "pagedown"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEW_PREVIOUS_PERIOD": {
+            "shortcuts": [
+              "j",
+              "pageup"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEW_TODAY": {
+            "shortcuts": [
+              "t",
+              "home"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEW_ZOOM_IN": {
+            "shortcuts": [
+              "alt+pageup"
+            ]
+          },
+          "COMMAND_CALENDAR_VIEW_ZOOM_OUT": {
+            "shortcuts": [
+              "alt+pagedown"
+            ]
+          },
+          "COMMAND_CLIPBOARD_COPY": {
+            "shortcuts": [
+              "ctrl+c"
+            ]
+          },
+          "COMMAND_CLIPBOARD_CUT": {
+            "shortcuts": [
+              "ctrl+x"
+            ]
+          },
+          "COMMAND_CLIPBOARD_PASTE": {
+            "shortcuts": [
+              "ctrl+v"
+            ]
+          },
+          "COMMAND_CLIPBOARD_PASTE_AS_PLAIN_TEXT": {
+            "shortcuts": []
+          },
+          "COMMAND_CLIPBOARD_PASTE_AS_PLAIN_TEXT_OR_PASTE_AND_GO": {
+            "shortcuts": [
+              "ctrl+shift+v"
+            ]
+          },
+          "COMMAND_CLIPBOARD_REDO": {
+            "shortcuts": [
+              "ctrl+y"
+            ]
+          },
+          "COMMAND_CLIPBOARD_SELECT_ALL": {
+            "shortcuts": [
+              "ctrl+a"
+            ]
+          },
+          "COMMAND_CLIPBOARD_UNDO": {
+            "shortcuts": [
+              "ctrl+z"
+            ]
+          },
+          "COMMAND_CLOSE_TAB": {
+            "gestures": [
+              "20"
+            ],
+            "shortcuts": [
+              "ctrl+w",
+              "ctrl+f4"
+            ]
+          },
+          "COMMAND_CLOSE_WINDOW": {
+            "shortcuts": [
+              "ctrl+shift+w"
+            ]
+          },
+          "COMMAND_COPY_SELECTION_TO_NOTE": {
+            "shortcuts": [
+              "ctrl+shift+c"
+            ]
+          },
+          "COMMAND_DEVELOPER_TOOLS": {
+            "shortcuts": [
+              "ctrl+shift+i",
+              "f12"
+            ]
+          },
+          "COMMAND_DEVTOOLS_CONSOLE": {
+            "shortcuts": [
+              "ctrl+shift+j"
+            ]
+          },
+          "COMMAND_DEVTOOLS_INSPECTOR": {
+            "shortcuts": []
+          },
+          "COMMAND_DISBAND_TILE_GROUP": {
+            "shortcuts": [
+              "ctrl+f6"
+            ]
+          },
+          "COMMAND_EXIT": {
+            "shortcuts": [
+              "ctrl+q"
+            ]
+          },
+          "COMMAND_FIND_IN_PAGE": {
+            "shortcuts": [
+              "ctrl+f",
+              "."
+            ]
+          },
+          "COMMAND_FIND_NEXT_IN_PAGE": {
+            "shortcuts": [
+              "f3",
+              "ctrl+g"
+            ]
+          },
+          "COMMAND_FIND_PREVIOUS_IN_PAGE": {
+            "shortcuts": [
+              "shift+f3",
+              "ctrl+shift+g"
+            ]
+          },
+          "COMMAND_FOCUS_ADDRESSFIELD": {
+            "shortcuts": [
+              "f8",
+              "ctrl+l"
+            ]
+          },
+          "COMMAND_FOCUS_MAINMENU": {
+            "shortcuts": [
+              "f10"
+            ]
+          },
+          "COMMAND_FOCUS_NEXT": {
+            "shortcuts": [
+              "f6"
+            ]
+          },
+          "COMMAND_FOCUS_PANEL": {
+            "shortcuts": [
+              "f7"
+            ]
+          },
+          "COMMAND_FOCUS_PREVIOUS": {
+            "shortcuts": [
+              "shift+f6"
+            ]
+          },
+          "COMMAND_FOCUS_SEARCHFIELD": {
+            "shortcuts": [
+              "ctrl+k"
+            ]
+          },
+          "COMMAND_FOCUS_WEBVIEW": {
+            "shortcuts": [
+              "f9"
+            ]
+          },
+          "COMMAND_FULLSCREEN": {
+            "shortcuts": [
+              "f11"
+            ]
+          },
+          "COMMAND_GO_TO_PARENT_DIRECTORY": {
+            "shortcuts": []
+          },
+          "COMMAND_HIBERNATE_INACTIVE_WORKSPACES": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIL_COMPOSER_CHOOSE_ATTACHMENTS": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIL_COMPOSER_DELETE_DRAFT": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIL_COMPOSER_DOCK": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIL_COMPOSER_UNDOCK": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIL_COMPOSE_NEW_MESSAGE": {
+            "shortcuts": [
+              "n"
+            ]
+          },
+          "COMMAND_MAIL_DELETE_PERMANENTLY": {
+            "shortcuts": [
+              "shift+del"
+            ]
+          },
+          "COMMAND_MAIL_ENABLE_SENDER_VIEW": {
+            "shortcuts": [
+              "e"
+            ]
+          },
+          "COMMAND_MAIL_ENABLE_THREADED_VIEW": {
+            "shortcuts": [
+              "t"
+            ]
+          },
+          "COMMAND_MAIL_FORWARD": {
+            "shortcuts": [
+              "f"
+            ]
+          },
+          "COMMAND_MAIL_LABEL_FLAG": {
+            "shortcuts": [
+              "l"
+            ]
+          },
+          "COMMAND_MAIL_MARK_JUNK": {
+            "shortcuts": [
+              "j"
+            ]
+          },
+          "COMMAND_MAIL_MARK_NOT_JUNK": {
+            "shortcuts": [
+              "shift+j"
+            ]
+          },
+          "COMMAND_MAIL_MARK_READ": {
+            "shortcuts": [
+              "k"
+            ]
+          },
+          "COMMAND_MAIL_MARK_READ_AND_GOTO_NEXT_UNREAD": {
+            "shortcuts": [
+              "g"
+            ]
+          },
+          "COMMAND_MAIL_MARK_THREAD_READ": {
+            "shortcuts": [
+              "m"
+            ]
+          },
+          "COMMAND_MAIL_MARK_THREAD_UNREAD": {
+            "shortcuts": [
+              "shift+m"
+            ]
+          },
+          "COMMAND_MAIL_MARK_UNREAD": {
+            "shortcuts": [
+              "shift+k"
+            ]
+          },
+          "COMMAND_MAIL_QUEUE_MESSAGE": {
+            "shortcuts": [
+              "ctrl+shift+enter"
+            ]
+          },
+          "COMMAND_MAIL_REPLY": {
+            "shortcuts": [
+              "r"
+            ]
+          },
+          "COMMAND_MAIL_REPLY_ALL": {
+            "shortcuts": [
+              "shift+r"
+            ]
+          },
+          "COMMAND_MAIL_REPLY_LIST": {
+            "shortcuts": [
+              "shift+l"
+            ]
+          },
+          "COMMAND_MAIL_SEND_MESSAGE": {
+            "shortcuts": [
+              "ctrl+enter"
+            ]
+          },
+          "COMMAND_MAIL_SHOW_MAIL_INFO": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIL_SHOW_QUICK_REPLY": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIN_TOGGLE_ADDRESS_BAR": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIN_TOGGLE_PANEL_TOGGLE": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIN_TOGGLE_TAB_BAR": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIN_TOGGLE_UI": {
+            "shortcuts": []
+          },
+          "COMMAND_MAIN_TOGGLE_UI_AUTOHIDE": {
+            "shortcuts": [
+              "ctrl+f11"
+            ]
+          },
+          "COMMAND_MAIN_ZOOM_DOUBLE": {
+            "shortcuts": [
+              "8",
+              "numpad8"
+            ]
+          },
+          "COMMAND_MAIN_ZOOM_HALF": {
+            "shortcuts": [
+              "7",
+              "numpad7"
+            ]
+          },
+          "COMMAND_MAIN_ZOOM_IN": {
+            "shortcuts": [
+              "0",
+              "numpad0",
+              "+",
+              "ctrl++",
+              "ctrl+="
+            ]
+          },
+          "COMMAND_MAIN_ZOOM_OUT": {
+            "shortcuts": [
+              "9",
+              "numpad9",
+              "-",
+              "ctrl+-"
+            ]
+          },
+          "COMMAND_MAIN_ZOOM_RESET": {
+            "shortcuts": [
+              "ctrl+0",
+              "ctrl+numpad0",
+              "6",
+              "numpad6",
+              "*",
+              "ctrl+*"
+            ]
+          },
+          "COMMAND_MANAGE_PEOPLE": {
+            "shortcuts": []
+          },
+          "COMMAND_NEW_BACKGROUND_TAB": {
+            "gestures": [
+              "26"
+            ]
+          },
+          "COMMAND_NEW_BACKGROUND_TAB_LINK": {
+            "gestures": [
+              "e26"
+            ]
+          },
+          "COMMAND_NEW_GUEST_WINDOW": {
+            "shortcuts": []
+          },
+          "COMMAND_NEW_PRIVATE_WINDOW": {
+            "shortcuts": [
+              "ctrl+shift+n"
+            ]
+          },
+          "COMMAND_NEW_TAB": {
+            "gestures": [
+              "2"
+            ],
+            "shortcuts": [
+              "ctrl+t"
+            ]
+          },
+          "COMMAND_NEW_TAB_LINK": {
+            "gestures": [
+              "e2"
+            ]
+          },
+          "COMMAND_NEW_TAB_OUTSIDE_GROUP": {
+            "shortcuts": []
+          },
+          "COMMAND_NEW_WINDOW": {
+            "shortcuts": [
+              "ctrl+n"
+            ]
+          },
+          "COMMAND_OPEN_PAGE": {
+            "shortcuts": [
+              "ctrl+o"
+            ]
+          },
+          "COMMAND_PAGE_BACK": {
+            "gestures": [
+              "4"
+            ],
+            "shortcuts": [
+              "alt+left",
+              "ctrl+left",
+              "backspace",
+              "z"
+            ]
+          },
+          "COMMAND_PAGE_FAST_FORWARD": {
+            "gestures": [
+              "06"
+            ]
+          },
+          "COMMAND_PAGE_FORWARD": {
+            "gestures": [
+              "0"
+            ],
+            "shortcuts": [
+              "alt+right",
+              "ctrl+right",
+              "x"
+            ]
+          },
+          "COMMAND_PAGE_REFRESH": {
+            "gestures": [
+              "62"
+            ],
+            "shortcuts": [
+              "ctrl+r",
+              "f5"
+            ]
+          },
+          "COMMAND_PAGE_RELOAD_NOCACHE": {
+            "shortcuts": [
+              "ctrl+shift+r",
+              "ctrl+f5"
+            ]
+          },
+          "COMMAND_PAGE_REWIND": {
+            "gestures": [
+              "42"
+            ]
+          },
+          "COMMAND_PRINT_PAGE": {
+            "shortcuts": [
+              "ctrl+p"
+            ]
+          },
+          "COMMAND_READERVIEW_TOGGLE": {
+            "shortcuts": []
+          },
+          "COMMAND_SAVE_PAGE": {
+            "shortcuts": [
+              "ctrl+s"
+            ]
+          },
+          "COMMAND_SHOW_BOOKMARKS": {
+            "shortcuts": [
+              "ctrl+b"
+            ]
+          },
+          "COMMAND_SHOW_BOOKMARK_BAR": {
+            "shortcuts": [
+              "ctrl+shift+b"
+            ]
+          },
+          "COMMAND_SHOW_CLEAR_PRIVATE_DATA": {
+            "shortcuts": [
+              "ctrl+shift+del"
+            ]
+          },
+          "COMMAND_SHOW_DOWNLOADS_PANEL": {
+            "shortcuts": [
+              "ctrl+shift+d",
+              "ctrl+j"
+            ]
+          },
+          "COMMAND_SHOW_EXTENSIONS": {
+            "shortcuts": [
+              "ctrl+shift+e"
+            ]
+          },
+          "COMMAND_SHOW_HELP": {
+            "shortcuts": [
+              "f1"
+            ]
+          },
+          "COMMAND_SHOW_HISTORY": {
+            "shortcuts": [
+              "ctrl+h"
+            ]
+          },
+          "COMMAND_SHOW_HISTORY_PANEL": {
+            "shortcuts": [
+              "ctrl+shift+h"
+            ]
+          },
+          "COMMAND_SHOW_HOMEPAGE": {
+            "shortcuts": [
+              "alt+home"
+            ]
+          },
+          "COMMAND_SHOW_KEYBOARDSHORTCUTS": {
+            "shortcuts": [
+              "ctrl+f1"
+            ]
+          },
+          "COMMAND_SHOW_MAIL_PANEL": {
+            "shortcuts": [
+              "ctrl+shift+m"
+            ]
+          },
+          "COMMAND_SHOW_NEXT_PANEL": {
+            "shortcuts": [
+              "alt+f7"
+            ]
+          },
+          "COMMAND_SHOW_NOTES_PANEL": {
+            "shortcuts": [
+              "ctrl+shift+o"
+            ]
+          },
+          "COMMAND_SHOW_PREVIOUS_PANEL": {
+            "shortcuts": [
+              "alt+shift+f7"
+            ]
+          },
+          "COMMAND_SHOW_QUICK_COMMANDS": {
+            "shortcuts": [
+              "ctrl+e",
+              "f2"
+            ]
+          },
+          "COMMAND_SHOW_SETTINGS": {
+            "shortcuts": [
+              "ctrl+f12"
+            ]
+          },
+          "COMMAND_SHOW_TAB_BUTTON_POPOUT": {
+            "shortcuts": [
+              "ctrl+shift+a"
+            ]
+          },
+          "COMMAND_SHOW_WORKSPACE_MENU": {
+            "shortcuts": []
+          },
+          "COMMAND_SPATNAV_DOWN": {
+            "shortcuts": [
+              "shift+down",
+              "s"
+            ]
+          },
+          "COMMAND_SPATNAV_LEFT": {
+            "shortcuts": [
+              "shift+left",
+              "a"
+            ]
+          },
+          "COMMAND_SPATNAV_RIGHT": {
+            "shortcuts": [
+              "shift+right",
+              "d"
+            ]
+          },
+          "COMMAND_SPATNAV_UP": {
+            "shortcuts": [
+              "shift+up",
+              "w"
+            ]
+          },
+          "COMMAND_STOP_PAGE": {
+            "gestures": [
+              "6"
+            ],
+            "shortcuts": [
+              "esc"
+            ]
+          },
+          "COMMAND_TAB_MOVE_BACKWARD": {
+            "shortcuts": [
+              "ctrl+shift+pageup"
+            ]
+          },
+          "COMMAND_TAB_MOVE_FORWARD": {
+            "shortcuts": [
+              "ctrl+shift+pagedown"
+            ]
+          },
+          "COMMAND_TAB_REOPEN_RECENTLY_CLOSED": {
+            "gestures": [
+              "60"
+            ],
+            "shortcuts": [
+              "ctrl+shift+t",
+              "ctrl+z"
+            ]
+          },
+          "COMMAND_TAB_STACK_TILE_GRID": {
+            "shortcuts": [
+              "ctrl+f7"
+            ]
+          },
+          "COMMAND_TAB_STACK_TILE_HORIZONTAL": {
+            "shortcuts": [
+              "ctrl+f8"
+            ]
+          },
+          "COMMAND_TAB_STACK_TILE_VERTICAL": {
+            "shortcuts": [
+              "ctrl+f9"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_1": {
+            "shortcuts": [
+              "ctrl+1",
+              "ctrl+numpad1"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_2": {
+            "shortcuts": [
+              "ctrl+2",
+              "ctrl+numpad2"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_3": {
+            "shortcuts": [
+              "ctrl+3",
+              "ctrl+numpad3"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_4": {
+            "shortcuts": [
+              "ctrl+4",
+              "ctrl+numpad4"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_5": {
+            "shortcuts": [
+              "ctrl+5",
+              "ctrl+numpad5"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_6": {
+            "shortcuts": [
+              "ctrl+6",
+              "ctrl+numpad6"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_7": {
+            "shortcuts": [
+              "ctrl+7",
+              "ctrl+numpad7"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_8": {
+            "shortcuts": [
+              "ctrl+8",
+              "ctrl+numpad8"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_BACK_HISTORY": {
+            "shortcuts": [
+              "3",
+              "numpad3"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_BACK_ORDER": {
+            "shortcuts": [
+              "ctrl+pageup",
+              "1",
+              "numpad1"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_BACK_SETTING": {
+            "shortcuts": [
+              "ctrl+shift+tab"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_FORWARD_HISTORY": {
+            "shortcuts": [
+              "4",
+              "numpad4"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_FORWARD_ORDER": {
+            "shortcuts": [
+              "ctrl+pagedown",
+              "2",
+              "numpad2"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_FORWARD_SETTING": {
+            "shortcuts": [
+              "ctrl+tab"
+            ]
+          },
+          "COMMAND_TAB_SWITCH_LAST": {
+            "shortcuts": [
+              "ctrl+9",
+              "ctrl+numpad9"
+            ]
+          },
+          "COMMAND_TAB_THUMBNAIL": {
+            "shortcuts": []
+          },
+          "COMMAND_TAB_TRANSLATE_PAGE": {
+            "shortcuts": []
+          },
+          "COMMAND_TAB_VIEW_PAGE_SOURCE": {
+            "shortcuts": [
+              "ctrl+u"
+            ]
+          },
+          "COMMAND_TASK_MANAGER": {
+            "shortcuts": [
+              "shift+esc"
+            ]
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_ADDRESS_BAR": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_BOOKMARK_BAR": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_BOTTOM": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_LEFT": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_PANEL": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_RIGHT": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_STATUS_BAR": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_TAB_BAR": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_AUTO_HIDE_TOP": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_CARET_BROWSING": {
+            "shortcuts": [
+              "shift+f7"
+            ]
+          },
+          "COMMAND_TOGGLE_FOOTER": {
+            "shortcuts": [
+              "ctrl+shift+s"
+            ]
+          },
+          "COMMAND_TOGGLE_FORCE_DARK_MODE": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_IMAGES": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_MENU_POSITION": {
+            "shortcuts": []
+          },
+          "COMMAND_TOGGLE_PANEL": {
+            "shortcuts": [
+              "f4"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_1": {
+            "shortcuts": [
+              "ctrl+shift+1"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_10": {
+            "shortcuts": []
+          },
+          "COMMAND_WORKSPACE_SWITCH_2": {
+            "shortcuts": [
+              "ctrl+shift+2"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_3": {
+            "shortcuts": [
+              "ctrl+shift+3"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_4": {
+            "shortcuts": [
+              "ctrl+shift+4"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_5": {
+            "shortcuts": [
+              "ctrl+shift+5"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_6": {
+            "shortcuts": [
+              "ctrl+shift+6"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_7": {
+            "shortcuts": [
+              "ctrl+shift+7"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_8": {
+            "shortcuts": [
+              "ctrl+shift+8"
+            ]
+          },
+          "COMMAND_WORKSPACE_SWITCH_9": {
+            "shortcuts": [
+              "ctrl+shift+9"
+            ]
+          }
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.address_bar.autocomplete.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.autocomplete.suffix_expansion.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.autocomplete.suffix_expansion.value": {
+      "default": "com",
+      "type": "string"
+    },
+    "vivaldi.address_bar.autocomplete.tld": {
+      "default": "com",
+      "type": "string"
+    },
+    "vivaldi.address_bar.extensions.hidden_extensions": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.address_bar.extensions.render_in_dropdown": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.extensions.show_all_toggle": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.extensions.show_hidden_toggle": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.extensions.show_toggle": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.extensions.visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.highlight_base_domain": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.inline_search.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.inline_search.suggest_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.inline_search.suggest_on_nickname": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.bookmarks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.bookmarks_boosted": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.cutcopy_encoded": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.dropdown_size": {
+      "default": 12,
+      "type": "integer"
+    },
+    "vivaldi.address_bar.omnibox.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.search_history_enable": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_bookmarks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_browser_history": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_nicknames": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_search_history": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_sync_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_typed_history": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_typed_history_button": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.omnibox.show_vivaldi_calculator": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.position": {
+      "default": 0,
+      "names": {
+        "bottom": 1,
+        "top": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "top",
+          "value": 0
+        },
+        {
+          "caption": "bottom",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.address_bar.search.allow_extension_override": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.always_show_dropdown_badge": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.direct_match_boosted": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.direct_match_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.display": {
+      "default": 0,
+      "names": {
+        "button": 1,
+        "field": 0,
+        "off": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "field",
+          "value": 0
+        },
+        {
+          "caption": "button",
+          "value": 1
+        },
+        {
+          "caption": "disabled",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.address_bar.search.field_width": {
+      "default": 210,
+      "type": "integer"
+    },
+    "vivaldi.address_bar.search.hidden_direct_match_providers": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.address_bar.search.in_new_tab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.keep_selected": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.keep_typed_text": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.show_favicon": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.show_keyword": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.suggest_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.search.typed_history": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.address_bar.select_on_click": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.show_blocker_warning": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.show_full_url": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.show_progress": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.show_pwa_install": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.show_qr_generator": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.show_search_suggestions_warning": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.address_bar.strip_javascript_on_paste": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.address_bar.url_open_shortcut": {
+      "default": 0,
+      "names": {
+        "alt": 0,
+        "shift": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "alt",
+          "value": 0
+        },
+        {
+          "caption": "shift",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.address_bar.visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.appearance.css_ui_mods_directory": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.appearance.density": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.appearance.disable_title_bar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.appearance.force_dark_mode_theme": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.appearance.hud.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.appearance.range_buttons": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.appearance.tree_columns.entries": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.auto_hide.address_bar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.bookmarks_bar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.in_fullscreen": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.panel": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.show_introduction": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.status_bar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.auto_hide.tab_bar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.biscuit.auto_hide_animation_speed": {
+      "default": 100,
+      "type": "integer"
+    },
+    "vivaldi.biscuit.auto_hide_close_delay": {
+      "default": 800,
+      "type": "integer"
+    },
+    "vivaldi.biscuit.auto_hide_closing_animation_speed": {
+      "default": 300,
+      "type": "integer"
+    },
+    "vivaldi.biscuit.auto_hide_inactive_delay": {
+      "default": 1500,
+      "type": "integer"
+    },
+    "vivaldi.biscuit.force_tab_button_suggestion": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.biscuit.hide_window_controls": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.biscuit.load_bookmarks": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.biscuit.log_components": {
+      "default": {
+        "Calendar": true,
+        "Feeds": true,
+        "Mail": true,
+        "oAuth": true
+      },
+      "type": "object"
+    },
+    "vivaldi.biscuit.log_level": {
+      "default": 1,
+      "names": {
+        "debug": 4,
+        "error": 2,
+        "info": 0,
+        "none": 3,
+        "warn": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "info",
+          "value": 0
+        },
+        {
+          "caption": "warn",
+          "value": 1
+        },
+        {
+          "caption": "error",
+          "value": 2
+        },
+        {
+          "caption": "none",
+          "value": 3
+        },
+        {
+          "caption": "debug",
+          "value": 4
+        }
+      ]
+    },
+    "vivaldi.biscuit.log_rocker_gestures": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.biscuit.promote": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.biscuit.rainbow_progress": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.biscuit.stand_up_notification": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.biscuit.version": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.bar.display": {
+      "default": 0,
+      "names": {
+        "default": 0,
+        "icon": 2,
+        "icon-except-folders": 3,
+        "text": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "default",
+          "value": 0
+        },
+        {
+          "caption": "text",
+          "value": 1
+        },
+        {
+          "caption": "icon",
+          "value": 2
+        },
+        {
+          "caption": "iconexceptfolders",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.bookmarks.bar.folder_ids": {
+      "default": [
+        "1"
+      ],
+      "type": "list"
+    },
+    "vivaldi.bookmarks.bar.position": {
+      "default": 0,
+      "names": {
+        "bottom": 1,
+        "top": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "top",
+          "value": 0
+        },
+        {
+          "caption": "bottom",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.bookmarks.bar.sorting": {
+      "default": {
+        "sortField": "manually",
+        "sortOrder": 1
+      },
+      "type": "object"
+    },
+    "vivaldi.bookmarks.bar.visible": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.confirm_adding": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.confirm_opening": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.confirm_opening_threshold": {
+      "default": 20,
+      "type": "integer"
+    },
+    "vivaldi.bookmarks.deleted_partners": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.bookmarks.fetch_page_metadata": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.language": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.bookmarks.manager.sorting": {
+      "default": {
+        "sortField": "manually",
+        "sortOrder": 1
+      },
+      "type": "object"
+    },
+    "vivaldi.bookmarks.open_in_new_tab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.panel.editor_height": {
+      "default": 230,
+      "type": "integer"
+    },
+    "vivaldi.bookmarks.panel.sorting": {
+      "default": {
+        "sortField": "manually",
+        "sortOrder": 1
+      },
+      "type": "object"
+    },
+    "vivaldi.bookmarks.save_folder": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.bookmarks.single_click_opens": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.underline_menu_letter": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.bookmarks.version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.calendar.auto_adjust_end": {
+      "default": 0,
+      "names": {
+        "always": 0,
+        "never": 1,
+        "timed-only": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "always",
+          "value": 0
+        },
+        {
+          "caption": "never",
+          "value": 1
+        },
+        {
+          "caption": "timed_only",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.calendar.auto_tab_datetime": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.click_outside": {
+      "default": 1,
+      "names": {
+        "cancel": 0,
+        "save-and-close": 1,
+        "save-and-new-deprecated": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "cancel",
+          "value": 0
+        },
+        {
+          "caption": "save_and_close",
+          "value": 1
+        },
+        {
+          "caption": "save_and_new_DEPRECATED",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.calendar.click_time_slot": {
+      "default": 1,
+      "names": {
+        "create": 1,
+        "select": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "select",
+          "value": 0
+        },
+        {
+          "caption": "create",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.calendar.collapse_hours": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.date_format": {
+      "default": 1,
+      "names": {
+        "language": 0,
+        "system": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "language",
+          "value": 0
+        },
+        {
+          "caption": "system",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.calendar.day_ends": {
+      "default": 17,
+      "type": "integer"
+    },
+    "vivaldi.calendar.day_starts": {
+      "default": 8,
+      "type": "integer"
+    },
+    "vivaldi.calendar.default_account_id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.calendar.default_allday_notification": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.default_allday_notification_time": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.calendar.default_calendar_id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.calendar.default_duration": {
+      "default": 3600000,
+      "type": "integer"
+    },
+    "vivaldi.calendar.default_notification": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.calendar.default_task_calendar_id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.calendar.display.density": {
+      "default": 2,
+      "names": {
+        "compact": 1,
+        "full": 2,
+        "minimal": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "minimal",
+          "value": 0
+        },
+        {
+          "caption": "compact",
+          "value": 1
+        },
+        {
+          "caption": "full",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.calendar.display.dim_past_events": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.display.event_icons": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.display.week_number": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.display_mode": {
+      "default": 3,
+      "names": {
+        "agenda": 5,
+        "day": 0,
+        "month": 3,
+        "multiweek": 2,
+        "week": 1,
+        "year": 4
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "day",
+          "value": 0
+        },
+        {
+          "caption": "week",
+          "value": 1
+        },
+        {
+          "caption": "multiweek",
+          "value": 2
+        },
+        {
+          "caption": "month",
+          "value": 3
+        },
+        {
+          "caption": "year",
+          "value": 4
+        },
+        {
+          "caption": "agenda",
+          "value": 5
+        }
+      ]
+    },
+    "vivaldi.calendar.edit_mode": {
+      "default": 0,
+      "names": {
+        "inline": 0,
+        "popup": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "inline",
+          "value": 0
+        },
+        {
+          "caption": "popup",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.calendar.handle_ics_downloads": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.handle_webcal_links": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.hidden_hides_notifications": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.last_notification_time": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.calendar.mail_account": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.calendar.manager_filter": {
+      "default": {
+        "displayMode": "month",
+        "showCompletedTasks": false
+      },
+      "type": "object"
+    },
+    "vivaldi.calendar.notification_fullscreen": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.notification_sound": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.calendar.notification_type": {
+      "default": 1,
+      "names": {
+        "burn": 3,
+        "dialog": 1,
+        "melt": 2,
+        "none": 4,
+        "system": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "system",
+          "value": 0
+        },
+        {
+          "caption": "dialog",
+          "value": 1
+        },
+        {
+          "caption": "melt",
+          "value": 2
+        },
+        {
+          "caption": "burn",
+          "value": 3
+        },
+        {
+          "caption": "none",
+          "value": 4
+        }
+      ]
+    },
+    "vivaldi.calendar.notification_volume": {
+      "default": 100,
+      "type": "integer"
+    },
+    "vivaldi.calendar.onboarding_shown": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.only_hourly_divider": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.only_hourly_keynav": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.panel_calendar_height": {
+      "default": 180,
+      "type": "integer"
+    },
+    "vivaldi.calendar.panel_display_mode": {
+      "default": 0,
+      "names": {
+        "agenda": 5,
+        "day": 0,
+        "week": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "day",
+          "value": 0
+        },
+        {
+          "caption": "week",
+          "value": 1
+        },
+        {
+          "caption": "agenda",
+          "value": 5
+        }
+      ]
+    },
+    "vivaldi.calendar.panel_filter": {
+      "default": {
+        "displayMode": "agenda",
+        "showCompletedTasks": false
+      },
+      "type": "object"
+    },
+    "vivaldi.calendar.relative_dates": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.send_invite_email_action": {
+      "default": 0,
+      "names": {
+        "ask": 0,
+        "cancel": 1,
+        "send": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "ask",
+          "value": 0
+        },
+        {
+          "caption": "cancel",
+          "value": 1
+        },
+        {
+          "caption": "send",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.calendar.show_day_sidebar": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.show_tasks_sidebar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.start_of_week": {
+      "default": 0,
+      "names": {
+        "friday": 6,
+        "monday": 2,
+        "saturday": 7,
+        "sunday": 1,
+        "system": 0,
+        "thursday": 5,
+        "tuesday": 3,
+        "wednesday": 4
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "system",
+          "value": 0
+        },
+        {
+          "caption": "sunday",
+          "value": 1
+        },
+        {
+          "caption": "monday",
+          "value": 2
+        },
+        {
+          "caption": "tuesday",
+          "value": 3
+        },
+        {
+          "caption": "wednesday",
+          "value": 4
+        },
+        {
+          "caption": "thursday",
+          "value": 5
+        },
+        {
+          "caption": "friday",
+          "value": 6
+        },
+        {
+          "caption": "saturday",
+          "value": 7
+        }
+      ]
+    },
+    "vivaldi.calendar.status.button_style": {
+      "default": 0,
+      "names": {
+        "image": 0,
+        "image-and-text": 2,
+        "text": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "image",
+          "value": 0
+        },
+        {
+          "caption": "text",
+          "value": 1
+        },
+        {
+          "caption": "imageandtext",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.calendar.status.selected_pane": {
+      "default": 3,
+      "names": {
+        "accounts": 0,
+        "events": 3,
+        "logs": 2,
+        "notifications": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "accounts",
+          "value": 0
+        },
+        {
+          "caption": "notifications",
+          "value": 1
+        },
+        {
+          "caption": "logs",
+          "value": 2
+        },
+        {
+          "caption": "events",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.calendar.status.view_log_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.calendar.task_panel_filter": {
+      "default": {
+        "displayMode": "agenda",
+        "showCompletedTasks": false
+      },
+      "type": "object"
+    },
+    "vivaldi.calendar.templates_version": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.calendar.time_increments": {
+      "default": 15,
+      "type": "integer"
+    },
+    "vivaldi.calendar.week_number_rule": {
+      "default": 0,
+      "names": {
+        "1": 1,
+        "4": 0,
+        "7": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "4",
+          "value": 0
+        },
+        {
+          "caption": "1",
+          "value": 1
+        },
+        {
+          "caption": "7",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.chained_commands.command_list": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.chained_commands.deleted_command_list": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.chained_commands.version": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.clear_private_data.entries": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.clear_private_data.range": {
+      "default": 0,
+      "names": {
+        "everything": 4,
+        "past-4-weeks": 3,
+        "past-day": 1,
+        "past-hour": 0,
+        "past-week": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "past_hour",
+          "value": 0
+        },
+        {
+          "caption": "past_day",
+          "value": 1
+        },
+        {
+          "caption": "past_week",
+          "value": 2
+        },
+        {
+          "caption": "past_4_weeks",
+          "value": 3
+        },
+        {
+          "caption": "everything",
+          "value": 4
+        }
+      ]
+    },
+    "vivaldi.clock.alarm_presets": {
+      "default": [
+        {
+          "hour": 11,
+          "id": "2",
+          "minute": 30,
+          "name": "Lunch"
+        },
+        {
+          "hour": 15,
+          "id": "3",
+          "minute": 0,
+          "name": "Meeting"
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.clock.button_show_date": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.clock.button_show_name": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.clock.button_style": {
+      "default": 1,
+      "names": {
+        "image": 0,
+        "image-and-text": 2,
+        "text": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "image",
+          "value": 0
+        },
+        {
+          "caption": "text",
+          "value": 1
+        },
+        {
+          "caption": "imageandtext",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.clock.countdown_presets": {
+      "default": [
+        {
+          "id": "1",
+          "name": "Break",
+          "seconds": 300
+        },
+        {
+          "id": "3",
+          "name": "Pomodoro",
+          "seconds": 1500
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.clock.mode": {
+      "default": 0,
+      "names": {
+        "alarm": 1,
+        "countdown": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "countdown",
+          "value": 0
+        },
+        {
+          "caption": "alarm",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.clock.notification_sound": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.clock.show_seconds": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.clock.timers": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.contact.panel.editor.height": {
+      "default": 230,
+      "type": "integer"
+    },
+    "vivaldi.contact.panel.sorting": {
+      "default": {
+        "sortField": "name",
+        "sortOrder": 2
+      },
+      "type": "object"
+    },
+    "vivaldi.context_dialogs.seen": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.dashboard.column_limit": {
+      "default": 4,
+      "type": "integer"
+    },
+    "vivaldi.dashboard.columns": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.dashboard.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.dashboard.sticky_notes": {
+      "default": [
+        {
+          "content": "",
+          "widgetId": "4"
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.dashboard.top_sites_hide_suggestions": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.dashboard.widgets": {
+      "default": [
+        {
+          "speeddialGroupId": "-1"
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.direct_match.update_interval": {
+      "default": 24,
+      "type": "integer"
+    },
+    "vivaldi.dot_net.username": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.downloads.avoid_target_filenamecollisions_when_saving_as": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.downloads.notify_on_complete": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.downloads.open_panel_on_new": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.downloads.panel.editor_height": {
+      "default": 246,
+      "type": "integer"
+    },
+    "vivaldi.downloads.panel.sorting": {
+      "default": {
+        "sortField": "startTime",
+        "sortOrder": 2
+      },
+      "type": "object"
+    },
+    "vivaldi.downloads.start_automatically": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.downloads.update_default_download_when_saving_as": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.features.calendar": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.features.feeds": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.features.mail": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.geolocation.accuracy": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.geolocation.default_location_id": {
+      "default": "b7d85431-8501-488a-adaa-7431f3fdea0a",
+      "type": "string"
+    },
+    "vivaldi.geolocation.latitude": {
+      "default": 52.520007,
+      "type": "number"
+    },
+    "vivaldi.geolocation.list": {
+      "default": [
+        {
+          "lat": 52.520007,
+          "locale": "de",
+          "location_id": "b7d85431-8501-488a-adaa-7431f3fdea0a",
+          "long": 13.404954,
+          "name": "Berlin",
+          "timezone": "Europe/Berlin"
+        },
+        {
+          "lat": 35.689487,
+          "locale": "ja",
+          "location_id": "f8282ae9-e6f3-45b8-a5d2-7858de890f32",
+          "long": 139.691706,
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo"
+        },
+        {
+          "lat": 37.774929,
+          "locale": "en-US",
+          "location_id": "a94f1743-e3da-4f7b-96c4-8538a736a83b",
+          "long": -122.419416,
+          "name": "San Francisco",
+          "timezone": "America/Los_Angeles"
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.geolocation.longitude": {
+      "default": 13.404954,
+      "type": "number"
+    },
+    "vivaldi.geolocation.use_override": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.history.days_to_keep_visits": {
+      "default": 91,
+      "type": "integer"
+    },
+    "vivaldi.homepage": {
+      "default": "chrome://vivaldi-webui/startpage",
+      "type": "string"
+    },
+    "vivaldi.homepage_cache": {
+      "default": "https://vivaldi.com/",
+      "type": "string"
+    },
+    "vivaldi.hue.bridge_ip": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.hue.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.hue.lights": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.hue.username": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.incognito.show_intro": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.keyboard.shortcuts.alt_opens_menu": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.keyboard.shortcuts.browser_priority_list": {
+      "default": [
+        "ctrl+t",
+        "ctrl+w",
+        "ctrl+q",
+        "ctrl+n",
+        "ctrl+shift+t",
+        "ctrl+shift+n",
+        "ctrl+shift+w"
+      ],
+      "type": "list"
+    },
+    "vivaldi.keyboard.shortcuts.enable": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.keyboard.shortcuts.enable_single_key": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.keyboard.shortcuts.enable_single_key_for_mail": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.keyboard.shortcuts.space_fast_forwards": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.keyboard.tab_to_all": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.keyboard.tab_to_all_uses_system_default": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.layouts.saved": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.layouts.selected": {
+      "default": "classic",
+      "type": "string"
+    },
+    "vivaldi.list.selections": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.mail.accounts": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.mail.add_archive_folder": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.auto_generate_contacts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.auto_mark_as_read": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.bar_visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.check_interval": {
+      "default": 1,
+      "names": {
+        "fifteen-minutes": 1,
+        "manual": 2,
+        "one-minute": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "one_minute",
+          "value": 0
+        },
+        {
+          "caption": "fifteen_minutes",
+          "value": 1
+        },
+        {
+          "caption": "manual",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.mail.color_quoted_text": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.compose_format": {
+      "default": 0,
+      "names": {
+        "plain-text": 1,
+        "rich-text": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "richtext",
+          "value": 0
+        },
+        {
+          "caption": "plaintext",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.compose_headers_hidden": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.mail.compose_reply_same_format": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.composer_colors": {
+      "default": 0,
+      "names": {
+        "black-on-white": 0,
+        "inherit-themes": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "black_on_white",
+          "value": 0
+        },
+        {
+          "caption": "inherit_themes",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.contact_default_action": {
+      "default": 1,
+      "names": {
+        "compose": 0,
+        "view-all-messages": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "compose",
+          "value": 0
+        },
+        {
+          "caption": "viewAllMessages",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.counters.panel.archive_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.counters.panel.drafts_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.counters.panel.junk_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.counters.panel.switcher_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.counters.panel.trash_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.counters.panel.unseen_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.counters.status_button_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.default_account": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.mail.delete_in_other_locations": {
+      "default": 0,
+      "names": {
+        "accounts": 3,
+        "ask": 0,
+        "folders": 2,
+        "selected": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "ask",
+          "value": 0
+        },
+        {
+          "caption": "selected",
+          "value": 1
+        },
+        {
+          "caption": "folders",
+          "value": 2
+        },
+        {
+          "caption": "accounts",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.mail.display_mail_panel_viewing_mail": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.floating_composer": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.floating_composer_size.height": {
+      "default": 800,
+      "type": "integer"
+    },
+    "vivaldi.mail.floating_composer_size.left": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.mail.floating_composer_size.top": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.mail.floating_composer_size.width": {
+      "default": 990,
+      "type": "integer"
+    },
+    "vivaldi.mail.imap_logs_on": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.import.selected_pane": {
+      "default": 0,
+      "names": {
+        "import": 0,
+        "status": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "import",
+          "value": 0
+        },
+        {
+          "caption": "status",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.include_identifying_headers": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.is_turned_off": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.label_items.hide": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.mail.label_items.order": {
+      "default": [
+        "$label1",
+        "$label2",
+        "$label3",
+        "$label4",
+        "$label5"
+      ],
+      "type": "list"
+    },
+    "vivaldi.mail.last_sent_from": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.mail.list_buttons": {
+      "default": 0,
+      "names": {
+        "icons-only": 1,
+        "text-menu": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "text_menu",
+          "value": 0
+        },
+        {
+          "caption": "icons_only",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.mailto_in_vivaldi": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.mark_delete_in_other_locations": {
+      "default": 0,
+      "names": {
+        "accounts": 3,
+        "ask": 0,
+        "folders": 2,
+        "selected": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "ask",
+          "value": 0
+        },
+        {
+          "caption": "selected",
+          "value": 1
+        },
+        {
+          "caption": "folders",
+          "value": 2
+        },
+        {
+          "caption": "accounts",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.mail.message_attachment_open_folder_path": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.mail.message_attachment_save_folder_path": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.mail.message_attachment_start_save_automatically": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.message_list_jump_to_latest": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.message_list_preview": {
+      "default": 2,
+      "type": "integer"
+    },
+    "vivaldi.mail.message_list_preview_vertical_only": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.message_text_settings": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.mail.notifications": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.notifications_on_successfully_sent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.notifications_sound_on": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.open_panel_automatically_viewing_mail": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_activity_indicators_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.order": {
+      "default": [
+        "ALL_MESSAGES",
+        "CUSTOM_FOLDERS",
+        "MAILING_LISTS",
+        "FILTERS",
+        "FLAGS",
+        "LABELS",
+        "FEEDS",
+        "ACCOUNTS"
+      ],
+      "type": "list"
+    },
+    "vivaldi.mail.panel_items.show.accounts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.all_messages": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.custom_folders": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.feeds": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.filters": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.flags": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.labels": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_items.show.mailing_lists": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.panel_show_error_messages": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.preferred_rendering": {
+      "default": 0,
+      "names": {
+        "plain-text": 1,
+        "prefer-html": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "prefer_html",
+          "value": 0
+        },
+        {
+          "caption": "plaintext",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.prefetch_on_demand": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.quick_reply_height": {
+      "default": 150,
+      "type": "integer"
+    },
+    "vivaldi.mail.quick_reply_quote": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.read_headers_hidden": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.mail.search_folder": {
+      "default": "all",
+      "type": "string"
+    },
+    "vivaldi.mail.search_on_enter": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.search_sort_field": {
+      "default": 3,
+      "names": {
+        "received-date": 0,
+        "sender": 1,
+        "subject": 2,
+        "threads": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "receivedDate",
+          "value": 0
+        },
+        {
+          "caption": "sender",
+          "value": 1
+        },
+        {
+          "caption": "subject",
+          "value": 2
+        },
+        {
+          "caption": "threads",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.mail.search_sort_field_per_folder": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.mail.search_sort_field_sent": {
+      "default": 0,
+      "names": {
+        "recipient": 1,
+        "sent-date": 0,
+        "subject": 2,
+        "threads": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "sentDate",
+          "value": 0
+        },
+        {
+          "caption": "recipient",
+          "value": 1
+        },
+        {
+          "caption": "subject",
+          "value": 2
+        },
+        {
+          "caption": "threads",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.mail.search_sort_order": {
+      "default": 0,
+      "names": {
+        "ascending": 0,
+        "descending": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "ascending",
+          "value": 0
+        },
+        {
+          "caption": "descending",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.send_or_queue": {
+      "default": 0,
+      "names": {
+        "queue": 1,
+        "send": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "send",
+          "value": 0
+        },
+        {
+          "caption": "queue",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mail.show_quick_reply": {
+      "default": "show",
+      "type": "string"
+    },
+    "vivaldi.mail.show_unsubscribed": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.single_click_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mail.smtp_logs_on": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.status.button_style": {
+      "default": 0,
+      "names": {
+        "image": 0,
+        "image-and-text": 2,
+        "text": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "image",
+          "value": 0
+        },
+        {
+          "caption": "text",
+          "value": 1
+        },
+        {
+          "caption": "imageandtext",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.mail.status.selected_account": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.mail.status.selected_pane": {
+      "default": 1,
+      "names": {
+        "accounts": 0,
+        "logs": 2,
+        "messages": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "accounts",
+          "value": 0
+        },
+        {
+          "caption": "messages",
+          "value": 1
+        },
+        {
+          "caption": "logs",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.mail.status.view_log_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mail.view_dimensions": {
+      "default": {
+        "height": 240,
+        "width": 400,
+        "width_wide": 600
+      },
+      "type": "object"
+    },
+    "vivaldi.mail.view_layout": {
+      "default": 1,
+      "names": {
+        "horizontal": 0,
+        "vertical": 1,
+        "vertical-wide": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "horizontal",
+          "value": 0
+        },
+        {
+          "caption": "vertical",
+          "value": 1
+        },
+        {
+          "caption": "vertical_wide",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.mail.vpn_notice_dismissed": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.mail.windows": {
+      "default": 0,
+      "names": {
+        "all-windows": 1,
+        "single-window": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "single_window",
+          "value": 0
+        },
+        {
+          "caption": "all_windows",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.menu.compact": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.menu.display": {
+      "default": 0,
+      "names": {
+        "top": 1,
+        "vivaldi": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "vivaldi",
+          "value": 0
+        },
+        {
+          "caption": "top",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.menu.icon_type": {
+      "default": 0,
+      "names": {
+        "burger": 1,
+        "icon": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "icon",
+          "value": 0
+        },
+        {
+          "caption": "burger",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.mouse_gestures.alt_gestures_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mouse_gestures.double_click_menu.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.mouse_gestures.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mouse_gestures.rocker_gestures.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mouse_gestures.rocker_gestures.left_to_right": {
+      "default": "b00e2d3c-a9ba-49b8-bce7-1faf1894a5f3",
+      "type": "string"
+    },
+    "vivaldi.mouse_gestures.rocker_gestures.right_to_left": {
+      "default": "f8f93b48-b1ed-43c3-bd65-e7240fd76d3f",
+      "type": "string"
+    },
+    "vivaldi.mouse_gestures.stroke_tolerance": {
+      "default": 20.0,
+      "type": "number"
+    },
+    "vivaldi.mouse_wheel.page_zoom": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.mouse_wheel.tab_switch": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.notes.creation.add_screenshot": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.notes.creation.notify": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.notes.creation.show_panel": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.notes.manager.editor.height": {
+      "default": 600,
+      "type": "integer"
+    },
+    "vivaldi.notes.manager.editor.width": {
+      "default": 600,
+      "type": "integer"
+    },
+    "vivaldi.notes.manager.layout": {
+      "default": 0,
+      "names": {
+        "horizontal": 0,
+        "vertical": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "horizontal",
+          "value": 0
+        },
+        {
+          "caption": "vertical",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.notes.manager.show_markdown": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.notes.manager.sorting": {
+      "default": {
+        "sortField": "dateModified",
+        "sortOrder": 3
+      },
+      "type": "object"
+    },
+    "vivaldi.notes.manager.tree.height": {
+      "default": 40,
+      "type": "integer"
+    },
+    "vivaldi.notes.manager.tree.width": {
+      "default": 50,
+      "type": "integer"
+    },
+    "vivaldi.notes.panel.editor_height": {
+      "default": 300,
+      "type": "integer"
+    },
+    "vivaldi.notes.panel.show_markdown": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.notes.panel.sorting": {
+      "default": {
+        "sortField": "dateModified",
+        "sortOrder": 3
+      },
+      "type": "object"
+    },
+    "vivaldi.oauth.device_id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.oauth.refresh_tokens": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.page.image_loading": {
+      "default": 0,
+      "names": {
+        "always": 0,
+        "cache": 1,
+        "never": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "always",
+          "value": 0
+        },
+        {
+          "caption": "cache",
+          "value": 1
+        },
+        {
+          "caption": "never",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.page.search.in_background": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panel_editor.items": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.as_overlay.auto_close": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.as_overlay.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panels.elements": {
+      "default": [
+        {
+          "id": "PanelBookmarks",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelReadingList",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelDownloads",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelHistory",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelNotes",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelWindow",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelTranslate",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelMail",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelCalendar",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelTasks",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelFeeds",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelContacts",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "id": "PanelSession",
+          "resizable": false,
+          "width": -1
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.panels.lazy_load": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.list": {
+      "default": [
+        {
+          "available": false,
+          "forMailOnly": false,
+          "format": 7,
+          "id": "format",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "bookmarks",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "readinglist",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "downloads",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "history",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "notes",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "tabs",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "translate",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": true,
+          "id": "mail",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "calendar",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": false,
+          "id": "tasks",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": true,
+          "id": "feeds",
+          "resizable": false,
+          "width": -1
+        },
+        {
+          "available": true,
+          "forMailOnly": true,
+          "id": "contacts",
+          "resizable": false,
+          "width": -1
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.panels.position": {
+      "default": 0,
+      "names": {
+        "left": 0,
+        "right": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "left",
+          "value": 0
+        },
+        {
+          "caption": "right",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.panels.show_close_button": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.show_folder_badge": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.show_toggle": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panels.state": {
+      "default": {
+        "barVisible": true,
+        "panelVisible": false,
+        "selectedPanel": "",
+        "width": 34
+      },
+      "type": "object"
+    },
+    "vivaldi.panels.translate.automatic": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panels.translate.paste": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panels.translate.redirect": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panels.version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.panels.web.elements": {
+      "default": [
+        {
+          "faviconUrl": "data:image/png;base64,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",
+          "id": "WEBPANEL_949d4873-deed-4168-b306-92d1848687a5",
+          "mobileMode": true,
+          "title": "Vivaldi Social",
+          "url": "https://social.vivaldi.net/",
+          "zoom": 1
+        },
+        {
+          "faviconUrl": "data:image/png;base64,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",
+          "id": "WEBPANEL_ckmam0bsw00002y5xoafpww5i",
+          "mobileMode": true,
+          "title": "Vivaldi Help",
+          "url": "https://help.vivaldi.com/",
+          "zoom": 1
+        },
+        {
+          "faviconUrl": "data:image/webp;base64,UklGRlwCAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSGcAAAABYFTbapzvDBxFAnUSCZGAhEj4EpDQefi7LiNiAnD21idrfVjMEY5bz/Vj+sWyChcAvkodoCbhq9hD1Yaqp2pSxVLV+vuWqqjiVGVXjaYKVxlSQ8A1BiAUgbPzqzTcWoxkPSnO3gxnAFZQOCDOAQAAEAoAnQEqIAAgAD5JHoxEIqGhFAaoKASEtgBOmUI4G9m/FXh7twDbAeJXusHWUegB0lX7Xfth7O6JgJvZ4vvn30Sv9KudVjcI2s3P4oyl5IWeyiqst6u/4wAA/uvJ+/qbO7/aSf+MX/9117igU9e3u19r1+vs8iL/gzLS6d9//0bChfX45OOTjq3PHXT3//dnpJaZBG1AkBp/vqpvqp/VGf9KVhfesvwSH98pLx/Q5qO+Tm8iN8LzL5/Ufw//6j7jO70Gf+Ty6yr5hseSbzPaL+TftWrlZjyKqnf7qv50Ts/MrpHSnqpdVPzIR82Szo65wIto29P08HHWiH/SkBrDYz337ideZJWEi2By/HkwEYiqzb0hJOy8XnX7mnrqP+g6ow1+84qcS4EwL/+d2R0LMMog6Q6RX/m//Y9Gs4HNVRfCCHWw786Mvr9g9IV09O9Anl9QJera0UZrcHIEhNfVdU+9r9vfH7wEaIFzmGr3Xw3RweZv85Oy+d+wn2y73qDuc34NYe9X9ZNzYCVWRLw8GH4zY6xvRH9G4LLayDppn/4avnxj9pja0ebDNJ/GTlweQtflDlIsedX88j+PS3ajP6ECZ0A7Sbmo2ZVUAAAA",
+          "id": "WEBPANEL_ab405dc9-8312-435b-aea3-1691bc27b4b5",
+          "mobileMode": true,
+          "title": "Vivaldi Radio",
+          "url": "https://radio.vivaldi.net",
+          "zoom": 1
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.panels.web.items": {
+      "default": [
+        {
+          "activeUrl": "",
+          "available": true,
+          "faviconUrl": "data:image/png;base64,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",
+          "faviconUrlValid": true,
+          "id": "ckmam0bsw00002y5xoafpww5i",
+          "mobileMode": true,
+          "origin": "bundle",
+          "resizable": false,
+          "title": "",
+          "url": "https://help.vivaldi.com/",
+          "width": -1,
+          "zoom": 1
+        },
+        {
+          "activeUrl": "",
+          "available": true,
+          "faviconUrl": "data:image/png;base64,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",
+          "faviconUrlValid": true,
+          "id": "ckn7fhhqx0000hc2roo8jshm4",
+          "mobileMode": true,
+          "origin": "bundle",
+          "resizable": false,
+          "title": "",
+          "url": "https://wikipedia.org",
+          "width": -1,
+          "zoom": 1
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.panels.web.list": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.web.modified": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.web.modified_elements": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.web.removed_elements": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.web.removed_items": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.web.removed_list": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.panels.web.toolbar": {
+      "default": {
+        "allControls": true,
+        "deviceControl": true,
+        "showToolbar": true,
+        "zoomControls": false
+      },
+      "type": "object"
+    },
+    "vivaldi.panels.web.version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.panels.window.drag_to_stack": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.inactive_tabs_days": {
+      "default": 21,
+      "type": "integer"
+    },
+    "vivaldi.panels.window.list.order": {
+      "default": [
+        "CURRENT_TABS",
+        "UNREAD_TABS",
+        "WORKSPACES",
+        "DUPLICATE_TABS",
+        "SYNCED_TABS",
+        "INACTIVE_TABS",
+        "TRASH"
+      ],
+      "type": "list"
+    },
+    "vivaldi.panels.window.list.show.current_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.duplicate_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.inactive_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.other_windows": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.synced_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.trash": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.unread_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.list.show.workspaces": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.show_pinned_group": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.show_unread": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.single_click_opens": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.panels.window.sorting": {
+      "default": {
+        "sortField": "manually",
+        "sortOrder": 1
+      },
+      "type": "object"
+    },
+    "vivaldi.panels.window_defaults": {
+      "default": {
+        "barVisible": true,
+        "panelVisible": false,
+        "selectedPanel": "",
+        "width": 34
+      },
+      "type": "object"
+    },
+    "vivaldi.plugins.widevine.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.policy.vpn_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.popups.show_in_tab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.ad_blocker.enable_document_blocking": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.adverse_ad_block.block_list_sha256_url": {
+      "default": "https://downloads.vivaldi.com/blocklist/current.sha256",
+      "type": "string"
+    },
+    "vivaldi.privacy.adverse_ad_block.block_list_url": {
+      "default": "https://downloads.vivaldi.com/blocklist/current.json",
+      "type": "string"
+    },
+    "vivaldi.privacy.adverse_ad_block.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.adverse_ad_block.last_update": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.privacy.adverse_ad_block.update_interval": {
+      "default": 24,
+      "type": "integer"
+    },
+    "vivaldi.privacy.autofill.server_assist": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.block_pings.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.break_mode.introduction_show": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.google_component_extensions.hangout_services": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.google_component_extensions.web_store": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.privacy.partners.exceptions_dismissed": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.privacy.stats.last_shown": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.quick_commands.first_run_tip_dismissed": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.keep_value": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.limit_results": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.match_nickname": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.nickname_match_in_new_tab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.open_url_in_new_tab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.search_english": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.search_priority": {
+      "default": [
+        "CALCULATOR",
+        "NORMAL_COMMAND",
+        "COMMAND_CHAIN",
+        "KEYWORD_SEARCH",
+        "WORKSPACES",
+        "SEND_TAB_TO_SELF",
+        "OPEN_TABS",
+        "BOOKMARK_ITEM_OR_FOLDER",
+        "READING_LIST",
+        "NOTES_SEARCH",
+        "HISTORY",
+        "EXTENSIONS",
+        "PAGE_ACTIONS",
+        "CLOSED_TABS",
+        "SYNCED_TABS",
+        "NAMED_TAB_GROUPS"
+      ],
+      "type": "list"
+    },
+    "vivaldi.quick_commands.show_bookmarks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_calculator": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_closed_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_extensions": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_history": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_notes": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_page_actions": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_reading_list": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.show_synced_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.quick_commands.use_notes_manager": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.razer_chroma.devices": {
+      "default": [
+        "keyboard",
+        "mouse",
+        "mousemat",
+        "chromalink"
+      ],
+      "type": "list"
+    },
+    "vivaldi.razer_chroma.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.razer_chroma.has_shown_promotion": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.reading_list.panel.single_click_opens": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.reading_list.panel.sorting": {
+      "default": {
+        "sortField": "read",
+        "sortOrder": 3
+      },
+      "type": "object"
+    },
+    "vivaldi.reading_list.show_counter": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.rss.counters.panel.switcher_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.rss.detect_feeds": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.rss.embed_youtube_attachments": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.rss.settings": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.rss.show_notifications": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.sessions.dialog.sorting": {
+      "default": {
+        "sortField": "createDateJS",
+        "sortOrder": 1
+      },
+      "type": "object"
+    },
+    "vivaldi.sessions.open_in_new_window": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.sessions.panel.sorting": {
+      "default": {
+        "sortField": "createDateJS",
+        "sortOrder": 1
+      },
+      "type": "object"
+    },
+    "vivaldi.sessions.save_all_workspaces": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.sessions.save_days": {
+      "default": 3,
+      "type": "integer"
+    },
+    "vivaldi.sessions.save_on_exit": {
+      "default": 0,
+      "names": {
+        "off": 1,
+        "on": 2,
+        "prompt": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "prompt",
+          "value": 0
+        },
+        {
+          "caption": "off",
+          "value": 1
+        },
+        {
+          "caption": "on",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.sessions.save_version": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.settings.donation_partner_prompt_dismissed": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.settings.donation_promo_dismissed": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.settings.in_tab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.settings.mono_icons": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.settings.size.height": {
+      "default": 800,
+      "type": "integer"
+    },
+    "vivaldi.settings.size.left": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.settings.size.top": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.settings.size.width": {
+      "default": 990,
+      "type": "integer"
+    },
+    "vivaldi.show_extensions_banner": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.background.color": {
+      "default": "#cccccc",
+      "type": "string"
+    },
+    "vivaldi.startpage.background.color_custom": {
+      "default": "#bfb8b0",
+      "type": "string"
+    },
+    "vivaldi.startpage.image.enable": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.image.path": {
+      "default": "/resources/aurora_light.webp",
+      "type": "string"
+    },
+    "vivaldi.startpage.image.path_custom": {
+      "default": "/resources/aurora_light.webp",
+      "type": "string"
+    },
+    "vivaldi.startpage.image.repeat": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.image.stretch": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.navigation": {
+      "default": 1,
+      "names": {
+        "off": 2,
+        "on": 0,
+        "speed-dial-only": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "on",
+          "value": 0
+        },
+        {
+          "caption": "speed_dial_only",
+          "value": 1
+        },
+        {
+          "caption": "off",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.startpage.navigation_shorcuts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.add_button_visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.allow_dnd": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.columns": {
+      "default": 7,
+      "type": "integer"
+    },
+    "vivaldi.startpage.speed_dial.controls_visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.delete_visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.display_navigation": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.display_search": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.favicon_visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.game_button_show": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.group_settings": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.startpage.speed_dial.group_sorting": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.startpage.speed_dial.order": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.startpage.speed_dial.privacy_stats_show": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.restore_page": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.restore_page_id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startpage.speed_dial.size": {
+      "default": 0,
+      "names": {
+        "fit-to-columns": 6,
+        "huge": 5,
+        "icon": 0,
+        "large": 4,
+        "medium": 3,
+        "small": 2,
+        "tiny": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "icon",
+          "value": 0
+        },
+        {
+          "caption": "tiny",
+          "value": 1
+        },
+        {
+          "caption": "small",
+          "value": 2
+        },
+        {
+          "caption": "medium",
+          "value": 3
+        },
+        {
+          "caption": "large",
+          "value": 4
+        },
+        {
+          "caption": "huge",
+          "value": 5
+        },
+        {
+          "caption": "fit_to_columns",
+          "value": 6
+        }
+      ]
+    },
+    "vivaldi.startpage.speed_dial.titles_visible": {
+      "default": 0,
+      "names": {
+        "always": 0,
+        "hover": 1,
+        "never": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "always",
+          "value": 0
+        },
+        {
+          "caption": "hover",
+          "value": 1
+        },
+        {
+          "caption": "never",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.startpage.speed_dial.tracker_suggestion_show": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startpage.speed_dial.width": {
+      "default": 170,
+      "type": "integer"
+    },
+    "vivaldi.startup.active_days": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.startup.check_is_default": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startup.crash_detection_last_seen_version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.crash_reporting_last_requested": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.startup.crash_reporting_times_shown": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.startup.first_seen_version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.has_seen_feature": {
+      "default": 0,
+      "names": {
+        "mail": 1,
+        "none": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "none",
+          "value": 0
+        },
+        {
+          "caption": "mail",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.startup.has_seen_welcome_page": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startup.keystore_canary": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.last_crash_report_seen": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.last_seen_search_engine_prompt_time": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.startup.last_seen_search_engine_prompt_version": {
+      "default": 0,
+      "type": "integer"
+    },
+    "vivaldi.startup.last_seen_version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.remember_full_screen": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startup.seen_os_deprecation_page": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.startup.share_vivaldi_last_seen_version": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.show_crash_reporting_dialog": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startup.show_ffmpeg_information": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startup.show_git_directory_warning": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.startup.show_media_available_information": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.startup.was_encryption_used": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.status_bar.display": {
+      "default": 0,
+      "names": {
+        "off": 1,
+        "on": 0,
+        "overlay": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "on",
+          "value": 0
+        },
+        {
+          "caption": "off",
+          "value": 1
+        },
+        {
+          "caption": "overlay",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.status_bar.minimized": {
+      "default": 1,
+      "names": {
+        "off": 0,
+        "overlay": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "off",
+          "value": 0
+        },
+        {
+          "caption": "overlay",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.sync.active": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.sync.session_name": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.sync.username": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.system.accent_color": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.system.desktop_theme_color": {
+      "default": 0,
+      "names": {
+        "dark": 1,
+        "light": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "light",
+          "value": 0
+        },
+        {
+          "caption": "dark",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.system.has_desktop_wallpaper_protocol": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.system.highlight_color": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.system.mac.action_on_double_click": {
+      "default": null,
+      "type": "string"
+    },
+    "vivaldi.system.mac.interface_style": {
+      "default": null,
+      "type": "integer"
+    },
+    "vivaldi.system.mac.keyboard_ui_mode": {
+      "default": null,
+      "type": "integer"
+    },
+    "vivaldi.system.mac.menubar_visible_in_fullscreen": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.system.mac.swipe_scroll_direction": {
+      "default": null,
+      "type": "boolean"
+    },
+    "vivaldi.system.search_engine.default.index": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.system.search_engine.default.last_change": {
+      "default": -1,
+      "type": "integer"
+    },
+    "vivaldi.system.show_exit_confirmation_dialog": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.activation.on_clone": {
+      "default": 0,
+      "names": {
+        "last": 1,
+        "right-of-current": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "rightofcurrent",
+          "value": 0
+        },
+        {
+          "caption": "alwayslast",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.tabs.activation.on_close": {
+      "default": 0,
+      "names": {
+        "activation-order": 0,
+        "left": 1,
+        "right": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "activation_order",
+          "value": 0
+        },
+        {
+          "caption": "left",
+          "value": 1
+        },
+        {
+          "caption": "right",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.tabs.activation.prefer_related": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.active_min_size": {
+      "default": 60,
+      "type": "integer"
+    },
+    "vivaldi.tabs.align_next": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.always_load_pinned_after_restore": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.at_edge": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.auto_muting": {
+      "default": 0,
+      "names": {
+        "off": 0,
+        "only-active": 1,
+        "prioritize-active": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "off",
+          "value": 0
+        },
+        {
+          "caption": "onlyActive",
+          "value": 1
+        },
+        {
+          "caption": "prioritizeActive",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.tabs.bar.expand_on_hover": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.bar.height": {
+      "default": 30,
+      "type": "integer"
+    },
+    "vivaldi.tabs.bar.position": {
+      "default": 0,
+      "names": {
+        "bottom": 3,
+        "left": 1,
+        "right": 2,
+        "top": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "top",
+          "value": 0
+        },
+        {
+          "caption": "left",
+          "value": 1
+        },
+        {
+          "caption": "right",
+          "value": 2
+        },
+        {
+          "caption": "bottom",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.tabs.bar.slider_xpos": {
+      "default": 90,
+      "type": "integer"
+    },
+    "vivaldi.tabs.bar.slider_ypos": {
+      "default": 30,
+      "type": "integer"
+    },
+    "vivaldi.tabs.bar.width": {
+      "default": 360,
+      "type": "integer"
+    },
+    "vivaldi.tabs.button.dismissed_suggestions": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.tabs.button.group_order": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.tabs.button.hidden_groups": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.tabs.button.last_suggestion_time": {
+      "default": 0.0,
+      "type": "number"
+    },
+    "vivaldi.tabs.button.read_feature_suggestions": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.tabs.button.show_counters": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.button.show_tips": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.close_button_left": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.close_button_permanent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.close_pinned": {
+      "default": 1,
+      "names": {
+        "bury": 2,
+        "off": 1,
+        "on": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "on",
+          "value": 0
+        },
+        {
+          "caption": "off",
+          "value": 1
+        },
+        {
+          "caption": "bury",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.tabs.close_pinned_in_stack": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.confirm_closing_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.confirm_closing_threshold": {
+      "default": 10,
+      "type": "integer"
+    },
+    "vivaldi.tabs.counter_detection": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.cycle_by_recent_order": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.defer_loading_after_restore": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.dim_hibernated": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.double_click": {
+      "default": 1,
+      "names": {
+        "close": 2,
+        "ignore": 0,
+        "rename": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "ignore",
+          "value": 0
+        },
+        {
+          "caption": "rename",
+          "value": 1
+        },
+        {
+          "caption": "close",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.tabs.double_click_close": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.focus_webview": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.horizontal_scrolling": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.minimize": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.never_close_last": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.new_page.custom_url": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.tabs.new_page.link": {
+      "default": 0,
+      "names": {
+        "blank-page": 2,
+        "custom": 4,
+        "extension": 3,
+        "homepage": 1,
+        "start-page": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "startpage",
+          "value": 0
+        },
+        {
+          "caption": "homepage",
+          "value": 1
+        },
+        {
+          "caption": "blankpage",
+          "value": 2
+        },
+        {
+          "caption": "extension",
+          "value": 3
+        },
+        {
+          "caption": "custom",
+          "value": 4
+        }
+      ]
+    },
+    "vivaldi.tabs.new_placement": {
+      "default": 0,
+      "names": {
+        "directly-right-of-current": 1,
+        "last": 2,
+        "right-of-current": 0,
+        "stack-with-related": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "rightofcurrent",
+          "value": 0
+        },
+        {
+          "caption": "directrightofcurrent",
+          "value": 1
+        },
+        {
+          "caption": "alwayslast",
+          "value": 2
+        },
+        {
+          "caption": "openintabstackwithrelated",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.tabs.open_new_in_background": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.page_load_info": {
+      "default": 1,
+      "names": {
+        "none": 0,
+        "progress-bar": 1,
+        "progress-icon": 2,
+        "spinner": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "none",
+          "value": 0
+        },
+        {
+          "caption": "progress_bar",
+          "value": 1
+        },
+        {
+          "caption": "progress_icon",
+          "value": 2
+        },
+        {
+          "caption": "spinner",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.tabs.restrict_pinned_tabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.selection.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.selection.include_active": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.show_close_button": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.show_pinned_group": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.show_separator": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.show_synced_tabs_button": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.show_trash_can": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.allow_dnd": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.allow_rename": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.auto_editor": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.auto_expand": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.dnd_delay": {
+      "default": 450,
+      "type": "integer"
+    },
+    "vivaldi.tabs.stacking.mode": {
+      "default": 2,
+      "names": {
+        "accordion": 3,
+        "dotted": 1,
+        "off": 0,
+        "substrip": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "off",
+          "value": 0
+        },
+        {
+          "caption": "dotted",
+          "value": 1
+        },
+        {
+          "caption": "substrip",
+          "value": 2
+        },
+        {
+          "caption": "accordion",
+          "value": 3
+        }
+      ]
+    },
+    "vivaldi.tabs.stacking.name_map": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.tabs.stacking.open_accordions": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.tabs.stacking.open_in_current": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.prefer_dotted": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.stacking.substrip_locked": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.thumbnails": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.tiling.collapse_border": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.tiling.drag_and_drop": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.tiling.show_titlebar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.tooltip": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.unread": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.visible": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.visual_switch.enable": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.tabs.visual_switch.list_layout": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.theme.background.user_image": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.theme.dim_blurred": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.theme.is_dark": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.theme.is_dark_private": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.theme.private_window": {
+      "default": "Private",
+      "type": "string"
+    },
+    "vivaldi.theme.schedule.enabled": {
+      "default": 1,
+      "names": {
+        "off": 0,
+        "system": 1,
+        "timeline": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "off",
+          "value": 0
+        },
+        {
+          "caption": "system",
+          "value": 1
+        },
+        {
+          "caption": "timeline",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.theme.schedule.o_s": {
+      "default": {
+        "dark": "Vivaldi2",
+        "light": "Vivaldi1"
+      },
+      "type": "object"
+    },
+    "vivaldi.theme.schedule.timeline": {
+      "default": [
+        {
+          "hours": 7,
+          "id": 0,
+          "minutes": 30,
+          "themeId": "Vivaldi1",
+          "undeletable": true
+        },
+        {
+          "hours": 20,
+          "id": 1,
+          "minutes": 0,
+          "themeId": "Vivaldi2",
+          "undeletable": true
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.theme.simple_scrollbar": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.theme.use_animation": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.themes.current": {
+      "default": "Vivaldi1",
+      "type": "string"
+    },
+    "vivaldi.themes.current_buttons": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.themes.current_private": {
+      "default": "Vivaldi9",
+      "type": "string"
+    },
+    "vivaldi.themes.prefer_custom_buttons": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.themes.prefer_system_accent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.themes.preview": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.themes.system": {
+      "default": [
+        {
+          "accentFromPage": true,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 0.85,
+          "alpha": 0.4,
+          "backgroundImage": "/resources/bg_gradient_09.webp",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 6,
+          "colorAccentBg": "#ef3939",
+          "colorBg": "#f5f5f5",
+          "colorFg": "#383838",
+          "colorHighlightBg": "#5D7AEE",
+          "colorPosition": "unified",
+          "colorWindowBg": "",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg_gradient_09.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi1",
+          "name": "Vivaldi",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 0.75,
+          "alpha": 0.4,
+          "backgroundImage": "/resources/bg_dark-8.png",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 6,
+          "colorAccentBg": "#cfcfcf",
+          "colorBg": "#363536",
+          "colorFg": "#d3d9e3",
+          "colorHighlightBg": "#7aa0ff",
+          "colorPosition": "unified",
+          "colorWindowBg": "#2e2f37",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg_dark-8.png",
+          "engineVersion": 1,
+          "id": "Vivaldi2",
+          "name": "Dark",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0.3,
+          "backgroundImage": "/resources/bg_zen-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 10,
+          "colorAccentBg": "#728a92",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#2f2d2d",
+          "colorHighlightBg": "#657bec",
+          "colorPosition": "unified",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg_zen-8.jpg",
+          "engineVersion": 1,
+          "id": "VivaldiZen",
+          "name": "Zen",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0,
+          "backgroundImage": "/resources/bg_soria-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 10,
+          "colorAccentBg": "#d6dae1",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#2f2d2d",
+          "colorHighlightBg": "#c75a00",
+          "colorPosition": "unified",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg_soria-8.jpg",
+          "engineVersion": 1,
+          "id": "VivaldiSoria",
+          "name": "Soria Moria",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0.2,
+          "backgroundImage": "/resources/bg_forest-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 10,
+          "colorAccentBg": "#5d68fd",
+          "colorBg": "#162e64",
+          "colorFg": "#dbe9ff",
+          "colorHighlightBg": "#f1a8ff",
+          "colorPosition": "unified",
+          "colorWindowBg": "#2e2f37",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg_forest-8.jpg",
+          "dimBlurred": false,
+          "engineVersion": 1,
+          "id": "VivaldiForest",
+          "name": "Sunset Forest",
+          "preferSystemAccent": false,
+          "radius": 8,
+          "simpleScrollbar": false,
+          "transparencyTabBar": true,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 0.52,
+          "backgroundImage": "/resources/bg_kawaii-8.jpg",
+          "backgroundPosition": "stretch",
+          "backgroundSource": "",
+          "blur": 2,
+          "colorAccentBg": "#6b568a",
+          "colorBg": "#f7f1ed",
+          "colorFg": "#2c354e",
+          "colorHighlightBg": "#d52a8e",
+          "colorPosition": "unified",
+          "colorWindowBg": "#2e2f37",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg_kawaii-8.jpg",
+          "dimBlurred": false,
+          "engineVersion": 1,
+          "id": "VivaldiKawaii",
+          "name": "Kawaii Clouds",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "simpleScrollbar": true,
+          "transparencyTabBar": true,
+          "transparencyTabs": true,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 0.85,
+          "backgroundImage": "/resources/bg-paint.webp",
+          "backgroundPosition": "stretch",
+          "blur": 8,
+          "colorAccentBg": "#ff7452",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#585555",
+          "colorHighlightBg": "#1ab5d1",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg-paint.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi10",
+          "name": "Paint",
+          "preferSystemAccent": false,
+          "radius": 6,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 0.85,
+          "backgroundImage": "/resources/bg-soft-pink.webp",
+          "backgroundPosition": "stretch",
+          "blur": 8,
+          "colorAccentBg": "#9e769a",
+          "colorBg": "#f7f7f7",
+          "colorFg": "#5d4b5a",
+          "colorHighlightBg": "#9e769a",
+          "colorWindowBg": "#f7f7f7",
+          "contrast": 0,
+          "defaultBackground": "/resources/bg-soft-pink.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi4",
+          "name": "Soft Pink",
+          "preferSystemAccent": false,
+          "radius": 14,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1
+        },
+        {
+          "accentFromPage": true,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 0.8,
+          "backgroundImage": "/resources/bg_alt_4.webp",
+          "backgroundPosition": "stretch",
+          "blur": 10,
+          "colorAccentBg": "#29b2a4",
+          "colorBg": "#f1efea",
+          "colorFg": "#192419",
+          "colorHighlightBg": "#e9780e",
+          "colorPosition": "unified",
+          "colorWindowBg": "#f1efea",
+          "contrast": 1,
+          "defaultBackground": "/resources/bg_alt_4.webp",
+          "engineVersion": 1,
+          "id": "Vivaldi7",
+          "name": "Beach",
+          "preferSystemAccent": false,
+          "radius": 5,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1.0
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": true,
+          "accentSaturationLimit": 1,
+          "alpha": 1.0,
+          "backgroundImage": "",
+          "backgroundPosition": "stretch",
+          "blur": 0,
+          "buttons": {
+            "Back": "/resources/theme/vivaldi/Back.svg",
+            "BreakMode": "/resources/theme/vivaldi/BreakMode.svg",
+            "CalendarStatus": "/resources/theme/vivaldi/CalendarStatus.svg",
+            "CaptureImages": "/resources/theme/vivaldi/CaptureImages.svg",
+            "Clock": "/resources/theme/vivaldi/Clock.svg",
+            "DownloadButton": "/resources/theme/vivaldi/DownloadButton.svg",
+            "Extensions": "/resources/theme/vivaldi/Extensions.svg",
+            "FastForward": "/resources/theme/vivaldi/FastForward.svg",
+            "Forward": "/resources/theme/vivaldi/Forward.svg",
+            "Home": "/resources/theme/vivaldi/Home.svg",
+            "ImagesToggle": "/resources/theme/vivaldi/ImagesToggle.svg",
+            "MailBack": "/resources/theme/vivaldi/MailBack.svg",
+            "MailCompose": "/resources/theme/vivaldi/MailCompose.svg",
+            "MailComposeFormat": "/resources/theme/vivaldi/MailRenderingMethod.svg",
+            "MailComposeFormatText": "/resources/theme/vivaldi/MailRenderingMethodText.svg",
+            "MailComposerDock": "/resources/theme/vivaldi/MailComposerDock.svg",
+            "MailComposerUndock": "/resources/theme/vivaldi/MailComposerUndock.svg",
+            "MailForward": "/resources/theme/vivaldi/MailForward.svg",
+            "MailMsgArchive": "/resources/theme/vivaldi/MailMsgArchive.svg",
+            "MailMsgArchiveRestore": "/resources/theme/vivaldi/MailMsgArchiveRestore.svg",
+            "MailMsgAttach": "/resources/theme/vivaldi/MailMsgAttach.svg",
+            "MailMsgDiscard": "/resources/theme/vivaldi/MailMsgDiscard.svg",
+            "MailMsgEdit": "/resources/theme/vivaldi/MailMsgEdit.svg",
+            "MailMsgFlag": "/resources/theme/vivaldi/MailMsgFlag.svg",
+            "MailMsgForward": "/resources/theme/vivaldi/MailMsgForward.svg",
+            "MailMsgLabel": "/resources/theme/vivaldi/MailMsgLabel.svg",
+            "MailMsgMove": "/resources/theme/vivaldi/MailMsgMove.svg",
+            "MailMsgReply": "/resources/theme/vivaldi/MailMsgReply.svg",
+            "MailMsgReplyToAll": "/resources/theme/vivaldi/MailMsgReplyToAll.svg",
+            "MailMsgSend": "/resources/theme/vivaldi/MailMsgSend.svg",
+            "MailMsgShowHeaders": "/resources/theme/vivaldi/MailMsgShowHeaders.svg",
+            "MailMsgSpam": "/resources/theme/vivaldi/MailMsgSpam.svg",
+            "MailMsgSpamRestore": "/resources/theme/vivaldi/MailMsgSpamRestore.svg",
+            "MailMsgStatusRead": "/resources/theme/vivaldi/MailMsgStatusRead.svg",
+            "MailMsgStatusUnread": "/resources/theme/vivaldi/MailMsgStatusUnread.svg",
+            "MailMsgTrash": "/resources/theme/vivaldi/MailMsgTrash.svg",
+            "MailMsgTrashRestore": "/resources/theme/vivaldi/MailMsgTrashRestore.svg",
+            "MailReload": "/resources/theme/vivaldi/MailReload.svg",
+            "MailRenderingMethod": "/resources/theme/vivaldi/MailRenderingMethod.svg",
+            "MailRenderingMethodText": "/resources/theme/vivaldi/MailRenderingMethodText.svg",
+            "MailStatus": "/resources/theme/vivaldi/MailStatus.svg",
+            "MailViewLayout": "/resources/theme/vivaldi/MailViewLayout.svg",
+            "MailViewThreading": "/resources/theme/vivaldi/MailViewThreading.svg",
+            "PageActions": "/resources/theme/vivaldi/PageActions.svg",
+            "PanelBookmarks": "/resources/theme/vivaldi/PanelBookmarks.svg",
+            "PanelCalendar": "/resources/theme/vivaldi/PanelCalendar.svg",
+            "PanelContacts": "/resources/theme/vivaldi/PanelContacts.svg",
+            "PanelDownloads": "/resources/theme/vivaldi/PanelDownloads.svg",
+            "PanelFeeds": "/resources/theme/vivaldi/PanelFeeds.svg",
+            "PanelHistory": "/resources/theme/vivaldi/PanelHistory.svg",
+            "PanelMail": "/resources/theme/vivaldi/PanelMail.svg",
+            "PanelNotes": "/resources/theme/vivaldi/PanelNotes.svg",
+            "PanelReadingList": "/resources/theme/vivaldi/PanelReadingList.svg",
+            "PanelSession": "/resources/theme/vivaldi/PanelSession.svg",
+            "PanelTasks": "/resources/theme/vivaldi/PanelTasks.svg",
+            "PanelToggle": "/resources/theme/vivaldi/PanelToggle.svg",
+            "PanelTranslate": "/resources/theme/vivaldi/PanelTranslate.svg",
+            "PanelWeb": "/resources/theme/vivaldi/PanelWeb.svg",
+            "PanelWindow": "/resources/theme/vivaldi/PanelWindow.svg",
+            "Proxy": "/resources/theme/vivaldi/Proxy.svg",
+            "ReadingList": "/resources/theme/vivaldi/ReadingList.svg",
+            "Reload": "/resources/theme/vivaldi/Reload.svg",
+            "Rewind": "/resources/theme/vivaldi/Rewind.svg",
+            "SearchField": "/resources/theme/vivaldi/SearchField.svg",
+            "Settings": "/resources/theme/vivaldi/Settings.svg",
+            "Stop": "/resources/theme/vivaldi/Stop.svg",
+            "SyncStatus": "/resources/theme/vivaldi/SyncStatus.svg",
+            "SyncedTabs": "/resources/theme/vivaldi/SyncStatus.svg",
+            "TabsTrash": "/resources/theme/vivaldi/MailMsgTrash.svg",
+            "TilingToggle": "/resources/theme/vivaldi/TilingToggle.svg",
+            "ToggleAutoHide": "/resources/theme/vivaldi/ToggleAutoHide.svg",
+            "UpdateButton": "/resources/theme/vivaldi/UpdateButton.svg",
+            "WorkspaceButton": "/resources/theme/vivaldi/WorkspaceButton.svg"
+          },
+          "colorAccentBg": "#cccccc",
+          "colorBg": "#f6f6f6",
+          "colorFg": "#333333",
+          "colorHighlightBg": "#4c70f0",
+          "colorWindowBg": "#edeef2",
+          "contrast": 1,
+          "defaultBackground": "#edeef2",
+          "engineVersion": 1,
+          "id": "Vivaldi5",
+          "name": "Subtle",
+          "preferSystemAccent": true,
+          "radius": 7,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1.0
+        },
+        {
+          "accentFromPage": false,
+          "accentOnWindow": false,
+          "accentSaturationLimit": 1,
+          "alpha": 1.0,
+          "backgroundImage": "",
+          "backgroundPosition": "stretch",
+          "blur": 0,
+          "colorAccentBg": "#404076",
+          "colorBg": "#23234f",
+          "colorFg": "#c0c0f1",
+          "colorHighlightBg": "#5f79fd",
+          "colorPosition": "unified",
+          "colorWindowBg": "#1b1a42",
+          "contrast": 2,
+          "defaultBackground": "#1b1a42",
+          "engineVersion": 1,
+          "id": "Vivaldi9",
+          "name": "Private",
+          "preferSystemAccent": false,
+          "radius": 4,
+          "transparencyTabBar": false,
+          "transparencyTabs": false,
+          "url": "",
+          "version": 1.0
+        }
+      ],
+      "type": "list"
+    },
+    "vivaldi.themes.unsplash_cache": {
+      "default": {},
+      "type": "object"
+    },
+    "vivaldi.themes.user": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.toolbar_button.popup.sizes": {
+      "default": {
+        "downloads": 500
+      },
+      "type": "object"
+    },
+    "vivaldi.toolbars.mail": {
+      "default": [
+        "PanelToggle",
+        "MailBack",
+        "MailForward",
+        "MailReload",
+        "MailCompose",
+        "MailUndo",
+        "PanelWidthSpacer",
+        "MailSearch",
+        "MailMsgEdit",
+        "MailMsgReply",
+        "MailMsgReplyToAll",
+        "MailMsgForward",
+        "Spacer",
+        "MailMsgStatusRead",
+        "MailMsgMove",
+        "MailMsgFlag",
+        "MailMsgLabel",
+        "MailMsgSpam",
+        "MailMsgArchive",
+        "MailMsgTrash",
+        "FlexibleSpacer",
+        "MailViewQuickResponse",
+        "MailRenderingMethod",
+        "MailViewThreading",
+        "MailViewLayout"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.mail_composer": {
+      "default": [
+        "PanelToggle",
+        "MailBack",
+        "MailForward",
+        "MailReload",
+        "MailCompose",
+        "MailUndo",
+        "PanelWidthSpacer",
+        "MailMsgSend",
+        "MailMsgAttach",
+        "MailMsgShowHeaders",
+        "MailMsgDiscard",
+        "FlexibleSpacer",
+        "MailComposeFormat",
+        "MailComposerUndock"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.mail_composer_window": {
+      "default": [
+        "MailMsgSend",
+        "MailMsgAttach",
+        "MailMsgShowHeaders",
+        "MailMsgDiscard",
+        "FlexibleSpacer",
+        "MailComposeFormat",
+        "MailComposerDock"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.mail_message": {
+      "default": [
+        "PanelToggle",
+        "MailBack",
+        "MailForward",
+        "MailReload",
+        "MailCompose",
+        "MailUndo",
+        "PanelWidthSpacer",
+        "MailMsgReply",
+        "MailMsgReplyToAll",
+        "MailMsgForward",
+        "Spacer",
+        "MailMsgStatusRead",
+        "MailMsgMove",
+        "MailMsgFlag",
+        "MailMsgLabel",
+        "MailMsgSpam",
+        "MailMsgArchive",
+        "MailMsgTrash",
+        "FlexibleSpacer",
+        "MailRenderingMethod"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.navigation": {
+      "default": [
+        "PanelToggle",
+        "PanelWidthSpacer",
+        "Back",
+        "Forward",
+        "Reload",
+        "AddressField",
+        "Spacer",
+        "Extensions",
+        "VPNButton",
+        "UpdateButton",
+        "AccountButton"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.panel": {
+      "default": [
+        "PanelBookmarks",
+        "PanelDownloads",
+        "PanelHistory",
+        "PanelNotes",
+        "PanelTranslate",
+        "PanelWindow",
+        "PanelReadingList",
+        "Divider",
+        "PanelMail",
+        "PanelContacts",
+        "PanelCalendar",
+        "PanelTasks",
+        "PanelFeeds",
+        "WEBPANEL_949d4873-deed-4168-b306-92d1848687a5",
+        "WEBPANEL_ckmam0bsw00002y5xoafpww5i",
+        "WEBPANEL_ab405dc9-8312-435b-aea3-1691bc27b4b5",
+        "PanelWeb",
+        "FlexibleSpacer"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.status": {
+      "default": [
+        "Settings",
+        "BreakMode",
+        "SyncStatus",
+        "MailStatus",
+        "CalendarStatus",
+        "StatusInfo",
+        "VersionInfo",
+        "AutoHideToggle",
+        "CaptureImages",
+        "TilingToggle",
+        "PageActions",
+        "Zoom",
+        "Clock"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.tabbar_after": {
+      "default": [
+        "NewTab",
+        "FlexibleSpacer",
+        "TabButton"
+      ],
+      "type": "list"
+    },
+    "vivaldi.toolbars.tabbar_before": {
+      "default": [
+        "WorkspaceButton"
+      ],
+      "type": "list"
+    },
+    "vivaldi.translate.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.translate.target_language": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.vivaldi_account.device_id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.vivaldi_account.id": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.vivaldi_account.pending_registration": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.vivaldi_account.refresh_token": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.vivaldi_account.username": {
+      "default": "",
+      "type": "string"
+    },
+    "vivaldi.webpages.access_keys": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.allow_selection_in_links": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.capture.capture_mode": {
+      "default": 0,
+      "names": {
+        "area": 1,
+        "full-page": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "fullpage",
+          "value": 0
+        },
+        {
+          "caption": "area",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.webpages.capture.compression_format": {
+      "default": 0,
+      "names": {
+        "jpg": 1,
+        "png": 0
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "png",
+          "value": 0
+        },
+        {
+          "caption": "jpg",
+          "value": 1
+        }
+      ]
+    },
+    "vivaldi.webpages.capture.directory": {
+      "default": null,
+      "type": "string"
+    },
+    "vivaldi.webpages.capture.save_file_pattern": {
+      "default": "$timestamp $host $shortid",
+      "type": "string"
+    },
+    "vivaldi.webpages.capture.save_location": {
+      "default": 0,
+      "names": {
+        "clipboard": 1,
+        "file": 0,
+        "note": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "file",
+          "value": 0
+        },
+        {
+          "caption": "clipboard",
+          "value": 1
+        },
+        {
+          "caption": "note",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.webpages.find_shortcut_is_a_toggle": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.focus_trap": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.full_screen.hide_mouse": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.full_screen.show_bubble": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.picture_in_picture_button.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.reader.allow_vertical": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.reader.controls": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.reader.style": {
+      "default": {
+        "fontFamily": "sans-serif",
+        "fontSize": 1.3,
+        "fullWidth": false,
+        "lineHeight": 1.5,
+        "themeStyle": "light",
+        "width": 64,
+        "writingMode": "unset"
+      },
+      "type": "object"
+    },
+    "vivaldi.webpages.smooth_scrolling.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.spatial_navigation.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.spatial_navigation_method": {
+      "default": 0,
+      "names": {
+        "blink": 2,
+        "none": 0,
+        "vivaldi": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "none",
+          "value": 0
+        },
+        {
+          "caption": "vivaldi",
+          "value": 1
+        },
+        {
+          "caption": "blink",
+          "value": 2
+        }
+      ]
+    },
+    "vivaldi.webpages.tab_focuses_links": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.tab_zoom.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.webpages.translate_selection_button.enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.welcome.read_pages": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.welcome.seen_pages": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.windows.linux_alt_controls": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.windows.show_window_close_confirmation_dialog": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.windows.use_native_decoration": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vivaldi.workspaces.button.mouse_wheel_enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.workspaces.button.show_in_tabbar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.workspaces.button.show_name": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.workspaces.enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "vivaldi.workspaces.link_routes": {
+      "default": [],
+      "type": "list"
+    },
+    "vivaldi.workspaces.list": {
+      "default": [],
+      "type": "list"
+    },
+    "webkit.webprefs.default_font_size": {
+      "type": "integer"
+    },
+    "webkit.webprefs.fonts.cursive.Zyyy": {
+      "type": "string"
+    },
+    "webkit.webprefs.fonts.fantasy.Zyyy": {
+      "type": "string"
+    },
+    "webkit.webprefs.fonts.fixed.Zyyy": {
+      "type": "string"
+    },
+    "webkit.webprefs.fonts.sansserif.Zyyy": {
+      "type": "string"
+    },
+    "webkit.webprefs.fonts.serif.Zyyy": {
+      "type": "string"
+    },
+    "webkit.webprefs.fonts.standard.Zyyy": {
+      "type": "string"
+    },
+    "webkit.webprefs.minimum_font_size": {
+      "type": "integer"
+    },
+    "webrtc.ip_handling_policy": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "preferences": [
+    "browser.show_home_button",
+    "default_search_provider_data.template_url_data",
+    "enterprise_signin.policy_recovery_token",
+    "extensions.install.initiallist",
+    "extensions.install.initialprovidername",
+    "extensions.settings",
+    "extensions.ui.developer_mode",
+    "google.services.account_id",
+    "google.services.last_signed_in_username",
+    "google.services.last_username",
+    "homepage",
+    "homepage_is_newtabpage",
+    "media.storage_id_salt",
+    "pinned_tabs",
+    "prefs.preference_reset_time",
+    "profile.content_settings.exceptions.file_system_access_chooser_data",
+    "profile.content_settings.exceptions.file_system_access_extended_permission",
+    "profile.content_settings.exceptions.file_system_read_guard",
+    "profile.content_settings.exceptions.file_system_write_guard",
+    "profile.default_content_setting_values.file_system_access_extended_permission",
+    "profile.default_content_setting_values.file_system_read_guard",
+    "profile.default_content_setting_values.file_system_write_guard",
+    "safebrowsing.incidents_sent",
+    "schedule_to_flush_to_disk",
+    "search_provider_overrides",
+    "session.restore_on_startup",
+    "session.startup_urls"
+  ]
+}

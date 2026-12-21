@@ -1,0 +1,196 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "policies": {
+    "BraveAIChatEnabled": {
+      "caption": "Enable AI Chat",
+      "type": "boolean"
+    },
+    "BraveDeAmpEnabled": {
+      "caption": "Control De-AMP feature to bypass Google-hosted AMP pages.",
+      "type": "boolean"
+    },
+    "BraveDebouncingEnabled": {
+      "caption": "Control debouncing feature to protect against bounce tracking.",
+      "type": "boolean"
+    },
+    "BraveGlobalPrivacyControlEnabled": {
+      "caption": "Configure Global Privacy Control",
+      "type": "boolean"
+    },
+    "BraveLocalAIEnabled": {
+      "caption": "Enable Local AI",
+      "type": "boolean"
+    },
+    "BraveNewsDisabled": {
+      "caption": "Disable Brave News",
+      "type": "boolean"
+    },
+    "BraveP3AEnabled": {
+      "caption": "Enable Privacy Preserving Product Analytics (P3A)",
+      "type": "boolean"
+    },
+    "BravePlaylistEnabled": {
+      "caption": "Enable Brave Playlist",
+      "type": "boolean"
+    },
+    "BraveReduceLanguageEnabled": {
+      "caption": "Prevent sites from fingerprinting based on language preferences.",
+      "type": "boolean"
+    },
+    "BraveRewardsDisabled": {
+      "caption": "Disable Brave Rewards",
+      "type": "boolean"
+    },
+    "BraveShieldsDisabledForUrls": {
+      "caption": "Disable Brave Shields for URLs",
+      "type": "strings"
+    },
+    "BraveShieldsEnabledForUrls": {
+      "caption": "Enable Brave Shields for URLs",
+      "type": "strings"
+    },
+    "BraveSpeedreaderEnabled": {
+      "caption": "Enable Speedreader",
+      "type": "boolean"
+    },
+    "BraveStatsPingEnabled": {
+      "caption": "Enable Stats Usage Ping",
+      "type": "boolean"
+    },
+    "BraveSyncUrl": {
+      "caption": "Specify Brave Sync server URL",
+      "type": "string"
+    },
+    "BraveTalkDisabled": {
+      "caption": "Disable Brave Talk",
+      "type": "boolean"
+    },
+    "BraveTrackingQueryParametersFilteringEnabled": {
+      "caption": "Control tracking query parameters filtering",
+      "type": "boolean"
+    },
+    "BraveVPNDisabled": {
+      "caption": "Disable Brave VPN",
+      "type": "boolean"
+    },
+    "BraveWalletDisabled": {
+      "caption": "Disable Brave Wallet",
+      "type": "boolean"
+    },
+    "BraveWaybackMachineEnabled": {
+      "caption": "Enable Wayback Machine Integration",
+      "type": "boolean"
+    },
+    "BraveWebDiscoveryEnabled": {
+      "caption": "Enable Web Discovery",
+      "type": "boolean"
+    },
+    "DefaultBraveAdblockSetting": {
+      "caption": "Control adblock behavior",
+      "names": {
+        "allow": 1,
+        "block": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "Allow ads",
+          "value": 1
+        },
+        {
+          "caption": "Block ads",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultBraveFingerprintingV2Setting": {
+      "caption": "Default Brave fingerprinting protection setting",
+      "names": {
+        "off": 1,
+        "standard": 3
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "Disable fingerprinting protection",
+          "value": 1
+        },
+        {
+          "caption": "Enable fingerprinting protection standard mode",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultBraveHttpsUpgradeSetting": {
+      "caption": "Control HTTPS upgrade behavior",
+      "names": {
+        "off": 1,
+        "standard": 3,
+        "strict": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "Allow HTTP",
+          "value": 1
+        },
+        {
+          "caption": "Require HTTPS",
+          "value": 2
+        },
+        {
+          "caption": "Prefer HTTPS",
+          "value": 3
+        }
+      ]
+    },
+    "DefaultBraveReferrersSetting": {
+      "caption": "Control referrer information access for permissive referrer policy",
+      "names": {
+        "allow-permissive": 1,
+        "cap-to-strict": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "Allow permissive referrer policies (i.e., \"unsafe-url\")",
+          "value": 1
+        },
+        {
+          "caption": "Cap referrer values to \"strict-origin-when-cross-origin\" policy",
+          "value": 2
+        }
+      ]
+    },
+    "DefaultBraveRemember1PStorageSetting": {
+      "caption": "Control first-party storage retention behavior",
+      "names": {
+        "forget": 2,
+        "remember": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "Remember first-party storage data",
+          "value": 1
+        },
+        {
+          "caption": "Forget first-party storage data",
+          "value": 2
+        }
+      ]
+    },
+    "EmailAliasesEnabled": {
+      "caption": "Enable Email Aliases",
+      "type": "boolean"
+    },
+    "PsstEnabled": {
+      "caption": "Enable Privacy Settings Tuning Tool",
+      "type": "boolean"
+    },
+    "TorDisabled": {
+      "caption": "Disable Tor Connectivity",
+      "type": "boolean"
+    }
+  }
+}
