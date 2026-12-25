@@ -1,0 +1,17 @@
+let
+  inherit (builtins.fromJSON (builtins.readFile ./flake.lock)) nodes;
+  fetch =
+    name:
+    let
+      inherit (nodes.${name}) locked;
+    in
+    fetchTarball {
+      url = "https://github.com/${locked.owner}/${locked.repo}/archive/${locked.rev}.tar.gz";
+      sha256 = locked.narHash;
+    };
+  sources = {
+    helium = fetch "helium";
+    browser-previews = fetch "browser-previews";
+  };
+in
+import ./modules sources // { inherit sources; }
