@@ -9,6 +9,15 @@ updates:
     groups:
       crates:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /dev/typescript
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      packages:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

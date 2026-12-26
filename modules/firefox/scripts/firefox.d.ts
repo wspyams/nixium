@@ -1,0 +1,160 @@
+// Only autoconfig has these
+type Preference = boolean | number | string;
+declare const clearPref: (name: string) => void;
+declare const defaultPref: (name: string, value: Preference) => void;
+declare const lockPref: (name: string, value: Preference) => void;
+declare const unlockPref: (name: string) => void;
+
+interface nsIFile {
+  readonly fileSize: number;
+  readonly lastModifiedTime: number;
+  readonly leafName: string;
+  readonly parent: nsIFile;
+  append(name: string): void;
+  clone(): nsIFile;
+  create(type: number, permissions: number): void;
+  exists(): boolean;
+  initWithPath(path: string): void;
+  isFile(): boolean;
+  isSpecial(): boolean;
+  isSymlink(): boolean;
+  moveTo(directory: nsIFile | null, name: string): void;
+  remove(recursive: boolean): void;
+}
+interface nsIFileOutputStream {
+  init(file: nsIFile, flags: number, permissions: number, behavior: number): void;
+  write(text: string, length: number): void;
+  close(): void;
+  QueryInterface(iid: typeof Ci.nsISafeOutputStream): { finish(): void };
+}
+
+declare const Ci: {
+  nsIFile: { DIRECTORY_TYPE: number };
+  nsIFileOutputStream: object;
+  nsISafeOutputStream: object;
+  nsIToolkitProfileService: object;
+};
+interface Class<T> {
+  createInstance(iid: object): T;
+  getService(iid: object): T;
+}
+declare const Cc: {
+  "@mozilla.org/file/local;1": Class<nsIFile>;
+  "@mozilla.org/network/file-output-stream;1": Class<nsIFileOutputStream>;
+  "@mozilla.org/network/safe-file-output-stream;1": Class<nsIFileOutputStream>;
+  "@mozilla.org/toolkit/profile-service;1": Class<{ currentProfile: { name: string } | null }>;
+};
+declare const Cu: {
+  importGlobalProperties(names: string[]): void;
+  readUTF8File(file: nsIFile): string;
+  reportError(error: unknown): void;
+};
+
+interface Principal {
+  readonly origin: string;
+}
+interface WindowlessBrowser {
+  readonly docShell: {
+    readonly domWindow: { readonly localStorage: Storage };
+    createAboutBlankDocumentViewer(principal: Principal, partitioned: Principal): void;
+  };
+  close(): void;
+}
+interface Container {
+  userContextId: number;
+  name: string;
+}
+declare const Services: {
+  appShell: { createWindowlessBrowser(isChrome: boolean): WindowlessBrowser };
+  dirsvc: { get(name: string, iid: object): nsIFile };
+  io: { newFileURI(file: nsIFile): { readonly spec: string } };
+  obs: {
+    addObserver(observer: (subject: { wrappedJSObject: Container }) => void, topic: string): void;
+    removeObserver(observer: () => void, topic: string): void;
+  };
+  prefs: {
+    getStringPref(name: string, fallback: string): string;
+    setStringPref(name: string, value: string): void;
+  };
+  scriptSecurityManager: { createContentPrincipalFromOrigin(origin: string): Principal };
+};
+
+declare const IOUtils: {
+  exists(path: string): Promise<boolean>;
+  makeDirectory(path: string, options: { permissions: number }): Promise<void>;
+  move(path: string, target: string): Promise<void>;
+  readJSON(path: string): Promise<unknown>;
+  readUTF8(path: string): Promise<string>;
+  stat(path: string): Promise<{ type: string }>;
+  writeJSON(
+    path: string,
+    value: unknown,
+    options: { tmpPath: string; flush: boolean },
+  ): Promise<number>;
+};
+declare const PathUtils: {
+  readonly profileDir: string;
+  join(...parts: string[]): string;
+  parent(path: string): string;
+};
+
+interface Extension {
+  readonly id: string;
+  readonly hasShutdown: boolean;
+  readonly startupReason: string;
+  readonly updateReason?: string;
+  emit(event: string, ...values: unknown[]): unknown;
+  hasPermission(name: string): boolean;
+  runManifest(manifest: unknown): Promise<void>;
+}
+interface ExtensionStore {
+  get(key: string): Promise<unknown>;
+  put(value: unknown, key: string): Promise<unknown>;
+  delete(key: string): Promise<void>;
+}
+interface ExtensionDatabase {
+  readonly objectStoreNames: [string];
+  get(keys: string[]): Promise<Record<string, unknown>>;
+  transaction(
+    name: string,
+    mode: "readwrite",
+  ): { abort(): void; objectStore(name: string): ExtensionStore; promiseComplete(): Promise<void> };
+}
+
+interface Modules {
+  ContextualIdentityService: {
+    ContextualIdentityService: {
+      create(name: string, icon: string, color: string): Container;
+      getPublicIdentities(): Container[];
+      getUserContextLabel(id: number): string;
+      update(id: number, name: string, icon: string, color: string): boolean;
+    };
+  };
+  ExtensionParent: {
+    ExtensionParent: {
+      apiManager: {
+        on(event: "startup", listener: (event: string, extension: Extension) => void): void;
+      };
+    };
+  };
+  ExtensionStorageIDB: {
+    ExtensionStorageIDB: {
+      getStoragePrincipal(extension: Extension): Principal;
+      notifyListeners(id: string, changes: object): void;
+      open(principal: Principal, isPersistent: boolean): Promise<ExtensionDatabase>;
+      selectBackend(context: { extension: Extension }): Promise<{ backendEnabled: boolean }>;
+    };
+  };
+  ExtensionStorageSync: {
+    extensionStorageSync: {
+      get(extension: Extension, keys: string[]): Promise<Record<string, unknown>>;
+      remove(extension: Extension, keys: string[]): Promise<void>;
+      set(extension: Extension, values: Record<string, unknown>): Promise<void>;
+    };
+  };
+}
+declare const ChromeUtils: {
+  importESModule<Name extends keyof Modules>(
+    url: `${"resource://gre/modules" | "moz-src:///toolkit/components/contextualidentity"}/${Name}.sys.mjs`,
+  ): Modules[Name];
+};

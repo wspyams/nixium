@@ -1,4 +1,8 @@
-// `declared` comes before this file. Its names are only visible in it.
+import { type Declared, onProfile, settingsOfProfile } from "./profile";
+
+type Known = [id: number, ...names: string[]];
+declare const declared: Declared<Record<string, { name: string; icon: string; color: string }>>;
+
 const load = () => {
   const name = "ContextualIdentityService.sys.mjs";
   try {
@@ -9,18 +13,15 @@ const load = () => {
   }
 };
 
-const start = () => {
+onProfile(() => {
   const { ContextualIdentityService: service } = load();
-  const { currentProfile } = Cc["@mozilla.org/toolkit/profile-service;1"].getService(
-    Ci.nsIToolkitProfileService,
-  );
-  const containers = declared.profiles[currentProfile?.name] ?? declared.shared;
+  const containers = settingsOfProfile(declared.profiles) ?? declared.shared;
 
   // The ID of each container that was ever declared, because the data belongs to it. A reset gives
   // the IDs out again, so one only counts together with its name. The browser saves names and
-  // preferences at different times, so a new name counts next to the old one until it exits.
+  // preferences at different times, so a new name counts next to the old one until it exits
   const preference = "nixium.containers";
-  const read = () => {
+  const read = (): [string, Known][] => {
     try {
       return Object.entries(JSON.parse(Services.prefs.getStringPref(preference, "{}")));
     } catch {
@@ -31,16 +32,17 @@ const start = () => {
   const save = () =>
     Services.prefs.setStringPref(preference, JSON.stringify(Object.fromEntries(known)));
 
-  const find = (test) =>
+  const find = (test: (id: number, label: string) => boolean) =>
     service
       .getPublicIdentities()
-      .map(({ userContextId }) => [userContextId, service.getUserContextLabel(userContextId)])
-      .find(([id, label]) => test(id, label))?.[0];
-  const isKnown = (id, label) => [...known.values()].some(([i, ...names]) => i === id && names.includes(label));
+      .map(({ userContextId }) => userContextId)
+      .find((id) => test(id, service.getUserContextLabel(id)));
+  const isKnown = (id: number, label: string) =>
+    [...known.values()].some(([i, ...names]) => i === id && names.includes(label));
 
   for (const [key, { name, icon, color }] of Object.entries(containers)) {
     try {
-      const [knownId, ...names] = known.get(key) ?? [];
+      const [knownId, ...names]: [id?: number, ...names: string[]] = known.get(key) ?? [];
       const id =
         find((id, label) => id === knownId && names.includes(label)) ??
         find((id, label) => label === name && !isKnown(id, label)) ??
@@ -53,12 +55,13 @@ const start = () => {
   }
   save();
 
-  // Another name that you give to a container does not make it another one.
+  // Another name that you give to a container does not make it another one
   Services.obs.addObserver(({ wrappedJSObject: { userContextId, name } }) => {
-    for (const [key, [id, last]] of known) if (id === userContextId) known.set(key, [id, name, last]);
+    for (const [key, [id, last]] of known)
+      if (id === userContextId) known.set(key, [id, name, last]);
     save();
   }, "contextual-identity-updated");
-  // After a reset, this one has the ID of another.
+  // After a reset, this one has the ID of another
   Services.obs.addObserver(({ wrappedJSObject: { userContextId } }) => {
     for (const [key, [id]] of known) if (id === userContextId) known.delete(key);
     save();
@@ -67,11 +70,4 @@ const start = () => {
     for (const [key, [id, name]] of known) known.set(key, [id, name]);
     save();
   }, "quit-application-granted");
-};
-
-const topic = "profile-after-change";
-const observer = () => {
-  Services.obs.removeObserver(observer, topic);
-  start();
-};
-Services.obs.addObserver(observer, topic);
+});

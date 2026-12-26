@@ -2,7 +2,6 @@
   callPackage,
   formats,
   lib,
-  nodejs,
   python3,
   runCommand,
   testers,
@@ -11,6 +10,7 @@
 }:
 let
   json = formats.json { };
+  typescript = "${callPackage ../typescript { }}/dev/typescript";
   tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { });
 
   unreadable = lib.mapAttrs (_: _secret: { inherit _secret; }) {
@@ -200,15 +200,14 @@ testers.testEqualContents {
       {
         nativeBuildInputs = [
           (python3.withPackages (python: [ python.plyvel ]))
-          nodejs
           util-linux
         ];
       }
       ''
         mkfifo /build/pipe
 
-        node --input-type=module --eval "$(cat ${../../modules/scripts/firefox-merge.js} ${./merge.js})" \
-          ${json.generate "merges.json" merges}
+        HOME=$PWD CASES=${json.generate "merges.json" merges} \
+          ${typescript}/node_modules/.bin/vitest run --root ${typescript} merge
 
         python ${./storage.py} ${tool} ${json.generate "unreadable.json" unreadable} ${json.generate "cases.json" databases} > "$out"
       '';

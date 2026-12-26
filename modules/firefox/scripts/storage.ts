@@ -1,42 +1,64 @@
-// `declared` and `firefox-merge.js` come before this file. Their names are only visible in it.
-const start = () => {
+import {
+  type Change,
+  type Values,
+  changesOf,
+  isEmpty,
+  isEqual,
+  isJSON,
+  isObject,
+  objectIn,
+  own,
+  pick,
+  secretIn,
+  setOf,
+  toBackUp,
+  withSecrets,
+} from "./merge";
+import { type Declared, onProfile, settingsOfProfile } from "./profile";
+
+declare const declared: Declared<Record<string, Record<string, Values>>>;
+
+type Area = {
+  get: (keys: string[]) => Promise<Values>;
+  change: (keys: string[], changesOf: (before: Values) => Change[]) => Promise<void>;
+};
+
+onProfile(() => {
   Cu.importGlobalProperties(["IOUtils", "PathUtils"]);
-  const load = (module) => ChromeUtils.importESModule(`resource://gre/modules/${module}.sys.mjs`);
+  const load = <Name extends keyof Modules>(module: Name) =>
+    ChromeUtils.importESModule(`resource://gre/modules/${module}.sys.mjs`);
   const { ExtensionParent } = load("ExtensionParent");
   const { ExtensionStorageIDB } = load("ExtensionStorageIDB");
   const { extensionStorageSync } = load("ExtensionStorageSync");
 
-  const { currentProfile } = Cc["@mozilla.org/toolkit/profile-service;1"].getService(
-    Ci.nsIToolkitProfileService,
-  );
-  const storage = own(declared.profiles, currentProfile?.name) ?? declared.shared;
+  const storage = settingsOfProfile(declared.profiles) ?? declared.shared;
 
-  const read = async (path) => {
+  const read = async (path: string): Promise<Values> => {
     if (!(await IOUtils.exists(path))) return {};
     const data = await IOUtils.readJSON(path).catch(() => null);
-    if (kindOf(data) === "object") return data;
+    if (isObject(data)) return data;
     await IOUtils.move(path, `${path}.corrupt`);
     return {};
   };
-  const write = (path, data) =>
+  const write = (path: string, data: Values) =>
     IOUtils.writeJSON(path, data, { tmpPath: `${path}.new`, flush: true });
 
   // What was declared last time. A change writes it before and after, so that a kill in between
-  // leaves both the old and the new values known.
+  // leaves both the old and the new values known
   const statePath = PathUtils.join(PathUtils.profileDir, "nixium-storage.json");
   const loaded = read(statePath);
-  let saved = Promise.resolve();
-  const save = (state, id, name, sets) => {
-    if (isEqual(own(own(state, id) ?? {}, name), sets)) return saved;
-    state[id] = { ...own(state, id), [name]: sets };
+  let saved: Promise<unknown> = Promise.resolve();
+  const save = (state: Values, id: string, name: string, sets: Values[]) => {
+    if (isEqual(own(objectIn(state, id), name), sets)) return saved;
+    state[id] = { ...objectIn(state, id), [name]: sets };
     const saving = saved.then(() => write(statePath, state));
     saved = saving.catch(() => {});
     return saving;
   };
 
-  const areas = {
+  const areas: Record<string, (extension: Extension) => Area | Promise<Area>> = {
     local: async (extension) => {
-      // This also moves data from the file that older versions of the browser used.
+      // This also moves data from the file that older versions of the browser used
       const { backendEnabled } = await ExtensionStorageIDB.selectBackend({ extension });
       if (!backendEnabled) throw new Error("the database is not in use");
       const database = await ExtensionStorageIDB.open(
@@ -45,15 +67,15 @@ const start = () => {
       );
       return {
         get: (keys) => database.get(keys),
-        // In one transaction, because a page of the extension can write at any time.
+        // In one transaction, because a page of the extension can write at any time
         change: async (keys, changesOf) => {
           const [name] = database.objectStoreNames;
           const transaction = database.transaction(name, "readwrite");
           const completed = transaction.promiseComplete();
-          const changes = {};
+          const changes: Record<string, { oldValue: unknown; newValue: unknown }> = {};
           try {
             const store = transaction.objectStore(name);
-            const values = [];
+            const values: Change[] = [];
             for (const key of keys) values.push([key, await store.get(key)]);
             const before = Object.fromEntries(values);
             for (const [key, newValue] of changesOf(before)) {
@@ -80,14 +102,17 @@ const start = () => {
         if (changed.length > 0)
           await extensionStorageSync.set(extension, Object.fromEntries(changed));
         if (removed.length > 0)
-          await extensionStorageSync.remove(extension, removed.map(([key]) => key));
+          await extensionStorageSync.remove(
+            extension,
+            removed.map(([key]) => key),
+          );
       },
     }),
   };
 
-  const readSecret = async (path) => {
+  const readSecret = async (path: string) => {
     try {
-      // Reading a pipe would not end.
+      // Reading a pipe would not end
       const { type } = await IOUtils.stat(path);
       const text = type === "regular" && secretIn(await IOUtils.readUTF8(path));
       if (text) return text;
@@ -95,12 +120,9 @@ const start = () => {
     Cu.reportError(`nixium: no text in ${path}`);
   };
 
-  // Adds the values that are not in the backup yet, and returns all of it.
-  const backUp = async (path, values) => {
+  const backUp = async (path: string, values: Change[]) => {
     const backup = await read(path);
-    const added = values.filter(
-      ([key, value]) => !Object.hasOwn(backup, key) && isJSON(value),
-    );
+    const added = values.filter(([key, value]) => !Object.hasOwn(backup, key) && isJSON(value));
     if (added.length === 0) return backup;
     const all = { ...backup, ...Object.fromEntries(added) };
     await IOUtils.makeDirectory(PathUtils.parent(path), { permissions: 0o700 });
@@ -108,12 +130,10 @@ const start = () => {
     return all;
   };
 
-  const apply = async (extension, name) => {
+  const apply = async (extension: Extension, name: string) => {
     const state = await loaded;
     const { id } = extension;
-    const previous = [own(own(state, id) ?? {}, name) ?? []]
-      .flat()
-      .filter((set) => kindOf(set) === "object");
+    const previous = [own(objectIn(state, id), name) ?? []].flat().filter(isObject);
     const wanted = own(own(storage, id) ?? {}, name) ?? {};
     const keys = Object.keys(Object.assign({}, ...previous, wanted));
     if (keys.length === 0) return;
@@ -121,18 +141,24 @@ const start = () => {
     const area = await areas[name](extension);
     const values = await withSecrets(wanted, readSecret);
     const set = setOf(wanted, values, previous);
-    const find = (before) => changesOf(before, previous, wanted, values, name);
+    const find = (before: Values) => changesOf(before, previous, wanted, values, name);
     const before = await area.get(keys);
     const found = find(before);
-    const kept = new Set();
+    const kept = new Set<string>();
     if (found.length > 0) {
       const backup = await backUp(
         PathUtils.join(PathUtils.profileDir, "nixium-backup", `${id}.${name}.json`),
-        Object.entries(toBackUp(before, previous, found.map(([key]) => key))),
+        Object.entries(
+          toBackUp(
+            before,
+            previous,
+            found.map(([key]) => key),
+          ),
+        ),
       );
       const isKnown = previous.some((other) => isEqual(other, set));
       await save(state, id, name, isKnown ? previous : [...previous, set]);
-      // The extension can have changed something since then.
+      // The extension can have changed something since then
       await area.change(keys, (before) =>
         find(before).filter(([key]) => {
           const isSafe =
@@ -150,26 +176,26 @@ const start = () => {
     if (kept.size > 0) throw new Error(`${name}: no backup of ${[...kept].join(", ")}`);
   };
 
-  // An update can start the extension again before this is done.
-  const running = new Map();
-  const applyAll = (extension) => {
+  // An update can start the extension again before this is done
+  const running = new Map<string, Promise<void>>();
+  const applyAll = (extension: Extension) => {
     const applied = Promise.resolve(running.get(extension.id)).then(() => applyAreas(extension));
     running.set(extension.id, applied);
     return applied;
   };
-  const applyAreas = async (extension) => {
+  const applyAreas = async (extension: Extension) => {
     const results = await Promise.allSettled(
       Object.keys(areas).map((name) => apply(extension, name)),
     );
-    for (const { reason } of results)
-      if (reason)
-        Cu.reportError(`nixium: could not change the storage of ${extension.id}: ${reason}`);
+    for (const result of results)
+      if (result.status === "rejected")
+        Cu.reportError(`nixium: could not change the storage of ${extension.id}: ${result.reason}`);
   };
 
   ExtensionParent.apiManager.on("startup", (_, extension) => {
     if (!extension.hasPermission("storage")) return;
 
-    // The background scripts wait, because they read the storage when they start.
+    // The background scripts wait, because they read the storage when they start
     const { emit, runManifest } = extension;
     if (extension.startupReason !== "APP_STARTUP") {
       const applied = applyAll(extension);
@@ -179,7 +205,7 @@ const start = () => {
       };
     } else if (!extension.updateReason) {
       // The rest does not wait, so that an ad blocker does not miss the first requests. After an
-      // update nothing could wait alone, so the values follow at the next start.
+      // update nothing could wait alone, so the values follow at the next start
       const applied = applyAll(extension);
       extension.emit = (event, ...values) => {
         const send = () => emit.call(extension, event, ...values);
@@ -187,12 +213,4 @@ const start = () => {
       };
     }
   });
-};
-
-// The add-on manager is ready then, and no extension has started yet.
-const topic = "profile-after-change";
-const observer = () => {
-  Services.obs.removeObserver(observer, topic);
-  start();
-};
-Services.obs.addObserver(observer, topic);
+});

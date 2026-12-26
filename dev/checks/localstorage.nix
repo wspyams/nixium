@@ -2,13 +2,13 @@
   callPackage,
   formats,
   lib,
-  nodejs,
   python3,
   runCommand,
   testers,
 }:
 let
   json = formats.json { };
+  typescript = "${callPackage ../typescript { }}/dev/typescript";
   tool = lib.getExe (
     callPackage ../../modules/chromium/storage/package.nix { name = "localstorage"; }
   );
@@ -216,16 +216,11 @@ testers.testEqualContents {
       {
         nativeBuildInputs = [
           (python3.withPackages (python: [ python.plyvel ]))
-          nodejs
         ];
       }
       ''
-        node --input-type=module --eval "$(
-          cat ${../../modules/scripts/firefox-merge.js} ${../../modules/scripts/firefox-website.js} \
-            ${./localstorage.js}
-        )" ${json.generate "merges.json" merges} > firefox.txt
-        awk '/^[^ ]/ { on = /^(${lib.concatStringsSep "|" (lib.attrNames merges)}): [^r]/ } on' \
-          ${./localstorage.txt} | sed "s/: https:.*/: refused/" | diff - firefox.txt
+        HOME=$PWD CASES=${json.generate "merges.json" merges} EXPECTED=${./localstorage.txt} \
+          ${typescript}/node_modules/.bin/vitest run --root ${typescript} localstorage
 
         python ${./localstorage.py} ${tool} ${json.generate "cases.json" cases} > "$out"
       '';

@@ -112,12 +112,23 @@ let
     [ websites.shared ] ++ lib.attrValues websites.profiles
   );
 
+  # A bundle, because autoconfig has no imports. Its names are only visible in it
   script =
-    name: declared: files:
-    pkgs.writeText name ''
+    name: declared:
+    let
+      json = pkgs.writeText "${name}.js" ''
+        const declared = JSON.parse(${builtins.toJSON (builtins.toJSON declared)});
+      '';
+    in
+    pkgs.runCommandLocal "nixium-${name}.js" { nativeBuildInputs = [ pkgs.esbuild ]; } ''
+      cd ${./scripts}
       {
-      const declared = JSON.parse(${builtins.toJSON (builtins.toJSON declared)});
-      ${lib.concatMapStringsSep "\n" lib.readFile files}}
+        echo "{"
+        cat ${json}
+        # Firefox ESR, the oldest version in nixpkgs
+        esbuild ${name}.ts --bundle --format=iife --target=firefox153
+        echo "}"
+      } > "$out"
     '';
 in
 {
@@ -201,31 +212,13 @@ in
       extraPolicies = removeAttrs all (lib.optional replaced "DisplayBookmarksToolbar");
       extraPrefsFiles =
         old.extraPrefsFiles or [ ]
-        ++ [
-          (pkgs.writeText "nixium-preferences.js" ''
-            {
-            const shared = ${builtins.toJSON shared};
-            const profiles = ${builtins.toJSON profiles};
-            ${lib.readFile ../scripts/firefox-preferences.js}}
-          '')
-        ]
-        ++ lib.optional (containers != null) (
-          script "nixium-containers.js" containers [ ../scripts/firefox-containers.js ]
+        ++ lib.optional (lib.any (set: set != { }) ([ shared ] ++ lib.attrValues profiles)) (
+          script "preferences" { inherit shared profiles; }
         )
-        ++ lib.optional (css != null) (script "nixium-css.js" css [ ../scripts/firefox-css.js ])
-        ++ lib.optional hasStorage (
-          script "nixium-storage.js" storage [
-            ../scripts/firefox-merge.js
-            ../scripts/firefox-storage.js
-          ]
-        )
-        ++ lib.optional hasWebsites (
-          script "nixium-websites.js" websites [
-            ../scripts/firefox-merge.js
-            ../scripts/firefox-website.js
-            ../scripts/firefox-websites.js
-          ]
-        );
+        ++ lib.optional (containers != null) (script "containers" containers)
+        ++ lib.optional (css != null) (script "css" css)
+        ++ lib.optional hasStorage (script "storage" storage)
+        ++ lib.optional hasWebsites (script "websites" websites);
     }
     // lib.optionalAttrs (removed != [ ] && old ? extraPoliciesFiles) {
       extraPoliciesFiles = map (

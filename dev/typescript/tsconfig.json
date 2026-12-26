@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "esnext",
+    "lib": ["esnext", "dom"],
+    "module": "preserve",
+    "moduleDetection": "force",
+    "types": ["node"]
+  },
+  "include": ["*.ts", "../../modules/firefox/scripts/*.ts"]
+}

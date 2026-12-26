@@ -180,35 +180,37 @@ testers.testEqualContents {
       };
     }
     [
-      "const shared = ${
-        builtins.toJSON {
-          "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
-          "browser.policies.runOncePerModification.setDefaultPrivateSearchEngine" = "";
-          "browser.policies.runOncePerModification.setDefaultSearchEngine" = "";
-          "browser.search.separatePrivateDefault" = true;
-          "browser.search.separatePrivateDefault.enabled" = true;
-          "browser.search.separatePrivateDefault.featureGate" = true;
-          "browser.search.separatePrivateDefault.ui.enabled" = true;
-          "browser.startup.page" = 3;
-          "browser.toolbars.bookmarks.visibility" = "always";
-          "browser.translations.automaticallyPopup" = true;
-          "browser.urlbar.suggest.quicksuggest.all" = false;
-          "datareporting.healthreport.uploadEnabled" = true;
-          "privacy.userContext.enabled" = true;
-          "privacy.userContext.ui.enabled" = true;
-          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-        }
-      };"
-      "const profiles = ${
-        builtins.toJSON {
-          work = {
-            "browser.ai.control.smartWindow" = "enabled";
-            "browser.startup.page" = 1;
-            "browser.toolbars.bookmarks.visibility" = "newtab";
-            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-          };
-        }
-      };"
+      "const declared = JSON.parse(${
+        builtins.toJSON (
+          builtins.toJSON {
+            shared = {
+              "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
+              "browser.policies.runOncePerModification.setDefaultPrivateSearchEngine" = "";
+              "browser.policies.runOncePerModification.setDefaultSearchEngine" = "";
+              "browser.search.separatePrivateDefault" = true;
+              "browser.search.separatePrivateDefault.enabled" = true;
+              "browser.search.separatePrivateDefault.featureGate" = true;
+              "browser.search.separatePrivateDefault.ui.enabled" = true;
+              "browser.startup.page" = 3;
+              "browser.toolbars.bookmarks.visibility" = "always";
+              "browser.translations.automaticallyPopup" = true;
+              "browser.urlbar.suggest.quicksuggest.all" = false;
+              "datareporting.healthreport.uploadEnabled" = true;
+              "privacy.userContext.enabled" = true;
+              "privacy.userContext.ui.enabled" = true;
+              "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+            };
+            profiles = {
+              work = {
+                "browser.ai.control.smartWindow" = "enabled";
+                "browser.startup.page" = 1;
+                "browser.toolbars.bookmarks.visibility" = "newtab";
+                "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+              };
+            };
+          }
+        )
+      });"
       "const declared = JSON.parse(${
         builtins.toJSON (
           builtins.toJSON rec {
@@ -282,20 +284,24 @@ testers.testEqualContents {
     }
     [
       "const own = 1;"
-      "const shared = ${
-        builtins.toJSON {
-          "browser.ai.control.pdfjsAltText" = "available";
-          "browser.newtabpage.activity-stream.feeds.topsites" = false;
-          "browser.search.suggest.enabled" = false;
-          "browser.urlbar.suggest.searches" = false;
-          "dom.security.https_only_mode" = false;
-          "network.lna.enabled" = true;
-          "pdfjs.enableAltText" = false;
-        }
-      };"
-      "const profiles = ${
-        builtins.toJSON { work."browser.newtabpage.activity-stream.feeds.topsites" = true; }
-      };"
+      "const declared = JSON.parse(${
+        builtins.toJSON (
+          builtins.toJSON {
+            shared = {
+              "browser.ai.control.pdfjsAltText" = "available";
+              "browser.newtabpage.activity-stream.feeds.topsites" = false;
+              "browser.search.suggest.enabled" = false;
+              "browser.urlbar.suggest.searches" = false;
+              "dom.security.https_only_mode" = false;
+              "network.lna.enabled" = true;
+              "pdfjs.enableAltText" = false;
+            };
+            profiles = {
+              work."browser.newtabpage.activity-stream.feeds.topsites" = true;
+            };
+          }
+        )
+      });"
     ]
   ];
   actual = runCommand "actual.json" { nativeBuildInputs = [ jq ]; } ''
@@ -306,7 +312,7 @@ testers.testEqualContents {
     show() {
       jq 'del(.extraPoliciesFiles, .extraPrefsFiles)' "$1"
       jq -r '.extraPoliciesFiles[]?' "$1" | xargs -r cat
-      jq -r '.extraPrefsFiles[]' "$1" | xargs cat | grep -E '^const [a-z]* = ([1{]|JSON).*;$' | jq -Rs 'split("\n")[:-1]'
+      jq -r '.extraPrefsFiles[]' "$1" | xargs cat | grep -E '^const [a-z]* = (1|JSON).*;$' | jq -Rs 'split("\n")[:-1]'
     }
     { show ${firefox.finalPackage}; show ${librewolf.finalPackage}; } | jq -s --sort-keys '
       .[0].extraPolicies.ExtensionSettings["${id}"].install_url = "file://extension.xpi"
