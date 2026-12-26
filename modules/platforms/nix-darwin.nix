@@ -34,6 +34,10 @@ let
 in
 {
   assertions = nixium.darwinAssertions cfg;
+  warnings = nixium.extensionWarnings {
+    inherit cfg;
+    isDarwin = true;
+  };
   environment.systemPackages = nixium.packages cfg;
   system.requiresPrimaryUser = lib.mkIf (nixium.chromium cfg != { }) [ "programs.nixium" ];
 

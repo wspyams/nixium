@@ -101,12 +101,12 @@ let
         update_url = ext.updateUrl;
         toolbar_pin = if ext.pinned then "force_pinned" else "default_unpinned";
       }
-      // lib.optionalAttrs (ext.crx != null && browser.crx) {
+      // lib.optionalAttrs (ext.crx != null) {
         update_url = "file://${pin extension ext.crx}/updates.xml";
         # Without this, the package updates from the URL in its own manifest
         override_update_url = true;
       }
-    ) config.extensions;
+    ) (lib.optionalAttrs browser.installsFromPolicies config.extensions);
 
   pin =
     extension: crx:
@@ -130,6 +130,19 @@ let
         </gupdate>
         EOF
       '';
+
+  packages = pkgs.runCommand "nixium-${id}-packages.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+    {
+      echo '{}'
+    ${lib.concatStrings (
+      lib.mapAttrsToList (extension: ext: ''
+        sed -nE 's|.*codebase="file://(.*)" version="(.*)".*|{"${extension}":{"external_crx":"\1","external_version":"\2"}}|p' \
+          ${pin extension ext.crx}/updates.xml
+      '') (lib.filterAttrs (_: ext: ext.crx != null) config.extensions)
+    )}
+    } | jq --slurp add > "$out"
+  '';
+  idsOf = extensions: lib.escapeShellArg (builtins.toJSON (lib.attrNames extensions));
 
   desired = json.generate "nixium-${id}.json" (
     {
@@ -183,6 +196,15 @@ in
       }
     ''
     + lib.optionalString isDarwin (lib.readFile ../scripts/darwin-running.sh)
+    # First, because the browser starts even when the rest fails
+    + lib.optionalString (!browser.installsFromPolicies) (
+      ''
+        packages=${packages}
+        declared=${idsOf config.extensions}
+        pinned=${idsOf (lib.filterAttrs (_: ext: ext.pinned) config.extensions)}
+      ''
+      + lib.readFile ../scripts/extensions.sh
+    )
     + lib.readFile ../scripts/apply.sh
     + lib.optionalString (containers != { }) (
       ''

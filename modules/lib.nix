@@ -9,12 +9,34 @@ let
 
   hasCrx = browser: lib.any (ext: ext.crx != null) (lib.attrValues browser.extensions);
 
-  crxWarnings =
-    cfg:
-    lib.mapAttrsToList (id: _: ''
-      programs.nixium.${id}: this browser does not install extensions from policies, so `crx` does
-      nothing.
-    '') (lib.filterAttrs (id: browser: hasCrx browser && !browsers.${id}.crx) (chromium cfg));
+  extensionWarnings =
+    { cfg, isDarwin }:
+    lib.concatLists (
+      lib.mapAttrsToList (
+        id: browser:
+        let
+          those = f: lib.concatStringsSep ", " (lib.attrNames (lib.filterAttrs (_: f) browser.extensions));
+          missing = those (ext: ext.crx == null);
+          forced = those (ext: ext.mode == "force_installed");
+        in
+        lib.optional (missing != "") (
+          if isDarwin then
+            ''
+              programs.nixium.${id}: this browser does not install extensions on macOS, so not these:
+              ${missing}
+            ''
+          else
+            ''
+              programs.nixium.${id}: this browser only installs extensions that have `crx`, so not these:
+              ${missing}
+            ''
+        )
+        ++ lib.optional (forced != "") ''
+          programs.nixium.${id}: these extensions can be disabled, because `mode` does nothing in this
+          browser: ${forced}
+        ''
+      ) (lib.filterAttrs (id: _: !browsers.${id}.installsFromPolicies) (chromium cfg))
+    );
 
   # Firefox reads this file instead of the one in its package
   policyFileWarnings =
@@ -100,8 +122,8 @@ in
   inherit
     browsers
     chromium
-    crxWarnings
     enabled
+    extensionWarnings
     machine
     policyFileWarnings
     recommended
@@ -150,12 +172,12 @@ in
         )
         ++ lib.attrNames browser.recommendedPolicies or { }
         ++ lib.optional (browser.managedStorage != { }) "the settings of extensions"
-        ++ lib.optional (hasCrx browser && browsers.${id}.crx) "the `crx` of extensions";
+        ++ lib.optional (hasCrx browser && browsers.${id}.installsFromPolicies) "the `crx` of extensions";
       dir = id: if isDarwin then browsers.${id}.darwinDir else browsers.${id}.linuxDir;
     in
     {
       warnings =
-        crxWarnings cfg
+        extensionWarnings { inherit cfg isDarwin; }
         ++ vivaldiWarnings cfg
         ++ policyFileWarnings cfg osConfig
         ++ lib.optionals (!managed) (
@@ -175,7 +197,7 @@ in
       extensionFiles = lib.optionalAttrs (!managed) (
         lib.concatMapAttrs (
           id: browser:
-          lib.optionalAttrs (hasFiles id) (
+          lib.optionalAttrs (hasFiles id && browsers.${id}.installsFromPolicies) (
             lib.mapAttrs' (
               extension: ext:
               lib.nameValuePair "${dir id}/External Extensions/${extension}.json" {

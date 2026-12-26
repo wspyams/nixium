@@ -11,7 +11,7 @@ lib.mapAttrs' (
       engine = "chromium";
       linuxOnly = false;
       userExtensions = true;
-      crx = true;
+      installsFromPolicies = true;
       updateUrl = "https://clients2.google.com/service/update2/crx";
       flagsArgument = "commandLineArgs";
     }

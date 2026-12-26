@@ -189,6 +189,7 @@ in
   launcher = pkgs.callPackage ./launcher.nix { inherit (withoutFlakes) sources; };
   presets = pkgs.callPackage ./presets.nix { inherit (withoutFlakes) sources; };
   extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
+  external = pkgs.callPackage ./external.nix { inherit (withoutFlakes) sources; };
   storage = pkgs.callPackage ./storage.nix { };
   indexeddb = pkgs.callPackage ./indexeddb.nix { };
   localstorage = pkgs.callPackage ./localstorage.nix { };
@@ -225,6 +226,8 @@ in
     assert systemAndUser.programs.nixium.brave.resetsSearch;
     assert !homeManagerAlone.programs.nixium.brave.resetsSearch;
     assert !(system.programs.nixium.vivaldi ? search);
+    # These would replace the extensions of Chromium and Helium, which read the same directory
+    assert !(system.programs.nixium.ungoogled-chromium.allPolicies ? ExtensionSettings);
     assert lib.any (lib.hasInfix "DefaultSearchProviderSearchURL") homeManagerAlone.warnings;
     assert fails "brave" { search.default = "missing"; };
     assert fails "brave" { extensions.a.storage.local.token._secret = ./example.nix; };

@@ -25,7 +25,9 @@ let
       policies.PasswordManagerEnabled = false;
       startup = "last-session";
       preferences = lib.optionalAttrs (id != "vivaldi") { "bookmark_bar.show_on_all_tabs" = true; };
-      extensions.oboonakemofpalcgghocfoadofidjkkk = { }; # KeePassXC-Browser
+      extensions = lib.optionalAttrs (id != "ungoogled-chromium") {
+        oboonakemofpalcgghocfoadofidjkkk = { }; # KeePassXC-Browser
+      };
     };
     firefox = _: {
       policies.HttpsOnlyMode = "force_enabled";

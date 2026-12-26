@@ -11,6 +11,6 @@
   darwinDir = "Chromium";
   bundleId = "org.chromium.Chromium";
   policyDir = "chromium/policies";
-  # Its patches remove the update checks that install extensions
-  crx = false;
+  # Its patches remove the update checks that do this
+  installsFromPolicies = false;
 }
