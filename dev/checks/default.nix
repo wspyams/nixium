@@ -43,4 +43,5 @@ else
   }
   // lib.optionalAttrs isx86_64 {
     formatting = pkgs.callPackage ./formatting.nix { formatter = nixium.formatter.${system}; };
+    documentation = import ./documentation.nix arguments;
   }
