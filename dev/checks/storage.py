@@ -29,6 +29,9 @@ def run(name, case):
     backup = Path(name, "backup", "id")
     if "before" in case:
         write(database, case["before"])
+    if case.get("isCleared"):
+        database.mkdir(parents=True)
+        (database / "nixium.json").write_text('{"identity": 1, "secrets": {}}')
 
     current = database / "CURRENT"
     manifest = current.read_text() if current.exists() else None
@@ -59,7 +62,32 @@ def run(name, case):
     }
 
 
-tool, cases = sys.argv[1:]
+def test_secrets(before):
+    root = Path("secrets" if before else "new-secrets")
+    database, backup, secret = root / "database", root / "backup" / "id", root / "secret"
+    root.mkdir()
+    if before:
+        write(database, before)
+
+    def set_storage(declared):
+        changes = json.dumps({"previous": {}, "declared": declared})
+        subprocess.run([tool, database, backup], input=changes, text=True, check=True)
+        for content in [*files(database).values(), *files(backup).values()]:
+            assert b"old-secret" not in content or value == "old-secret"
+        return read(database)
+
+    declared = {"token": {"_secret": str(secret)}, **unreadable}
+    for value in "old-secret", "new-secret", "":  # The last one keeps what is there.
+        secret.write_text(value + "\n")
+        token = json.dumps(value or "new-secret")
+        assert set_storage(declared) == before | {"token": token}, value
+    assert set_storage({}) == {key: value for key, value in before.items() if key != "token"}
+    assert read(backup) == (before or None)
+
+tool, unreadable, cases = sys.argv[1:]
+unreadable = json.loads(Path(unreadable).read_text())
+test_secrets({})
+test_secrets({"token": '"own"', "options": "1"} | {key: '"own"' for key in unreadable})
 results = {
     name: run(name, case) for name, case in json.loads(Path(cases).read_text()).items()
 }

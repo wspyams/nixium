@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -106,6 +107,18 @@ bool sameKind(const Json& a, const json& b) {
   return a.is_object() == b.is_object() && a.is_array() == b.is_array();
 }
 
+// Changes with every new database at the same path: the browser does not delete the notes with it
+inline int64_t identityOf(const fs::path& database) {
+  const auto time = fs::last_write_time(database / "LOCK");
+  return std::chrono::file_clock::to_sys(time).time_since_epoch().count();
+}
+
+inline bool belongTo(const json& notes, const fs::path& database) {
+  return notes.is_object() && notes.value("identity", json()) == identityOf(database);
+}
+
+inline bool isSecret(const json& value) { return value.is_object() && value.contains("_secret"); }
+
 // Removes what is no longer declared, or declared as another kind, if it still is as it was set.
 // Everything else came from the user or the extension
 template <typename Json>
@@ -113,6 +126,7 @@ void removeStale(Json& value, const json& previous, const json& declared) {
   if (!value.is_object()) return;
   for (const auto& [key, was] : previous.items()) {
     if (!value.contains(key)) continue;
+    if (isSecret(was)) continue;
     const bool stays = declared.contains(key) && sameKind(was, declared[key]);
     if (was.is_object() && !was.empty())
       removeStale(value[key], was, stays ? declared[key] : json::object());
@@ -201,6 +215,10 @@ inline void apply(const fs::path& database, const fs::path& backup, const fs::pa
   for (const auto& [key, value] : after)
     if (!before.contains(key) || before.at(key) != value) batch.Put(key, value);
   check(db->Write({}, &batch));
+  const bool hadSecret = notes.find("_secret") != notes.npos &&
+                         belongTo(json::parse(notes, nullptr, false), database);
+  // Until then, the files still have what was replaced
+  if (hadSecret) db->CompactRange(nullptr, nullptr);
 
   db.reset();
   db = open(work, false, comparator);
@@ -213,7 +231,8 @@ inline void apply(const fs::path& database, const fs::path& backup, const fs::pa
     fs::rename(work, database);
     return;
   }
-  if (!fs::exists(backup)) {
+  // Without a backup, a database that had secrets was created here
+  if (!fs::exists(backup) && !hadSecret) {
     const fs::path partial = work.string() + ".backup";
     copyDatabase(database, partial);
     flushAll(partial);
@@ -236,8 +255,14 @@ inline int run(int argc, char** argv, const leveldb::Comparator* comparator, Cha
     const json changes = json::parse(std::cin);
     // An exchange would replace a link instead of what it points to
     database = fs::weakly_canonical(database);
+    // The browser leaves this when it deletes the rest
+    if (fs::exists(database / kNotes) && std::distance(fs::directory_iterator(database), {}) == 1)
+      fs::remove(database / kNotes);
     const bool exists = fs::exists(database) && !fs::is_empty(database);
-    if (!exists && changes.at("declared").empty()) return 0;
+    if (!exists && changes.at("declared").empty()) {
+      fs::remove_all(work);
+      return 0;
+    }
 
     umask(077);
     fs::create_directories(backup.parent_path());

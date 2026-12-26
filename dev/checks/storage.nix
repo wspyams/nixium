@@ -7,10 +7,19 @@
   runCommand,
   testers,
   util-linux,
+  writeText,
 }:
 let
   json = formats.json { };
   tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { });
+
+  unreadable = lib.mapAttrs (_: _secret: { inherit _secret; }) {
+    binary = runCommand "binary" { } "printf '\\xff' > $out";
+    directory = "/";
+    empty = writeText "empty" "\n";
+    missing = "/missing";
+    pipe = "/build/pipe";
+  };
 
   cases = {
     merge = {
@@ -108,6 +117,11 @@ let
       declared.option = 1;
       after.option = "1";
     };
+    cleared = {
+      isCleared = true;
+      declared.option = 1;
+      after.option = "1";
+    };
     nothingToRemove = {
       previous.option = 1;
       after = null;
@@ -130,6 +144,26 @@ let
       after = before;
       fails = true;
     };
+    secrets = {
+      before = {
+        options = ''{"mine":1,"token":"old-secret"}'';
+        removed = ''"old-secret"'';
+      }
+      // lib.mapAttrs (_: _: ''"stored"'') unreadable;
+      previous = {
+        options.token._secret = "/before";
+        removed._secret = "/removed";
+      }
+      // unreadable;
+      declared = {
+        options.token._secret = writeText "secret" "new-secret\n";
+      }
+      // unreadable;
+      after = {
+        options = ''{"mine":1,"token":"new-secret"}'';
+      }
+      // lib.mapAttrs (_: _: ''"stored"'') unreadable;
+    };
     locked = rec {
       before.option = "1";
       declared.option = 2;
@@ -144,6 +178,8 @@ let
     };
   };
 
+  # Chromium keeps apart what was set as a secret, so `storage.py` has its own steps for them
+  databases = removeAttrs cases [ "secrets" ];
   merges = removeAttrs cases [
     "corrupt"
     "locked"
@@ -156,8 +192,8 @@ testers.testEqualContents {
       data = case.after;
       failed = case.fails or false;
       sameFiles = case ? before && case.after == case.before;
-      backup = if case ? before && case.after != case.before then case.before else null;
-    }) cases
+      backup = (if case ? before && case.after != case.before then case.before else null);
+    }) databases
   );
   actual =
     runCommand "actual.json"
@@ -169,9 +205,11 @@ testers.testEqualContents {
         ];
       }
       ''
+        mkfifo /build/pipe
+
         node --input-type=module --eval "$(cat ${../../modules/scripts/firefox-merge.js} ${./merge.js})" \
           ${json.generate "merges.json" merges}
 
-        python ${./storage.py} ${tool} ${json.generate "cases.json" cases} > "$out"
+        python ${./storage.py} ${tool} ${json.generate "unreadable.json" unreadable} ${json.generate "cases.json" databases} > "$out"
       '';
 }

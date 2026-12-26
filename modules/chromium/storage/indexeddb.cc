@@ -519,12 +519,6 @@ void change(Data& data, const ObjectStore& store, const json& key, const json& p
   data[store.exists + encodedKey] = integer(version);
 }
 
-// Changes with every new database at the same path: the browser does not delete the notes with it
-int64_t identityOf(const fs::path& database) {
-  const auto time = fs::last_write_time(database / "LOCK");
-  return std::chrono::file_clock::to_sys(time).time_since_epoch().count();
-}
-
 Data changed(const Data& data, const json& changes, const fs::path& database,
              const fs::path& work) {
   if (data.empty()) fail("the extension has no IndexedDB yet, so this waits for a later start");

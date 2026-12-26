@@ -15,7 +15,9 @@ let
     mkSettings
     ;
 
-  storage = lib.modules.importApply ../common/storage.nix { inherit json; };
+  storage = lib.modules.importApply ../common/storage.nix {
+    note = "\nIn a profile that was copied without the times of its files, a secret stays.\n";
+  };
 
   preferenceOptions = {
     preferences = mkSettings specs.preferences ''

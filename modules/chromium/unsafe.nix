@@ -1,15 +1,14 @@
 # Adds to the options that are there, so it also works next to the normal module
-{ lib, pkgs, ... }:
+{ lib, ... }:
 let
   inherit (lib) mkOption types;
-  json = pkgs.formats.json { };
+  inherit (import ../common/values.nix { inherit lib; }) value;
 
   chromium = lib.filterAttrs (_: browser: browser.engine == "chromium") (
     import ../../browsers { inherit lib; }
   );
 
   websites = lib.modules.importApply ../common/websites.nix {
-    inherit json;
     description = ''
       Alpha: data that websites keep in the browser. All websites share one database, and this writes
       its internal format, so a mistake can log you out of every website. Back up the profile first,
@@ -31,7 +30,7 @@ let
     type = types.attrsOf (types.submodule { options.storage = { inherit indexedDB; }; });
   };
   indexedDB = mkOption {
-    type = types.nullOr (types.attrsOf (types.attrsOf (types.attrsOf json.type)));
+    type = types.nullOr (types.attrsOf (types.attrsOf (types.attrsOf value)));
     default = null;
     example = {
       stylish.styles."-1" = {

@@ -85,6 +85,16 @@ const start = () => {
     }),
   };
 
+  const readSecret = async (path) => {
+    try {
+      // Reading a pipe would not end.
+      const { type } = await IOUtils.stat(path);
+      const text = type === "regular" && secretIn(await IOUtils.readUTF8(path));
+      if (text) return text;
+    } catch {}
+    Cu.reportError(`nixium: no text in ${path}`);
+  };
+
   // Adds the values that are not in the backup yet, and returns all of it.
   const backUp = async (path, values) => {
     const backup = await read(path);
@@ -109,21 +119,24 @@ const start = () => {
     if (keys.length === 0) return;
 
     const area = await areas[name](extension);
-    const find = (before) => changesOf(before, previous, wanted, name);
+    const values = await withSecrets(wanted, readSecret);
+    const set = setOf(wanted, values, previous);
+    const find = (before) => changesOf(before, previous, wanted, values, name);
     const before = await area.get(keys);
     const found = find(before);
     const kept = new Set();
     if (found.length > 0) {
       const backup = await backUp(
         PathUtils.join(PathUtils.profileDir, "nixium-backup", `${id}.${name}.json`),
-        found.map(([key]) => [key, own(before, key)]).filter(([, value]) => value !== undefined),
+        Object.entries(toBackUp(before, previous, found.map(([key]) => key))),
       );
-      const isKnown = previous.some((set) => isEqual(set, wanted));
-      await save(state, id, name, isKnown ? previous : [...previous, wanted]);
+      const isKnown = previous.some((other) => isEqual(other, set));
+      await save(state, id, name, isKnown ? previous : [...previous, set]);
       // The extension can have changed something since then.
       await area.change(keys, (before) =>
         find(before).filter(([key]) => {
-          const isSafe = own(before, key) === undefined || Object.hasOwn(backup, key);
+          const isSafe =
+            own(toBackUp(before, previous, [key]), key) === undefined || Object.hasOwn(backup, key);
           if (!isSafe) kept.add(key);
           return isSafe;
         }),
@@ -132,7 +145,7 @@ const start = () => {
 
     await save(state, id, name, [
       ...previous.map((set) => pick(set, (key) => kept.has(key))).filter((set) => !isEmpty(set)),
-      pick(wanted, (key) => !kept.has(key)),
+      pick(set, (key) => !kept.has(key)),
     ]);
     if (kept.size > 0) throw new Error(`${name}: no backup of ${[...kept].join(", ")}`);
   };

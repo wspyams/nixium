@@ -21,8 +21,9 @@ let
     ;
 
   storage = lib.modules.importApply ../common/storage.nix {
-    inherit json;
     note = ''
+      The browser reads the files of secrets itself, so a sandbox around it has to show them.
+
       Values are also merged when the extension is enabled or updated. When an update is installed at
       a start, they follow at the next one.
 
@@ -32,7 +33,6 @@ let
   };
 
   websites = lib.modules.importApply ../common/websites.nix {
-    inherit json;
     description = ''
       Data that websites keep in the browser. Values are readable by every user of the machine, in the
       Nix store, so never put passwords or tokens here. Containers, private windows and other

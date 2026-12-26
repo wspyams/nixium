@@ -14,6 +14,9 @@ changes=$(jq -r --slurpfile previous "$state" '
       declared: ($declared[$database] // {})
     } | tojson)
 ' "$storage")
+# In case this is killed, the next run has to look at all databases that this one can change
+jq --slurpfile declared "$storage" '($declared[0] | map_values({})) * .' "$state" >"$state.new"
+mv "$state.new" "$state"
 applied=()
 while IFS= read -r database && IFS= read -r change; do
   if nixium-storage "$dir/$database" "$dir/nixium-backup/$database" <<<"$change"; then

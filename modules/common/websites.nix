@@ -1,7 +1,8 @@
-{ json, description }:
+{ description }:
 { lib, ... }:
 let
   inherit (lib) mkOption types;
+  inherit (import ./values.nix { inherit lib; }) object;
 
   # As browsers write it, so without the default port. This leaves out some that are rare: names whose
   # last part starts with a digit, and most addresses of IPv6
@@ -46,7 +47,7 @@ in
               description = "The name of the entry.";
             };
             localStorage = mkOption {
-              type = types.attrsOf json.type;
+              type = object;
               default = { };
               description = ''
                 Values by key. A text is stored as it is, anything else as JSON. An object is merged

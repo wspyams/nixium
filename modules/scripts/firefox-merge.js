@@ -27,6 +27,50 @@ const isJSON = (value) => {
   }
 };
 
+// A declared secret is only the path of its file, also in what was set last time.
+const isSecret = (value) => kindOf(value) === "object" && Object.hasOwn(value, "_secret");
+
+// Puts in what `read` gives for each secret. One that cannot be read stays as it is stored.
+const withSecrets = async (value, read) => {
+  if (kindOf(value) !== "object") return value;
+  if (isSecret(value)) return read(value._secret);
+  const result = {};
+  for (const [key, inner] of Object.entries(value)) {
+    const found = await withSecrets(inner, read);
+    if (found !== undefined) result[key] = found;
+  }
+  return result;
+};
+
+// What a file can hold as a secret.
+const secretIn = (content) => content.replace(/\n$/, "") || undefined;
+
+// What is set of `declared`: a secret that could not be read is only there if it was set before.
+const setOf = (declared, values, previous) => {
+  const result = {};
+  for (const [key, value] of Object.entries(declared)) {
+    const before = previous.map((set) => own(set, key));
+    if (isSecret(value)) {
+      if (own(values, key) === undefined && !before.some(isSecret)) continue;
+      result[key] = value;
+    } else if (kindOf(value) === "object") {
+      const objects = before.filter((set) => kindOf(set) === "object");
+      result[key] = setOf(value, own(values, key) ?? {}, objects);
+    } else result[key] = value;
+  }
+  return result;
+};
+
+const withoutSecrets = (value, declared) => {
+  if (isSecret(declared)) return undefined;
+  if (kindOf(value) !== "object" || kindOf(declared) !== "object") return value;
+  const entries = Object.entries(value).map(([key, inner]) => [
+    key,
+    withoutSecrets(inner, own(declared, key)),
+  ]);
+  return Object.fromEntries(entries.filter(([, inner]) => inner !== undefined));
+};
+
 // Removes what is no longer declared, or declared as another kind, if it still is as it was set.
 // Everything else came from the user or the extension.
 const removeStale = (value, previous, declared) => {
@@ -34,6 +78,10 @@ const removeStale = (value, previous, declared) => {
   const result = { ...value };
   for (const [key, was] of Object.entries(previous)) {
     if (!Object.hasOwn(value, key)) continue;
+    if (isSecret(was)) {
+      if (!isSecret(own(declared, key))) delete result[key];
+      continue;
+    }
     const stays = Object.hasOwn(declared, key) && kindOf(was) === kindOf(declared[key]);
     if (kindOf(was) === "object" && !isEmpty(was))
       result[key] = removeStale(value[key], was, stays ? declared[key] : {});
@@ -53,11 +101,15 @@ const merge = (value, declared, name) => {
   return result;
 };
 
+// The values of `keys` without the secrets that `previous` put in.
+const toBackUp = (before, previous, keys) =>
+  previous.reduce(withoutSecrets, pick(before, (key) => keys.includes(key)));
+
 // The top-level values that change, with `undefined` for those to remove. `previous` has every set
-// that can be in there.
-const changesOf = (before, previous, declared, name) => {
+// that can be in there, and `values` is `declared` with its secrets.
+const changesOf = (before, previous, declared, values, name) => {
   const rest = previous.reduce((value, was) => removeStale(value, was, declared), before);
-  const after = merge(rest, declared, name);
+  const after = merge(rest, values, name);
   return Object.keys({ ...before, ...after })
     .filter((key) => !isEqual(own(before, key), own(after, key)))
     .map((key) => [key, own(after, key)]);
