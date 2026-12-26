@@ -25,7 +25,24 @@ let
   chromium = lib.filterAttrs (_: browser: browser.engine == "chromium") (
     import ../../browsers { inherit lib; }
   );
+  # Whether settings of a browser are refused
+  fails =
+    id: settings:
+    !(builtins.tryEval (
+      (nixos [
+        nixium.nixosModules.default
+        {
+          programs.nixium.${id} = settings // {
+            enable = true;
+          };
+        }
+      ]).programs.nixium.${id}.finalPackage.drvPath
+    )).success;
   policies = config: config.environment.etc."brave/policies/managed/nixium-brave.json".source;
+
+  enforced =
+    config:
+    (import ../../modules/lib.nix { inherit lib; }).machine config (browser: browser.allPolicies);
 
   system = nixos [
     nixium.nixosModules.default
@@ -90,6 +107,27 @@ let
       hjem.users.alice.imports = [ ./example.nix ];
     }
   ];
+  # Both have bookmarks
+  systemAndUser = nixos [
+    home-manager.nixosModules.default
+    nixium.nixosModules.default
+    {
+      programs.nixium.brave = {
+        enable = true;
+        bookmarks = [
+          {
+            name = "System";
+            url = "https://example.org";
+          }
+        ];
+      };
+      home-manager.users.alice.imports = [
+        nixium.homeModules.default
+        ./example.nix
+        home
+      ];
+    }
+  ];
   withFirefoxOfNixos = nixos [
     nixium.nixosModules.default
     {
@@ -132,6 +170,16 @@ in
     assert lib.filter isAccepted (origins ++ wrongOrigins) == origins;
     assert policies system == policies withHomeManager;
     assert policies system == policies withHjem;
+
+    assert
+      system.programs.nixium.microsoft-edge.allPolicies.ManagedFavorites
+      == system.programs.nixium.microsoft-edge.bookmarks;
+    assert
+      map (bookmark: bookmark.name) (enforced systemAndUser).brave.ManagedBookmarks == [
+        "System"
+        "Nix"
+      ];
+    assert fails "firefox" { bookmarks = [ { name = "Nix"; } ]; };
 
     assert withHomeManager.home-manager.users.alice.warnings == [ ];
     assert lib.length homeManagerAlone.warnings == lib.length (lib.attrNames chromium);

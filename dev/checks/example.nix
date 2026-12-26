@@ -29,6 +29,17 @@ in
     id: browser:
     {
       enable = true;
+      bookmarks = [
+        {
+          name = "Nix";
+          children = [
+            {
+              name = "Packages";
+              url = "https://search.nixos.org";
+            }
+          ];
+        }
+      ];
       package = lib.mkDefault (stub id);
     }
     // settings.${browser.engine} id

@@ -32,6 +32,17 @@ let
       ) (enabled (lib.intersectAttrs (engine "firefox") cfg))
     );
 
+  # Later policies go before earlier ones, but bookmarks add up
+  mergePolicies =
+    a: b:
+    lib.recursiveUpdate a b
+    // lib.mapAttrs (name: bookmarks: lib.unique (a.${name} ++ bookmarks)) (
+      lib.intersectAttrs {
+        ManagedBookmarks = null;
+        ManagedFavorites = null;
+      } (lib.intersectAttrs a b)
+    );
+
   userConfigs =
     config:
     map (user: user.programs.nixium or { }) (
@@ -57,7 +68,7 @@ in
     lib.filterAttrs (_: value: value != { }) (
       lib.mapAttrs (
         id: _:
-        lib.foldl' lib.recursiveUpdate { } (
+        lib.foldl' mergePolicies { } (
           map (cfg: lib.optionalAttrs (cfg.${id}.enable or false) (get cfg.${id})) (
             [ config.programs.nixium ] ++ userConfigs config
           )
