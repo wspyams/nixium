@@ -1,5 +1,5 @@
 import { type Note, changeCookie, isCookieValue } from "./cookie";
-import { fileOf, read, write } from "./files";
+import { fileOf, readData, writeData } from "./files";
 import { isEmpty, isEqual, own, secretIn } from "./merge";
 
 export type Cookies = Record<
@@ -77,7 +77,7 @@ const set = (cookie: Cookie, value: string) => {
 
 export const applyCookies = (all: Cookies, report: (...parts: unknown[]) => void) => {
   const file = fileOf("nixium-cookies.json");
-  const old = read(file);
+  const old = readData(file);
   const known = (old.cookies ?? {}) as Record<string, Known[]>;
   if (isEmpty(all) && isEmpty(known)) return;
 
@@ -120,7 +120,7 @@ export const applyCookies = (all: Cookies, report: (...parts: unknown[]) => void
   }
   const cookies = Object.fromEntries(Object.entries(notes).filter(([, sets]) => sets.length > 0));
   const state = { hash: { salt }, cookies };
-  if (!isEqual(state, old)) write(file, state);
+  if (!isEqual(state, old)) writeData(file, state);
   for (const [key, change] of changes)
     try {
       change();

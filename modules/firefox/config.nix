@@ -63,6 +63,7 @@ let
       "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
     }
     // declared settings.preferences
+    // lib.concatMapAttrs (_: mod: mod.preferences) (zenOf settings).mods or { }
     // settings.extraPreferences;
   preferences = preferencesOf config;
 
@@ -89,6 +90,49 @@ let
       null;
   containers = scripted (settings: settings.containers);
   css = scripted (settings: lib.mapAttrs (_: style: "${style}") (declared settings.css));
+
+  zenOf =
+    settings:
+    lib.optionalAttrs (id == "zen") (declared {
+      inherit (settings) keyboardShortcuts mods workspaces;
+    });
+  # What the scripts get: tabs belong to a workspace by its ID, which only depends on the key
+  zen =
+    let
+      idOf =
+        key:
+        let
+          hash = builtins.hashString "sha256" "nixium workspace ${key}";
+          part = start: length: lib.substring start length hash;
+        in
+        "{${part 0 8}-${part 8 4}-${part 12 4}-${part 16 4}-${part 20 12}}";
+      settingsOf =
+        settings:
+        lib.mapAttrs (
+          name: values:
+          {
+            keyboardShortcuts = declared values;
+            mods = lib.mapAttrs (_: mod: {
+              inherit (mod) name;
+              src = "${mod.src}";
+            }) values;
+            workspaces = lib.mapAttrs (key: workspace: declared workspace // { id = idOf key; }) values;
+          }
+          .${name}
+        ) (zenOf settings);
+      shared = settingsOf config;
+      profiles = lib.mapAttrs (
+        _: profile:
+        let
+          own = settingsOf profile;
+        in
+        shared // lib.mapAttrs (name: values: shared.${name} or { } // values) own
+      ) config.profileSettings;
+    in
+    if lib.any (settings: settings != { }) ([ shared ] ++ lib.attrValues profiles) then
+      { inherit shared profiles; }
+    else
+      null;
 
   storageOf = lib.mapAttrs (_: ext: declared ext.storage);
   storage = rec {
@@ -234,6 +278,7 @@ in
         )
         ++ lib.optional (containers != null) (script "containers" containers)
         ++ lib.optional (css != null) (script "css" css)
+        ++ lib.optional (zen != null) (script "zen" zen)
         ++ lib.optional hasStorage (script "storage" storage)
         ++ lib.optional hasWebsites (script "websites" websites);
     }
@@ -248,7 +293,7 @@ in
     }
     //
       lib.optionalAttrs
-        (profiles != { } || containers != null || css != null || hasStorage || hasWebsites)
+        (profiles != { } || containers != null || css != null || zen != null || hasStorage || hasWebsites)
         {
           # The sandbox of these files hides which profile is running, and all other code of the browser
           extraAutoConfig = old.extraAutoConfig or "" + ''

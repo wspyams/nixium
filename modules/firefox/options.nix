@@ -111,7 +111,13 @@ let
           aliases = { };
         };
       })
-    ];
+    ]
+    ++ lib.optional (id == "zen") (
+      lib.modules.importApply ./zen.nix {
+        inherit specs;
+        inherit (config) containers;
+      }
+    );
     options = preferenceOptions // {
       extensions = mkOption (
         extensionOptions.profile

@@ -22,5 +22,6 @@ in
       vendors = [ "firefox" ];
     })
     (lib.modules.importApply ./shortcuts.nix { inherit id specs; })
-  ];
+  ]
+  ++ lib.optional (id == "zen") (lib.modules.importApply ./zen.nix { inherit specs; });
 }

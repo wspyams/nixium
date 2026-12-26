@@ -1,16 +1,10 @@
+import { isLink } from "./files";
 import { type Declared, settingsOfProfile } from "./profile";
 
 declare const declared: Declared<{ interface?: string; websites?: string }>;
 
 const styles = settingsOfProfile(declared.profiles) ?? declared.shared;
 
-const isLink = (file: nsIFile) => {
-  try {
-    return file.isSymlink();
-  } catch {
-    return false; // It does not exist
-  }
-};
 const write = (file: nsIFile, text: string) => {
   const stream = Cc["@mozilla.org/network/file-output-stream;1"].createInstance(
     Ci.nsIFileOutputStream,

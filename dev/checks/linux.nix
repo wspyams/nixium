@@ -48,6 +48,10 @@ let
     extensions."keepassxc-browser@keepassxc.org".storage = { inherit local; };
   };
   websiteCookie = cookie: { websites."https://example.org".cookies.token = cookie; };
+  container = {
+    icon = "cart";
+    color = "red";
+  };
   policies = config: config.environment.etc."brave/policies/managed/nixium-brave.json".source;
 
   enforced =
@@ -210,6 +214,14 @@ in
   localstorage = pkgs.callPackage ./localstorage.nix { };
   extensions = pkgs.callPackage ./extensions.nix { inherit (withoutFlakes) sources; };
   firefox = pkgs.callPackage ./firefox.nix { inherit (withoutFlakes) sources; };
+  zen =
+    let
+      typescript = "${pkgs.callPackage ../typescript { }}/dev/typescript";
+    in
+    pkgs.runCommand "nixium-zen" { } ''
+      HOME=$PWD ${typescript}/node_modules/.bin/vitest run --root ${typescript} zen
+      touch "$out"
+    '';
 
   modules =
     assert policies system == policies systemWithoutFlakes;
@@ -297,6 +309,15 @@ in
       preferences."helium.containers.list" = [ ];
     };
     assert fails "firefox" { css.interface = true; };
+    assert fails "firefox" { workspaces.work = { }; };
+    assert accepts "zen" {
+      containers = { inherit container; };
+      profileSettings.work.workspaces.work.container = "container";
+    };
+    assert fails "zen" { workspaces.work.container = "missing"; };
+    assert fails "zen" { keyboardShortcuts.missing.key = "a"; };
+    assert fails "zen" { keyboardShortcuts.key_find.key = "F2"; };
+    assert accepts "zen" { keyboardShortcuts.key_find.key = "ü"; };
     assert fails "firefox" { search.engines.nix.url = "https://example.org"; };
     assert fails "firefox" { bookmarks = [ { name = "Nix"; } ]; };
 

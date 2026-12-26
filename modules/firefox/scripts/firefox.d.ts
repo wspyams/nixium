@@ -92,6 +92,39 @@ interface Container {
   userContextId: number;
   name: string;
 }
+interface ZenTheme {
+  type: string;
+  gradientColors: object[];
+  opacity: number;
+  texture: number;
+  textureType: string;
+}
+interface ZenWorkspace {
+  uuid: string;
+  name: string;
+  icon?: string;
+  containerTabId: number;
+  theme: ZenTheme;
+}
+interface ZenWindow extends Window {
+  readonly KeyEvent: object;
+  readonly SessionStore: { getCurrentState(update: boolean): object };
+  readonly ZenWorkspaceBookmarksStorage: {
+    getBookmarkGuidsByWorkspace(): Promise<Record<string, string[]>>;
+  };
+  readonly gZenSpaceRoutingManager: {
+    getAllRoutes(): object[];
+    getDefaultExternalRoute(): unknown;
+  };
+  readonly gZenThemePicker: { onWorkspaceChange(workspace: ZenWorkspace): void };
+  readonly gZenWindowSync: { propagateWorkspacesToAllWindows(workspaces: ZenWorkspace[]): void };
+  readonly gZenWorkspaces: {
+    readonly privateWindowOrDisabled: boolean;
+    readonly promiseInitialized: Promise<void>;
+    getWorkspaces(): ZenWorkspace[];
+    propagateWorkspaces(workspaces: ZenWorkspace[]): Promise<void>;
+  };
+}
 declare const Services: {
   appShell: { createWindowlessBrowser(isChrome: boolean): WindowlessBrowser };
   cookies: {
@@ -116,9 +149,17 @@ declare const Services: {
   io: { newFileURI(file: nsIFile): { readonly spec: string } };
   obs: {
     addObserver(observer: (subject: { wrappedJSObject: Container }) => void, topic: string): void;
-    removeObserver(observer: () => void, topic: string): void;
+    addObserver(
+      observer: (window: ZenWindow) => void,
+      topic: "browser-delayed-startup-finished",
+    ): void;
+    removeObserver(observer: (window: ZenWindow) => void, topic: string): void;
   };
   prefs: {
+    readonly PREF_INVALID: number;
+    getBoolPref(name: string, fallback: boolean): boolean;
+    getPrefType(name: string): number;
+    savePrefFile(file: null): void;
     getStringPref(name: string, fallback: string): string;
     setStringPref(name: string, value: string): void;
   };
@@ -170,6 +211,13 @@ interface ExtensionDatabase {
 }
 
 interface Modules {
+  CustomKeys: {
+    CustomKeys: {
+      changeKey(id: string, keys: object): void;
+      getDefaultKey(id: string): object | null;
+      resetKey(id: string): void;
+    };
+  };
   ContextualIdentityService: {
     ContextualIdentityService: {
       create(name: string, icon: string, color: string): Container;
@@ -203,6 +251,6 @@ interface Modules {
 }
 declare const ChromeUtils: {
   importESModule<Name extends keyof Modules>(
-    url: `${"resource://gre/modules" | "moz-src:///toolkit/components/contextualidentity"}/${Name}.sys.mjs`,
+    url: `${"resource://gre/modules" | "moz-src:///toolkit/components/contextualidentity" | "moz-src:///browser/components/customkeys"}/${Name}.sys.mjs`,
   ): Modules[Name];
 };

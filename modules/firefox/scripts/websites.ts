@@ -1,5 +1,5 @@
 import { type Cookies, applyCookies } from "./cookies";
-import { fileOf, read, write } from "./files";
+import { fileOf, readData, writeData } from "./files";
 import { type IndexedDB, applyIndexedDB, hasIndexedDB } from "./indexeddb";
 import { type Values, isEmpty, isEqual, isObject, objectIn, own } from "./merge";
 import { type Declared, onProfile, settingsOfProfile } from "./profile";
@@ -93,7 +93,7 @@ onProfile(() => {
   };
 
   const apply = () => {
-    const [oldState, oldBackup] = [read(stateFile), read(backupFile)];
+    const [oldState, oldBackup] = [readData(stateFile), readData(backupFile)];
     const state: State = { values: { ...oldState.values }, checked: { ...oldState.checked } };
     const backup = { ...oldBackup };
     const changes: { origin: string; storage: Storage; key: string; text: string | null }[] = [];
@@ -109,12 +109,8 @@ onProfile(() => {
           report(origin, error);
         }
 
-      if (!isEqual(backup, oldBackup)) {
-        const directory = backupFile.parent;
-        if (!directory.exists()) directory.create(Ci.nsIFile.DIRECTORY_TYPE, 0o700);
-        write(backupFile, backup);
-      }
-      if (!isEqual(state, oldState)) write(stateFile, state);
+      if (!isEqual(backup, oldBackup)) writeData(backupFile, backup);
+      if (!isEqual(state, oldState)) writeData(stateFile, state);
       for (const { origin, storage, key, text } of changes)
         try {
           if (text === null) storage.removeItem(key);

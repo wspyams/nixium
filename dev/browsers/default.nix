@@ -116,6 +116,69 @@ let
     removed = { };
   };
 
+  mod =
+    style:
+    pkgs.linkFarm "mod" {
+      "chrome.css" = pkgs.writeText "chrome.css" "#nav-bar { outline: ${style} !important; }";
+      "preferences.json" = pkgs.writeText "preferences.json" (
+        builtins.toJSON [
+          {
+            property = "test.width";
+            label = "Width";
+            type = "string";
+            defaultValue = "6px";
+          }
+        ]
+      );
+    };
+  zenSteps = [
+    {
+      containers = containersWith "Work";
+      workspaces = {
+        work = {
+          name = "Work";
+          icon = "💼";
+          container = "work";
+          theme.colors = [ "#ff8000" ];
+          position = 1;
+        };
+        mail.position = -1;
+        tabs = { };
+        closed = { };
+      };
+      mods.test = {
+        src = mod "var(--test-width) solid";
+        preferences."test.width" = "7px";
+      };
+      keyboardShortcuts = {
+        zen-compact-mode-toggle = {
+          key = "y";
+          modifiers = [
+            "ctrl"
+            "alt"
+          ];
+        };
+        zen-copy-url.key = null;
+      };
+    }
+    {
+      workspaces = {
+        work.name = "Job";
+        mine = {
+          name = "Mine";
+          icon = "🏠";
+        };
+      };
+      mods.test.src = mod "var(--test-width) solid"; # with the default of its preference
+      keyboardShortcuts.zen-compact-mode-toggle.key = "VK_F8";
+    }
+    {
+      workspaces = { };
+      mods = { };
+      keyboardShortcuts = { };
+    }
+  ];
+
   byEngine = lib.groupBy (name: browsers.${name}.engine) (lib.attrNames browsers);
   browsers = import ../../browsers { inherit lib; };
 
@@ -206,9 +269,10 @@ lib.genAttrs byEngine.firefox (
           fileset = ./marionette.py;
         }
       }
-      python ${./firefox.py} ${firefoxExtension} \
+      { python ${./firefox.py} ${firefoxExtension} \
         ${programOf firefoxSteps.first} ${programOf firefoxSteps.declared} ${programOf firefoxSteps.removed} \
-        || { grep -v -e RSLoader -e Remote browser.log | tail -n 20; exit 1; }
+        ${lib.optionalString (name == "zen") "&& python ${./zen.py} ${toString (map programOf zenSteps)}"}
+      } || { grep -v -e RSLoader -e Remote browser.log | tail -n 20; exit 1; }
       touch "$out"
     ''
 )

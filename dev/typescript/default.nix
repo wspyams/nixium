@@ -28,6 +28,7 @@ stdenv.mkDerivation {
       ./package.json
       ./package-lock.json
       ./tsconfig.json
+      ./zen.test.ts
     ];
   };
 

@@ -1,4 +1,4 @@
-import { fileOf, read, write } from "./files";
+import { fileOf, readData, writeData } from "./files";
 import { type Values, isEmpty, isEqual, isObject, objectIn, own } from "./merge";
 import { changeRecord, keyOf } from "./record";
 
@@ -140,7 +140,7 @@ const changeDatabase = async (
 // until a start finds the new one
 export const applyIndexedDB = async (all: IndexedDB, report: Report) => {
   const file = fileOf("nixium-indexeddb.json");
-  const state = read(file) as Record<string, Databases<unknown[]>>;
+  const state = readData(file) as Record<string, Databases<unknown[]>>;
   for (const origin of Object.keys({ ...state, ...all })) {
     const known = own(state, origin) ?? {};
     const declared = own(all, origin) ?? {};
@@ -152,7 +152,7 @@ export const applyIndexedDB = async (all: IndexedDB, report: Report) => {
         if (isEmpty(notes)) delete databases[name];
         state[origin] = databases as Databases<unknown[]>;
         if (isEmpty(databases)) delete state[origin];
-        write(file, state);
+        writeData(file, state);
       };
       try {
         const database = await open(origin, name);
