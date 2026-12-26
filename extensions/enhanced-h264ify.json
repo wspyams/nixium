@@ -1,0 +1,50 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "68bf0cd6b2c26de24f263eb76848886665423b73c3f055633dcdbde51d2a35a9",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4295701/enhanced_h264ify-2.2.1.xpi"
+  },
+  "settings": {
+    "block_60fps": {
+      "caption": "Whether to turn off videos with 60 frames a second.",
+      "default": false,
+      "type": "boolean"
+    },
+    "block_av1": {
+      "caption": "Whether to turn off AV1.",
+      "default": true,
+      "type": "boolean"
+    },
+    "block_h264": {
+      "caption": "Whether to turn off H.264.",
+      "default": false,
+      "type": "boolean"
+    },
+    "block_mp4a": {
+      "caption": "Whether to turn off AAC audio.",
+      "default": false,
+      "type": "boolean"
+    },
+    "block_opus": {
+      "caption": "Whether to turn off Opus audio.",
+      "default": false,
+      "type": "boolean"
+    },
+    "block_vp8": {
+      "caption": "Whether to turn off VP8.",
+      "default": true,
+      "type": "boolean"
+    },
+    "block_vp9": {
+      "caption": "Whether to turn off VP9.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disable_LN": {
+      "caption": "Whether to turn off that all videos get the same loudness.",
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "version": "2.2.1"
+}

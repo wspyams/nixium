@@ -1,0 +1,35 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "53f5122f959fd7041daf2d60e510463c413602afa5e0fc7f94e3c4066fe8bdd7",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5472967/save_all_images_webextension-1.1.6.xpi"
+  },
+  "settings": {
+    "dig-delay": {
+      "caption": "Milliseconds between linked pages.",
+      "default": 100,
+      "type": "number"
+    },
+    "head-delay": {
+      "caption": "Milliseconds between requests for the sizes of images.",
+      "default": 100,
+      "type": "number"
+    },
+    "height": {
+      "caption": "Height of the window in pixels.",
+      "default": 650,
+      "type": "number"
+    },
+    "notify": {
+      "caption": "Whether to show notifications.",
+      "default": true,
+      "type": "boolean"
+    },
+    "width": {
+      "caption": "Width of the window in pixels.",
+      "default": 750,
+      "type": "number"
+    }
+  },
+  "version": "1.1.6"
+}

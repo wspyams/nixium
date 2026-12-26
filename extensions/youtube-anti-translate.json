@@ -1,0 +1,59 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "bde5bbfc863c61f50e8cf8596702c860e1ece8a780132da1e09f0a8b03678777",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5004797/youtube_anti_translate_mv3-1.20.5.xpi"
+  },
+  "settings": {
+    "autoreloadOption": {
+      "caption": "Whether to reload pages after a change.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disabled": {
+      "caption": "Whether to stop changing anything.",
+      "default": false,
+      "type": "boolean"
+    },
+    "subtitlesEnabled": {
+      "caption": "Whether to choose the subtitles.",
+      "default": false,
+      "type": "boolean"
+    },
+    "untranslateAudio": {
+      "caption": "Whether to play the original audio.",
+      "default": true,
+      "type": "boolean"
+    },
+    "untranslateAudioOnlyAI": {
+      "caption": "Whether to only do so for audio that a machine made.",
+      "default": false,
+      "type": "boolean"
+    },
+    "untranslateChannelBranding": {
+      "default": true,
+      "type": "boolean"
+    },
+    "untranslateChapters": {
+      "default": true,
+      "type": "boolean"
+    },
+    "untranslateDescription": {
+      "default": true,
+      "type": "boolean"
+    },
+    "untranslateNotification": {
+      "default": true,
+      "type": "boolean"
+    },
+    "untranslateThumbnail": {
+      "default": true,
+      "type": "boolean"
+    },
+    "untranslateTitle": {
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "1.20.5"
+}

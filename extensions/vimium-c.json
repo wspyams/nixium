@@ -1,0 +1,205 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "f3ef055f60fda19bab7dd93d59c3b29714ee309621d50787a2adbfc2a622aa22",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5259148/vimium_c-2.13.3.xpi"
+  },
+  "settings": {
+    "autoDarkMode": {
+      "caption": "Whether its interface is dark, `auto` for the same as the browser.",
+      "default": 2,
+      "names": {
+        "auto": 2,
+        "off": 0,
+        "on": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "autoReduceMotion": {
+      "caption": "Whether its interface has fewer animations, `auto` for the same as the browser.",
+      "default": 2,
+      "names": {
+        "auto": 2,
+        "off": 0,
+        "on": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "clipSub": {
+      "caption": "Rules that change copied or pasted text, one in each line.",
+      "default": "p=^git@([^/:]+):=https://$1/=\ns@^https://(?:www\\.)?google\\.com(?:\\.[^/]+)?/url\\?(?:[^&#]+&)*?url=([^&#]+)@$1@,matched,decodecomp\np@^https://item\\.m\\.jd\\.com/product/(\\d+)\\.html\\b@https://item.jd.com/$1.html@",
+      "type": "string"
+    },
+    "exclusionListenHash": {
+      "caption": "Whether the rules look again when the part after `#` changes.",
+      "default": true,
+      "type": "boolean"
+    },
+    "exclusionOnlyFirstMatch": {
+      "caption": "Whether only the first rule that fits counts.",
+      "default": false,
+      "type": "boolean"
+    },
+    "exclusionRules": {
+      "caption": "Sites with other keys. For example `{ pattern = \":https://example.org/\"; passKeys = \"j k\"; }`\nleaves `j` and `k` to the site, and `passKeys = \"\"` turns Vimium C off there.\n",
+      "default": [
+        {
+          "passKeys": "",
+          "pattern": ":https://mail.google.com/"
+        }
+      ],
+      "type": "list"
+    },
+    "filterLinkHints": {
+      "caption": "Whether to find links by their text.",
+      "default": false,
+      "type": "boolean"
+    },
+    "grabBackFocus": {
+      "caption": "Whether to stop pages from focusing a field when they load.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hideHud": {
+      "caption": "Whether to hide the messages at the bottom of the page.",
+      "default": false,
+      "type": "boolean"
+    },
+    "keyMappings": {
+      "caption": "Your own shortcuts, one in each line, such as `map j scrollDown`.",
+      "default": "",
+      "type": "string"
+    },
+    "keyupTime": {
+      "caption": "Milliseconds after which a key that is held counts as released.",
+      "default": 120,
+      "type": "number"
+    },
+    "linkHintCharacters": {
+      "caption": "The letters that links get.",
+      "default": "sadjklewcmpgh",
+      "type": "string"
+    },
+    "linkHintNumbers": {
+      "caption": "The digits that links get with `filterLinkHints`.",
+      "default": "0123456789",
+      "type": "string"
+    },
+    "localeEncoding": {
+      "caption": "Encoding of text in old search engines, such as `\"gbk\"`.",
+      "default": "gbk",
+      "type": "string"
+    },
+    "mouseReachable": {
+      "caption": "Whether links only count when the mouse could reach them.",
+      "default": true,
+      "type": "boolean"
+    },
+    "newTabUrl": {
+      "caption": "Address of new tabs, `\"\"` for that of the browser.",
+      "default": "",
+      "type": "string"
+    },
+    "nextPatterns": {
+      "caption": "Texts of links to the next page, with commas between them.",
+      "default": "下一封,下页,下一页,下一章,后一页,下一张,next,more,newer,>,›,→,»,≫,>>",
+      "type": "string"
+    },
+    "notifyUpdate": {
+      "caption": "Whether to say when Vimium C was updated.",
+      "default": true,
+      "type": "boolean"
+    },
+    "omniBlockList": {
+      "caption": "Words that hide a page from the search bar, one in each line.",
+      "default": "",
+      "type": "string"
+    },
+    "preferBrowserSearch": {
+      "caption": "Whether to search with the default search engine of the browser.",
+      "default": true,
+      "type": "boolean"
+    },
+    "previousPatterns": {
+      "caption": "Texts of links to the previous page, with commas between them.",
+      "default": "上一封,上页,上一页,上一章,前一页,上一张,prev,previous,back,older,<,‹,←,«,≪,<<",
+      "type": "string"
+    },
+    "regexFindMode": {
+      "caption": "Whether to search with regular expressions.",
+      "default": false,
+      "type": "boolean"
+    },
+    "scrollStepSize": {
+      "caption": "Pixels that `j` and `k` scroll.",
+      "default": 100,
+      "type": "number"
+    },
+    "searchEngines": {
+      "caption": "Search engines, one in each line, such as `w: https://www.wikipedia.org/w/index.php?search=%s Wikipedia`.",
+      "type": "string"
+    },
+    "searchUrl": {
+      "caption": "Address of the default search engine, with `%s` and its name.",
+      "type": "string"
+    },
+    "showActionIcon": {
+      "caption": "Whether the toolbar button shows if Vimium C runs on the page.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showInIncognito": {
+      "caption": "Whether the search bar shows pages of private windows.",
+      "default": false,
+      "type": "boolean"
+    },
+    "smoothScroll": {
+      "default": true,
+      "type": "boolean"
+    },
+    "titleIgnoreList": {
+      "caption": "Pages whose title is not shown, one in each line.",
+      "default": "",
+      "type": "string"
+    },
+    "userDefinedCss": {
+      "caption": "CSS for its interface.",
+      "default": "",
+      "type": "string"
+    },
+    "waitForEnter": {
+      "caption": "Whether to wait for Enter when only one link is left.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "2.13.3"
+}

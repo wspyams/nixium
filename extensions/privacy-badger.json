@@ -1,0 +1,80 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "97cd8911e3486da34a532a7c7f2806cd6d0cfa117a1fbe5e8747042a94442d62",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5032646/privacy_badger17-2026.9.15.xpi"
+  },
+  "settings": {
+    "checkForDNTPolicy": {
+      "caption": "Whether to ask sites if they respect Do Not Track, and then let them load.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disableGoogleNavErrorService": {
+      "caption": "Whether to turn off suggestions for addresses that do not load, in Chromium.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disableHyperlinkAuditing": {
+      "caption": "Whether to stop links from reporting clicks.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disableNetworkPrediction": {
+      "caption": "Whether to stop the browser from connecting ahead of time.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disableTopics": {
+      "caption": "Whether to turn off the Topics API of Chrome.",
+      "default": true,
+      "type": "boolean"
+    },
+    "disabledSites": {
+      "caption": "Domains on which Privacy Badger is off.",
+      "default": [],
+      "type": "strings"
+    },
+    "hideBlockedElements": {
+      "caption": "Whether to hide the empty places of blocked elements.",
+      "default": true,
+      "type": "boolean"
+    },
+    "learnInIncognito": {
+      "caption": "Whether to also learn in private windows.",
+      "default": false,
+      "type": "boolean"
+    },
+    "learnLocally": {
+      "caption": "Whether to learn new trackers from the pages you visit. Sites could notice this.",
+      "default": false,
+      "type": "boolean"
+    },
+    "sendDNTSignal": {
+      "caption": "Whether to tell sites not to track or sell your data.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showCounter": {
+      "caption": "Whether the toolbar button counts trackers.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showIntroPage": {
+      "caption": "Whether to open a page after the installation.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showNonTrackingDomains": {
+      "caption": "Whether to also list domains that do not track.",
+      "default": false,
+      "type": "boolean"
+    },
+    "widgetReplacementExceptions": {
+      "caption": "Names of widgets not to replace, such as `\"YouTube\"`.",
+      "default": [],
+      "type": "strings"
+    }
+  },
+  "version": "2026.9.15"
+}

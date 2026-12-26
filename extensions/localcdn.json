@@ -1,0 +1,144 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "e5a1dd02166c487f0409cd09df8dddb04ab0e4aeb432eeae5330501c615e2dc8",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5189789/localcdn_fork_of_decentraleyes-2.6.87.xpi"
+  },
+  "settings": {
+    "allowedDomainsGoogleFonts": {
+      "caption": "Sites that can load Google Fonts, such as `{ \"example.org\" = true; }`.",
+      "default": {},
+      "type": "object"
+    },
+    "allowlistedDomains": {
+      "caption": "Sites on which LocalCDN is off, such as `{ \"example.org\" = true; }`.",
+      "default": {},
+      "type": "object"
+    },
+    "badgeDefaultBackgroundColor": {
+      "default": "#666666",
+      "type": "string"
+    },
+    "badgeDefaultTextColor": {
+      "default": "#FFFFFF",
+      "type": "string"
+    },
+    "badgeHTMLFilterBackgroundColor": {
+      "default": "#FF0000",
+      "type": "string"
+    },
+    "badgeHTMLfilterTextColor": {
+      "default": "#FFFFFF",
+      "type": "string"
+    },
+    "badgeMissingResourceBackgroundColor": {
+      "default": "#0000FF",
+      "type": "string"
+    },
+    "badgeMissingResourceTextColor": {
+      "default": "#FFFFFF",
+      "type": "string"
+    },
+    "blockGoogleFonts": {
+      "caption": "Whether to block Google Fonts.",
+      "default": true,
+      "type": "boolean"
+    },
+    "blockMissing": {
+      "caption": "Whether to block files that LocalCDN does not have.",
+      "default": false,
+      "type": "boolean"
+    },
+    "changeBadgeColorMissingResources": {
+      "caption": "Whether the badge changes its color when a file is missing.",
+      "default": false,
+      "type": "boolean"
+    },
+    "disablePrefetch": {
+      "caption": "Whether to stop the browser from connecting ahead of time.",
+      "default": true,
+      "type": "boolean"
+    },
+    "domainsManipulateDOM": {
+      "caption": "Sites whose HTML is changed, such as `{ \"example.org\" = true; }`.",
+      "default": {},
+      "type": "object"
+    },
+    "enableLogging": {
+      "caption": "Whether to keep a log.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hideCounters": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideDonationButton": {
+      "default": false,
+      "type": "boolean"
+    },
+    "internalStatistics": {
+      "caption": "Whether to count which files were replaced, on this machine only.",
+      "default": false,
+      "type": "boolean"
+    },
+    "negateHtmlFilterList": {
+      "caption": "Whether `domainsManipulateDOM` lists the sites that are not changed.",
+      "default": true,
+      "type": "boolean"
+    },
+    "selectedIcon": {
+      "default": "Default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "Default"
+        },
+        {
+          "caption": "",
+          "value": "Grey"
+        },
+        {
+          "caption": "",
+          "value": "Light"
+        }
+      ]
+    },
+    "showIconBadge": {
+      "caption": "Whether the toolbar button counts replaced files.",
+      "default": true,
+      "type": "boolean"
+    },
+    "stripMetadata": {
+      "caption": "Whether to remove cookies and the like from requests that are let through.",
+      "default": true,
+      "type": "boolean"
+    },
+    "updateNotification": {
+      "caption": "When to open a page after an update.",
+      "default": 0,
+      "names": {
+        "always": 2,
+        "never": 0,
+        "rules": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "version": "2.6.87"
+}

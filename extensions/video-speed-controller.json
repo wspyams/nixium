@@ -1,0 +1,40 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "dea225f3520dd92b5ab3ef30515f37fbd127aa191c7eb3fa2547d2deae52102a",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/3756025/videospeed-0.6.3.3.xpi"
+  },
+  "settings": {
+    "audioBoolean": {
+      "caption": "Whether to also control audio.",
+      "default": false,
+      "type": "boolean"
+    },
+    "controllerOpacity": {
+      "caption": "Opacity of the controls, from 0 to 1.",
+      "default": 0.3,
+      "type": "number"
+    },
+    "enabled": {
+      "caption": "Whether to control anything.",
+      "default": true,
+      "type": "boolean"
+    },
+    "forceLastSavedSpeed": {
+      "caption": "Whether to go back to your speed when a site changes it.",
+      "default": false,
+      "type": "boolean"
+    },
+    "rememberSpeed": {
+      "caption": "Whether to use the last speed for new videos.",
+      "default": false,
+      "type": "boolean"
+    },
+    "startHidden": {
+      "caption": "Whether the controls are hidden at first.",
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "version": "0.6.3.3"
+}

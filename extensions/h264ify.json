@@ -1,0 +1,25 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "87bd3c4ab1a2359c01a1d854d7db8428b44316fef5b2ac09e228c5318c57a515",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/3398929/h264ify-1.1.0.xpi"
+  },
+  "settings": {
+    "battery_only": {
+      "caption": "Whether to only do so while the device runs on its battery.",
+      "default": false,
+      "type": "boolean"
+    },
+    "block_60fps": {
+      "caption": "Whether to turn off videos with 60 frames a second.",
+      "default": false,
+      "type": "boolean"
+    },
+    "enable": {
+      "caption": "Whether YouTube only gets to use H.264.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "1.1.0"
+}

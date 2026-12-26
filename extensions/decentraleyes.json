@@ -1,0 +1,35 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "08e61692f6efa3cbaa786c87f47e3c0633ccc68b8bc36999ae2dc77545bacca0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5366947/decentraleyes-3.0.3.xpi"
+  },
+  "settings": {
+    "blockMissing": {
+      "caption": "Whether to block files that it does not have.",
+      "default": false,
+      "type": "boolean"
+    },
+    "disablePrefetch": {
+      "caption": "Whether to stop the browser from connecting ahead of time.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showIconBadge": {
+      "caption": "Whether the toolbar button counts replaced files.",
+      "default": true,
+      "type": "boolean"
+    },
+    "stripMetadata": {
+      "caption": "Whether to remove cookies and the like from requests that are let through.",
+      "default": true,
+      "type": "boolean"
+    },
+    "whitelistedDomains": {
+      "caption": "Sites on which it is off, such as `{ \"example.org\" = true; }`.",
+      "default": {},
+      "type": "object"
+    }
+  },
+  "version": "3.0.3"
+}

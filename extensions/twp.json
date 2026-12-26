@@ -1,0 +1,396 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "67f4b90279426590ccf88f85aef14509948b4e661682d938a93c0bcce94c523b",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4962745/traduzir_paginas_web-10.2.1.0.xpi"
+  },
+  "settings": {
+    "alwaysTranslateLangs": {
+      "caption": "Languages that are always translated, such as `\"de\"`.",
+      "default": [],
+      "type": "strings"
+    },
+    "alwaysTranslateSites": {
+      "caption": "Sites that are always translated.",
+      "default": [],
+      "type": "strings"
+    },
+    "darkMode": {
+      "default": "auto",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "auto"
+        },
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "dontShowIfIsNotValidText": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "dontShowIfPageLangIsTargetLang": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "dontShowIfPageLangIsUnknown": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "dontShowIfSelectedTextIsTargetLang": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "dontShowIfSelectedTextIsUnknown": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "dontSortResults": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "enableDiskCache": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "enableIframePageTranslation": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "enabledServices": {
+      "default": [
+        "google",
+        "bing",
+        "yandex",
+        "deepl"
+      ],
+      "type": "strings"
+    },
+    "langsToTranslateWhenHovering": {
+      "default": [],
+      "type": "strings"
+    },
+    "neverTranslateLangs": {
+      "caption": "Languages that are never translated, such as `\"de\"`.",
+      "default": [],
+      "type": "strings"
+    },
+    "neverTranslateSites": {
+      "caption": "Sites that are never translated.",
+      "default": [],
+      "type": "strings"
+    },
+    "pageTranslatorService": {
+      "default": "google",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "bing"
+        },
+        {
+          "caption": "",
+          "value": "google"
+        },
+        {
+          "caption": "",
+          "value": "yandex"
+        }
+      ]
+    },
+    "popupBlueWhenSiteIsTranslated": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "showButtonInTheAddressBar": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "showOriginalTextWhenHovering": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "showTranslatePageContextMenu": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "showTranslateSelectedButton": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "showTranslateSelectedContextMenu": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "sitesToTranslateWhenHovering": {
+      "default": [],
+      "type": "strings"
+    },
+    "textToSpeechService": {
+      "default": "google",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "bing"
+        },
+        {
+          "caption": "",
+          "value": "google"
+        }
+      ]
+    },
+    "textTranslatorService": {
+      "default": "google",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "bing"
+        },
+        {
+          "caption": "",
+          "value": "deepl"
+        },
+        {
+          "caption": "",
+          "value": "google"
+        },
+        {
+          "caption": "",
+          "value": "yandex"
+        }
+      ]
+    },
+    "translateClickingOnce": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "translateDynamicallyCreatedContent": {
+      "caption": "Whether to translate what a page adds later.",
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "translateSelectedWhenPressTwice": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "translateTextOverMouseWhenPressTwice": {
+      "default": "no",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    },
+    "ttsSpeed": {
+      "caption": "Speed of the voice, 1 for normal.",
+      "default": 1.0,
+      "type": "number"
+    },
+    "ttsVolume": {
+      "caption": "Volume of the voice, up to 1.",
+      "default": 1.0,
+      "type": "number"
+    },
+    "useOldPopup": {
+      "default": "yes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "no"
+        },
+        {
+          "caption": "",
+          "value": "yes"
+        }
+      ]
+    }
+  },
+  "version": "10.2.1.0"
+}

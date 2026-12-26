@@ -1,0 +1,433 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "1cd88ede475ce540cd8bbbea027e1a82b03384d4d761f8d03f47b33d0cef632f",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5439920/styl_us-2.4.20.xpi"
+  },
+  "settings": {
+    "badgeDisabled": {
+      "caption": "Badge color while styles are off.",
+      "default": "#8B0000",
+      "type": "string"
+    },
+    "badgeNormal": {
+      "caption": "Badge color.",
+      "default": "#006666",
+      "type": "string"
+    },
+    "config.autosave": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableAll": {
+      "caption": "Whether to turn off all styles.",
+      "default": false,
+      "type": "boolean"
+    },
+    "editor.appliesToLineWidget": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.arrowKeysTraverse": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.autoCloseBrackets": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.autocompleteOnTyping": {
+      "default": false,
+      "type": "boolean"
+    },
+    "editor.autosaveDraft": {
+      "caption": "Seconds between drafts, 0 for none.",
+      "default": 10,
+      "type": "number"
+    },
+    "editor.colorpicker": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.colorpicker.maxHeight": {
+      "default": 300,
+      "type": "number"
+    },
+    "editor.contextDelete": {
+      "default": false,
+      "type": "boolean"
+    },
+    "editor.indentWithTabs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "editor.keyMap": {
+      "caption": "Name of the shortcuts, such as `\"vim\"`.",
+      "default": "default",
+      "type": "string"
+    },
+    "editor.lineWrapping": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.lintReportDelay": {
+      "default": 500,
+      "type": "number"
+    },
+    "editor.linter": {
+      "caption": "What checks the code.",
+      "default": "csslint",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "csslint"
+        },
+        {
+          "caption": "",
+          "value": "stylelint"
+        }
+      ]
+    },
+    "editor.linter.on": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.livePreview": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.matchHighlight": {
+      "caption": "What to highlight elsewhere: the word at the cursor, the selection, or nothing.",
+      "default": "token",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": ""
+        },
+        {
+          "caption": "",
+          "value": "selection"
+        },
+        {
+          "caption": "",
+          "value": "token"
+        }
+      ]
+    },
+    "editor.panel.autoHide": {
+      "default": false,
+      "type": "boolean"
+    },
+    "editor.selectByTokens": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.smartIndent": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.tabSize": {
+      "default": 4,
+      "type": "number"
+    },
+    "editor.targetsFirst": {
+      "default": true,
+      "type": "boolean"
+    },
+    "editor.theme": {
+      "caption": "Name of the CodeMirror theme.",
+      "default": "default",
+      "type": "string"
+    },
+    "editor.toggle.hotkey": {
+      "default": "Alt-Enter",
+      "type": "string"
+    },
+    "editor.toggle.save": {
+      "default": false,
+      "type": "boolean"
+    },
+    "exposeIframes": {
+      "caption": "Whether styles can tell that a page is in a frame.",
+      "default": false,
+      "type": "boolean"
+    },
+    "exposeIframes.sites": {
+      "default": "",
+      "type": "string"
+    },
+    "exposeIframes.sitesOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "exposeStyleName": {
+      "default": false,
+      "type": "boolean"
+    },
+    "iconset": {
+      "caption": "Color of the toolbar icon.",
+      "default": -1,
+      "names": {
+        "auto": -1,
+        "dark": 0,
+        "light": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": -1
+        },
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "keepAlive": {
+      "caption": "Minutes that the extension stays in memory.",
+      "default": 0,
+      "type": "number"
+    },
+    "keepAliveIdle": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.minColumnWidth": {
+      "default": 750,
+      "type": "number"
+    },
+    "manage.newUI": {
+      "default": true,
+      "type": "boolean"
+    },
+    "manage.newUI.favicons": {
+      "default": true,
+      "type": "boolean"
+    },
+    "manage.newUI.faviconsGray": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.newUI.targets": {
+      "default": 3,
+      "type": "number"
+    },
+    "manage.onlyEnabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.onlyEnabled.invert": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.onlyLocal": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.onlyLocal.invert": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.onlyUsercss": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.onlyUsercss.invert": {
+      "default": false,
+      "type": "boolean"
+    },
+    "manage.searchMode": {
+      "caption": "What the search of the manager looks through.",
+      "default": "meta",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "all"
+        },
+        {
+          "caption": "",
+          "value": "code"
+        },
+        {
+          "caption": "",
+          "value": "meta"
+        },
+        {
+          "caption": "",
+          "value": "name"
+        },
+        {
+          "caption": "",
+          "value": "url"
+        }
+      ]
+    },
+    "newStyleAsUsercss": {
+      "caption": "Whether new styles are in the UserCSS format.",
+      "default": false,
+      "type": "boolean"
+    },
+    "openEditInWindow": {
+      "caption": "Whether the editor opens in a window of its own.",
+      "default": false,
+      "type": "boolean"
+    },
+    "openEditInWindow.popup": {
+      "default": false,
+      "type": "boolean"
+    },
+    "patchCsp": {
+      "caption": "Whether to loosen the content security policy of sites for styles.",
+      "default": false,
+      "type": "boolean"
+    },
+    "patchCsp.sites": {
+      "default": "",
+      "type": "string"
+    },
+    "patchCsp.sitesOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.autoResort": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.enabledFirst": {
+      "default": true,
+      "type": "boolean"
+    },
+    "popup.search.globals": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.sidePanel": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.sidePanel.config": {
+      "default": -1,
+      "type": "number"
+    },
+    "popup.sidePanel.editor": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.sidePanel.finder": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.sidePanel.manager": {
+      "default": false,
+      "type": "boolean"
+    },
+    "popup.sidePanel.options": {
+      "default": true,
+      "type": "boolean"
+    },
+    "popup.stylesFirst": {
+      "default": true,
+      "type": "boolean"
+    },
+    "popupWidth": {
+      "caption": "Width of the popup in pixels.",
+      "default": 246,
+      "type": "number"
+    },
+    "popupWidthMax": {
+      "default": 280,
+      "type": "number"
+    },
+    "schemeSwitcher.enabled": {
+      "caption": "What decides whether dark or light styles are used.",
+      "default": "system",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "dark"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        },
+        {
+          "caption": "",
+          "value": "never"
+        },
+        {
+          "caption": "",
+          "value": "system"
+        },
+        {
+          "caption": "",
+          "value": "time"
+        }
+      ]
+    },
+    "schemeSwitcher.nightEnd": {
+      "caption": "When the night ends, for `time`.",
+      "default": "06:00",
+      "type": "string"
+    },
+    "schemeSwitcher.nightStart": {
+      "caption": "When the night starts, for `time`.",
+      "default": "18:00",
+      "type": "string"
+    },
+    "show-badge": {
+      "caption": "Whether the toolbar button counts the styles of a page.",
+      "default": true,
+      "type": "boolean"
+    },
+    "styleViaASS": {
+      "default": false,
+      "type": "boolean"
+    },
+    "styleViaASS.sites": {
+      "default": "",
+      "type": "string"
+    },
+    "styleViaASS.sitesOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "styleViaXhr": {
+      "caption": "Whether to apply styles before a page shows, through a synchronous request.",
+      "default": false,
+      "type": "boolean"
+    },
+    "styleViaXhr.sites": {
+      "default": "",
+      "type": "string"
+    },
+    "styleViaXhr.sitesOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "updateInterval": {
+      "caption": "Hours between updates of styles, 0 for never.",
+      "default": 24,
+      "type": "number"
+    },
+    "updateOnlyEnabled": {
+      "caption": "Whether to only update styles that are on.",
+      "default": false,
+      "type": "boolean"
+    },
+    "urlInstaller": {
+      "caption": "Whether addresses that end in `.user.css` open the installer.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "2.4.20"
+}

@@ -1,0 +1,648 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "54ff3b194f333c03f8e72ce455c1408ddcb6bd211534b59737bc58e8ef826933",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5450215/control_panel_for_youtube-1.43.0.xpi"
+  },
+  "settings": {
+    "addTakeSnapshot": {
+      "default": true,
+      "type": "boolean"
+    },
+    "allowBackgroundPlay": {
+      "default": true,
+      "type": "boolean"
+    },
+    "alwaysUseOriginalAudio": {
+      "default": true,
+      "type": "boolean"
+    },
+    "alwaysUseTheaterMode": {
+      "default": false,
+      "type": "boolean"
+    },
+    "animateHiding": {
+      "default": true,
+      "type": "boolean"
+    },
+    "blockAds": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableAIGeneratedChapters": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableAmbientMode": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableAutoplay": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableContinueWatching": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableHomeFeed": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableNumberKeySeeking": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableShortsScrolling": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableStableVolume": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableThemedHover": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableVideoPreviews": {
+      "default": false,
+      "type": "boolean"
+    },
+    "displayHomeGridAsList": {
+      "default": false,
+      "type": "boolean"
+    },
+    "displaySubscriptionsGridAsList": {
+      "default": false,
+      "type": "boolean"
+    },
+    "downloadTranscript": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enforceTheme": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "dark"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "device"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        }
+      ]
+    },
+    "fixGhostCards": {
+      "default": true,
+      "type": "boolean"
+    },
+    "fullSizeTheaterMode": {
+      "default": false,
+      "type": "boolean"
+    },
+    "fullSizeTheaterModeHideHeader": {
+      "default": true,
+      "type": "boolean"
+    },
+    "fullWidthChannelPage": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideAI": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideAskButton": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideAskYouTubeSearch": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideAutoDubbed": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideChannelBanner": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideChannelWatermark": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideChannels": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideChat": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideChatFullScreen": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideCollaborations": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideCommentGifs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideComments": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideCreateButton": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideEmbedPauseOverlay": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideEmbedShareButton": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideEndCards": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideEndVideos": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideExperiencingInterruptions": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideExploreButton": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideHiddenVideos": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideHomeCategories": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideHomePosts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideInfoPanels": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideJumpAheadButton": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideLive": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideLowViews": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideMembersOnly": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideMerchEtc": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideMetadata": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideMixes": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideMoviesAndTV": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideNextButton": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideNotifications": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideOpenApp": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hidePlaylists": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hidePremiumUpsells": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideRelated": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideRelatedBelow": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideShareThanksClip": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideShorts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideShortsMetadataUntilHover": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideShortsMusicLink": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideShortsRelatedLink": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideShortsRemixButton": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideShortsSuggestedActions": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSidebarSubscriptions": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideSidebarWhenEmpty": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideSponsored": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideStreamed": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSubscriptionsChannelList": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSubscriptionsLatestBar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSuggestedSections": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideThumbnailBadges": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideUpcoming": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideViewsIcon": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideVoiceSearch": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideWatched": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideWatchedThreshold": {
+      "caption": "Percentage after which a video counts as watched.",
+      "default": "85",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "0"
+        },
+        {
+          "caption": "",
+          "value": "25"
+        },
+        {
+          "caption": "",
+          "value": "50"
+        },
+        {
+          "caption": "",
+          "value": "75"
+        },
+        {
+          "caption": "",
+          "value": "80"
+        },
+        {
+          "caption": "",
+          "value": "85"
+        },
+        {
+          "caption": "",
+          "value": "90"
+        },
+        {
+          "caption": "",
+          "value": "95"
+        },
+        {
+          "caption": "",
+          "value": "100"
+        }
+      ]
+    },
+    "minimumGridItemsPerRow": {
+      "default": "+1",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "+1"
+        },
+        {
+          "caption": "",
+          "value": "+2"
+        },
+        {
+          "caption": "",
+          "value": "+3"
+        },
+        {
+          "caption": "",
+          "value": "3"
+        },
+        {
+          "caption": "",
+          "value": "4"
+        },
+        {
+          "caption": "",
+          "value": "5"
+        },
+        {
+          "caption": "",
+          "value": "6"
+        },
+        {
+          "caption": "",
+          "value": "auto"
+        }
+      ]
+    },
+    "minimumShortsPerRow": {
+      "default": "8",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "4"
+        },
+        {
+          "caption": "",
+          "value": "5"
+        },
+        {
+          "caption": "",
+          "value": "6"
+        },
+        {
+          "caption": "",
+          "value": "7"
+        },
+        {
+          "caption": "",
+          "value": "8"
+        },
+        {
+          "caption": "",
+          "value": "9"
+        },
+        {
+          "caption": "",
+          "value": "auto"
+        }
+      ]
+    },
+    "mobileGridView": {
+      "default": true,
+      "type": "boolean"
+    },
+    "pauseChannelTrailers": {
+      "default": true,
+      "type": "boolean"
+    },
+    "playerControlsBg": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "blur"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "transparent"
+        }
+      ]
+    },
+    "playerFixFullScreenButton": {
+      "default": true,
+      "type": "boolean"
+    },
+    "playerHideFullScreenControls": {
+      "default": false,
+      "type": "boolean"
+    },
+    "playerHideFullScreenMoreActions": {
+      "default": true,
+      "type": "boolean"
+    },
+    "playerHideFullScreenMoreVideos": {
+      "default": true,
+      "type": "boolean"
+    },
+    "playerHideFullScreenTitle": {
+      "default": true,
+      "type": "boolean"
+    },
+    "playerHideFullScreenVoting": {
+      "default": true,
+      "type": "boolean"
+    },
+    "playerRemoveDelhiExperimentFlags": {
+      "default": false,
+      "type": "boolean"
+    },
+    "redirectChannelToVideos": {
+      "default": false,
+      "type": "boolean"
+    },
+    "redirectLogoToSubscriptions": {
+      "default": false,
+      "type": "boolean"
+    },
+    "redirectShorts": {
+      "caption": "Whether Shorts open in the normal player.",
+      "default": true,
+      "type": "boolean"
+    },
+    "removePink": {
+      "default": true,
+      "type": "boolean"
+    },
+    "restoreClassicSidebar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "restoreMiniplayerButton": {
+      "default": true,
+      "type": "boolean"
+    },
+    "restoreSidebarYouLinks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "revertGiantRelated": {
+      "default": true,
+      "type": "boolean"
+    },
+    "revertTitleFont": {
+      "default": false,
+      "type": "boolean"
+    },
+    "revertWatchLayout": {
+      "default": false,
+      "type": "boolean"
+    },
+    "searchThumbnailSize": {
+      "default": "xsmall",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "large"
+        },
+        {
+          "caption": "",
+          "value": "medium"
+        },
+        {
+          "caption": "",
+          "value": "small"
+        },
+        {
+          "caption": "",
+          "value": "xsmall"
+        }
+      ]
+    },
+    "showChannelHeadersInListView": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showFullVideoTitles": {
+      "default": false,
+      "type": "boolean"
+    },
+    "showViewsOnSeparateLine": {
+      "default": true,
+      "type": "boolean"
+    },
+    "sidebarYouAboveSubscriptions": {
+      "default": false,
+      "type": "boolean"
+    },
+    "snapshotFormat": {
+      "default": "jpeg",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "jpeg"
+        },
+        {
+          "caption": "",
+          "value": "png"
+        }
+      ]
+    },
+    "snapshotQuality": {
+      "default": "0.92",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "0.5"
+        },
+        {
+          "caption": "",
+          "value": "0.75"
+        },
+        {
+          "caption": "",
+          "value": "0.92"
+        },
+        {
+          "caption": "",
+          "value": "1.0"
+        }
+      ]
+    },
+    "stopShortsLooping": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tidyGuideSidebar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "useSquareCorners": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "version": "1.43.0"
+}

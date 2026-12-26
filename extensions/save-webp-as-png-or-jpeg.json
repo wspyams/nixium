@@ -1,0 +1,208 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "88afaa48e600344129943aa7fc67ba20d8edce23d4189004818993edc1f35dfa",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4674516/save_webp_as_png_or_jpeg-1.5.5.xpi"
+  },
+  "settings": {
+    "btnanigif": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btnautoclose": {
+      "caption": "Whether the buttons close after saving.",
+      "default": false,
+      "type": "boolean"
+    },
+    "btncopy": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btndark": {
+      "default": false,
+      "type": "boolean"
+    },
+    "btnfontsize": {
+      "default": 14,
+      "type": "number"
+    },
+    "btnjpg100": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btnjpg75": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btnjpg80": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btnjpg85": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btnjpg92": {
+      "default": true,
+      "type": "boolean"
+    },
+    "btnpng": {
+      "default": true,
+      "type": "boolean"
+    },
+    "infofontsize": {
+      "default": 16,
+      "type": "number"
+    },
+    "menuctrl": {
+      "caption": "What the entry of the context menu does with Ctrl.",
+      "default": "savejpg92",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "copy2clip"
+        },
+        {
+          "caption": "",
+          "value": "requestAsIE"
+        },
+        {
+          "caption": "",
+          "value": "savejpg100"
+        },
+        {
+          "caption": "",
+          "value": "savejpg75"
+        },
+        {
+          "caption": "",
+          "value": "savejpg80"
+        },
+        {
+          "caption": "",
+          "value": "savejpg85"
+        },
+        {
+          "caption": "",
+          "value": "savejpg92"
+        },
+        {
+          "caption": "",
+          "value": "savepng"
+        },
+        {
+          "caption": "",
+          "value": "showbar"
+        }
+      ]
+    },
+    "menuplain": {
+      "caption": "What the entry of the context menu does.",
+      "default": "showbar",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "copy2clip"
+        },
+        {
+          "caption": "",
+          "value": "requestAsIE"
+        },
+        {
+          "caption": "",
+          "value": "savejpg100"
+        },
+        {
+          "caption": "",
+          "value": "savejpg75"
+        },
+        {
+          "caption": "",
+          "value": "savejpg80"
+        },
+        {
+          "caption": "",
+          "value": "savejpg85"
+        },
+        {
+          "caption": "",
+          "value": "savejpg92"
+        },
+        {
+          "caption": "",
+          "value": "savepng"
+        },
+        {
+          "caption": "",
+          "value": "showbar"
+        }
+      ]
+    },
+    "menushift": {
+      "caption": "What the entry of the context menu does with Shift.",
+      "default": "savepng",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "copy2clip"
+        },
+        {
+          "caption": "",
+          "value": "requestAsIE"
+        },
+        {
+          "caption": "",
+          "value": "savejpg100"
+        },
+        {
+          "caption": "",
+          "value": "savejpg75"
+        },
+        {
+          "caption": "",
+          "value": "savejpg80"
+        },
+        {
+          "caption": "",
+          "value": "savejpg85"
+        },
+        {
+          "caption": "",
+          "value": "savejpg92"
+        },
+        {
+          "caption": "",
+          "value": "savepng"
+        },
+        {
+          "caption": "",
+          "value": "showbar"
+        }
+      ]
+    },
+    "namedate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "namehost": {
+      "default": false,
+      "type": "boolean"
+    },
+    "nameorigext": {
+      "default": true,
+      "type": "boolean"
+    },
+    "namequality": {
+      "default": true,
+      "type": "boolean"
+    },
+    "nametime": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "version": "1.5.5"
+}

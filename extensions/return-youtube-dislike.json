@@ -1,0 +1,113 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "ac52f0786bbf4e4a669009be0e2847c21c642e60cfe358c01a80057c52d507d6",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5222672/return_youtube_dislikes-4.1.7.xpi"
+  },
+  "settings": {
+    "colorTheme": {
+      "default": "classic",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "accessible"
+        },
+        {
+          "caption": "",
+          "value": "classic"
+        },
+        {
+          "caption": "",
+          "value": "hibiscus"
+        },
+        {
+          "caption": "",
+          "value": "neon"
+        }
+      ]
+    },
+    "coloredBar": {
+      "caption": "Whether the bar under the buttons has colors.",
+      "default": false,
+      "type": "boolean"
+    },
+    "coloredThumbs": {
+      "caption": "Whether the thumbs have colors.",
+      "default": false,
+      "type": "boolean"
+    },
+    "disableVoteSubmission": {
+      "caption": "Whether to keep your own votes from the server.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hideClutterButtons": {
+      "caption": "Whether to hide other buttons next to the votes.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hidePremiumTeaser": {
+      "caption": "Whether to hide what is offered to supporters.",
+      "default": false,
+      "type": "boolean"
+    },
+    "numberDisplayFormat": {
+      "caption": "How to write numbers.",
+      "default": "compactShort",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "compactLong"
+        },
+        {
+          "caption": "",
+          "value": "compactShort"
+        },
+        {
+          "caption": "",
+          "value": "standard"
+        }
+      ]
+    },
+    "numberDisplayReformatLikes": {
+      "caption": "Whether to write likes the same way.",
+      "default": false,
+      "type": "boolean"
+    },
+    "showTooltipPercentage": {
+      "caption": "Whether the tooltip of the bar has percentages.",
+      "default": false,
+      "type": "boolean"
+    },
+    "tooltipPercentageMode": {
+      "caption": "Which percentages that are.",
+      "default": "dash_like",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "both"
+        },
+        {
+          "caption": "",
+          "value": "dash_dislike"
+        },
+        {
+          "caption": "",
+          "value": "dash_like"
+        },
+        {
+          "caption": "",
+          "value": "only_dislike"
+        },
+        {
+          "caption": "",
+          "value": "only_like"
+        }
+      ]
+    }
+  },
+  "version": "4.1.7"
+}

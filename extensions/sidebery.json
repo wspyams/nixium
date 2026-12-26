@@ -1,0 +1,2359 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "a06f234d80eb7fde584b148ae084f8aea84f1655d46cbba34271c13f10f44fa5",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5326602/sidebery-5.7.0.xpi"
+  },
+  "settings": {
+    "activateAfterClosing": {
+      "caption": "Which tab comes next after the active one was closed.",
+      "default": "next",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "prev_act"
+        },
+        {
+          "caption": "",
+          "value": "next"
+        },
+        {
+          "caption": "",
+          "value": "prev"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "activateAfterClosingGlobal": {
+      "default": false,
+      "type": "boolean"
+    },
+    "activateAfterClosingNoDiscarded": {
+      "default": true,
+      "type": "boolean"
+    },
+    "activateAfterClosingNoFolded": {
+      "default": true,
+      "type": "boolean"
+    },
+    "activateAfterClosingStayInPanel": {
+      "default": false,
+      "type": "boolean"
+    },
+    "activateLastTabOnPanelSwitching": {
+      "default": true,
+      "type": "boolean"
+    },
+    "activateLastTabOnPanelSwitchingLoadedOnly": {
+      "default": true,
+      "type": "boolean"
+    },
+    "activateOnMouseUp": {
+      "default": true,
+      "type": "boolean"
+    },
+    "activateOpenBookmarkTab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "animationSpeed": {
+      "default": "norm",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "fast"
+        },
+        {
+          "caption": "",
+          "value": "norm"
+        },
+        {
+          "caption": "",
+          "value": "slow"
+        }
+      ]
+    },
+    "animations": {
+      "default": true,
+      "type": "boolean"
+    },
+    "askNewBookmarkPlace": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoCloseBookmarks": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoExpandTabs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoExpandTabsOnNew": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoFoldTabs": {
+      "caption": "Whether to fold other branches when one is opened.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoFoldTabsExcept": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        },
+        {
+          "caption": "",
+          "value": 5
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "autoGroupOnClose": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoGroupOnClose0Lvl": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoGroupOnCloseMouseOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoMenuMultiSel": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoRemoveOther": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoScrollToNewTab": {
+      "default": true,
+      "type": "boolean"
+    },
+    "bookmarksLeftClickAction": {
+      "default": "open_in_act",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "open_in_act"
+        },
+        {
+          "caption": "",
+          "value": "open_in_new"
+        }
+      ]
+    },
+    "bookmarksLeftClickActivate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "bookmarksLeftClickPos": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "after"
+        }
+      ]
+    },
+    "bookmarksMidClickAction": {
+      "default": "open_in_new",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "open_in_new"
+        },
+        {
+          "caption": "",
+          "value": "edit"
+        },
+        {
+          "caption": "",
+          "value": "delete"
+        }
+      ]
+    },
+    "bookmarksMidClickActivate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "bookmarksMidClickPos": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "after"
+        }
+      ]
+    },
+    "bookmarksMidClickRemove": {
+      "default": false,
+      "type": "boolean"
+    },
+    "bookmarksRmUndoNote": {
+      "default": true,
+      "type": "boolean"
+    },
+    "colorScheme": {
+      "caption": "Colors: of the theme of Firefox (`ff`), of the system (`sys`), dark or light.",
+      "default": "ff",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "dark"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        },
+        {
+          "caption": "",
+          "value": "sys"
+        },
+        {
+          "caption": "",
+          "value": "ff"
+        }
+      ]
+    },
+    "colorizeTabs": {
+      "caption": "Whether tabs get a color.",
+      "default": false,
+      "type": "boolean"
+    },
+    "colorizeTabsBranches": {
+      "default": false,
+      "type": "boolean"
+    },
+    "colorizeTabsBranchesSrc": {
+      "default": "url",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "url"
+        },
+        {
+          "caption": "",
+          "value": "domain"
+        }
+      ]
+    },
+    "colorizeTabsSrc": {
+      "default": "domain",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "domain"
+        },
+        {
+          "caption": "",
+          "value": "container"
+        }
+      ]
+    },
+    "containersSortByName": {
+      "default": false,
+      "type": "boolean"
+    },
+    "copyMultiBullet": {
+      "default": "",
+      "type": "string"
+    },
+    "copyTemplates": {
+      "default": "HTML:%B<a href=\"%U\">%CT</a>\nMarkdown:%B[%CT](%U)",
+      "type": "string"
+    },
+    "copyTreeIndent": {
+      "default": "",
+      "type": "string"
+    },
+    "ctrlSelAct": {
+      "default": true,
+      "type": "boolean"
+    },
+    "ctxMenuIgnoreContainers": {
+      "default": "",
+      "type": "string"
+    },
+    "ctxMenuNative": {
+      "default": false,
+      "type": "boolean"
+    },
+    "ctxMenuRenderIcons": {
+      "default": true,
+      "type": "boolean"
+    },
+    "ctxMenuRenderInact": {
+      "default": true,
+      "type": "boolean"
+    },
+    "density": {
+      "caption": "How close tabs are to each other.",
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "compact"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "loose"
+        }
+      ]
+    },
+    "discardFolded": {
+      "caption": "Whether to unload tabs in folded branches.",
+      "default": false,
+      "type": "boolean"
+    },
+    "discardFoldedDelay": {
+      "default": 0,
+      "type": "number"
+    },
+    "discardFoldedDelayUnit": {
+      "default": "sec",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "sec"
+        },
+        {
+          "caption": "",
+          "value": "min"
+        }
+      ]
+    },
+    "dndActSearchTab": {
+      "default": true,
+      "type": "boolean"
+    },
+    "dndActTabFromLink": {
+      "default": true,
+      "type": "boolean"
+    },
+    "dndExp": {
+      "default": "pointer",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "pointer"
+        },
+        {
+          "caption": "",
+          "value": "hover"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "dndExpDelay": {
+      "default": 750,
+      "type": "number"
+    },
+    "dndExpMod": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "alt"
+        },
+        {
+          "caption": "",
+          "value": "shift"
+        },
+        {
+          "caption": "",
+          "value": "ctrl"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "dndMoveBookmarks": {
+      "default": false,
+      "type": "boolean"
+    },
+    "dndMoveTabs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "dndOutside": {
+      "default": "win",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "win"
+        },
+        {
+          "caption": "",
+          "value": "data"
+        }
+      ]
+    },
+    "dndOutsideThresholdTimeout": {
+      "default": 350,
+      "type": "number"
+    },
+    "dndTabAct": {
+      "default": true,
+      "type": "boolean"
+    },
+    "dndTabActDelay": {
+      "default": 750,
+      "type": "number"
+    },
+    "dndTabActMod": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "alt"
+        },
+        {
+          "caption": "",
+          "value": "shift"
+        },
+        {
+          "caption": "",
+          "value": "ctrl"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "dndTabToPanelPos": {
+      "default": "end",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "fontFamily": {
+      "default": "",
+      "type": "string"
+    },
+    "fontSize": {
+      "default": "m",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "xxs"
+        },
+        {
+          "caption": "",
+          "value": "xs"
+        },
+        {
+          "caption": "",
+          "value": "s"
+        },
+        {
+          "caption": "",
+          "value": "m"
+        },
+        {
+          "caption": "",
+          "value": "l"
+        },
+        {
+          "caption": "",
+          "value": "xl"
+        },
+        {
+          "caption": "",
+          "value": "xxl"
+        }
+      ]
+    },
+    "forceDiscard": {
+      "default": true,
+      "type": "boolean"
+    },
+    "forceUpdTooltip": {
+      "default": false,
+      "type": "boolean"
+    },
+    "groupLayout": {
+      "default": "grid",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "grid"
+        },
+        {
+          "caption": "",
+          "value": "list"
+        }
+      ]
+    },
+    "hScrollAction": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "switch_panels"
+        },
+        {
+          "caption": "",
+          "value": "switch_act_tabs"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "hideDiscardedTabPanels": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideEmptyPanels": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideFoldedParent": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "any"
+        },
+        {
+          "caption": "",
+          "value": "group"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "highlightOpenBookmarks": {
+      "default": false,
+      "type": "boolean"
+    },
+    "historyLeftClickAction": {
+      "default": "open_in_act",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "open_in_act"
+        },
+        {
+          "caption": "",
+          "value": "open_in_new"
+        }
+      ]
+    },
+    "historyLeftClickActivate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "historyLeftClickPos": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "after"
+        }
+      ]
+    },
+    "historyMidClickAction": {
+      "default": "open_in_new",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "open_in_new"
+        },
+        {
+          "caption": "",
+          "value": "forget_visit"
+        }
+      ]
+    },
+    "historyMidClickActivate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "historyMidClickPos": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "after"
+        }
+      ]
+    },
+    "historyTitleUpdInterval": {
+      "default": 1100,
+      "type": "number"
+    },
+    "ignoreFoldedParent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "inheritCustomColor": {
+      "default": true,
+      "type": "boolean"
+    },
+    "kbNewTabInPanelPos": {
+      "default": "general",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "general"
+        },
+        {
+          "caption": "",
+          "value": "btn"
+        },
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "loadBookmarksOnDemand": {
+      "default": true,
+      "type": "boolean"
+    },
+    "longClickDelay": {
+      "default": 500,
+      "type": "number"
+    },
+    "loopPanelsIgnoreHidden": {
+      "default": false,
+      "type": "boolean"
+    },
+    "markWindow": {
+      "caption": "Whether the title of the window says that the sidebar is open.",
+      "default": false,
+      "type": "boolean"
+    },
+    "markWindowPreface": {
+      "caption": "What it says.",
+      "default": "[Sidebery] ",
+      "type": "string"
+    },
+    "moveNewTab": {
+      "caption": "Where a new tab goes.",
+      "default": "end",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        },
+        {
+          "caption": "",
+          "value": "before"
+        },
+        {
+          "caption": "",
+          "value": "after"
+        },
+        {
+          "caption": "",
+          "value": "first_child"
+        },
+        {
+          "caption": "",
+          "value": "last_child"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "moveNewTabActivePin": {
+      "default": "start",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "moveNewTabButton": {
+      "default": "end",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        },
+        {
+          "caption": "",
+          "value": "before"
+        },
+        {
+          "caption": "",
+          "value": "after"
+        },
+        {
+          "caption": "",
+          "value": "first_child"
+        },
+        {
+          "caption": "",
+          "value": "last_child"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "moveNewTabButtonActivePin": {
+      "default": "start",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "moveNewTabParent": {
+      "caption": "Where a tab goes that another one opened.",
+      "default": "last_child",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "before"
+        },
+        {
+          "caption": "",
+          "value": "sibling"
+        },
+        {
+          "caption": "",
+          "value": "first_child"
+        },
+        {
+          "caption": "",
+          "value": "last_child"
+        },
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "moveNewTabParentActPanel": {
+      "default": false,
+      "type": "boolean"
+    },
+    "moveNewTabParentIndent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "moveNewTabPin": {
+      "caption": "Where a tab goes that a pinned one opened.",
+      "default": "start",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "multipleMiddleClose": {
+      "default": false,
+      "type": "boolean"
+    },
+    "nativeHighlight": {
+      "default": true,
+      "type": "boolean"
+    },
+    "nativeScrollbars": {
+      "caption": "Whether to use the scrollbars of Firefox.",
+      "default": true,
+      "type": "boolean"
+    },
+    "nativeScrollbarsLeft": {
+      "default": false,
+      "type": "boolean"
+    },
+    "nativeScrollbarsThin": {
+      "default": true,
+      "type": "boolean"
+    },
+    "navActBookmarksPanelLeftClickAction": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "scroll"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "navActTabsPanelLeftClickAction": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "scroll"
+        },
+        {
+          "caption": "",
+          "value": "new_tab"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "navActTabsPanelLeftClickTabPos": {
+      "default": "general",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "general"
+        },
+        {
+          "caption": "",
+          "value": "btn"
+        },
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "navBarInline": {
+      "default": true,
+      "type": "boolean"
+    },
+    "navBarLayout": {
+      "caption": "Where the bar with the panels is.",
+      "default": "horizontal",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "horizontal"
+        },
+        {
+          "caption": "",
+          "value": "vertical"
+        },
+        {
+          "caption": "",
+          "value": "hidden"
+        }
+      ]
+    },
+    "navBarSide": {
+      "default": "left",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "left"
+        },
+        {
+          "caption": "",
+          "value": "right"
+        }
+      ]
+    },
+    "navBookmarksPanelMidClickAction": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "convert"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "navBtnCount": {
+      "default": true,
+      "type": "boolean"
+    },
+    "navSwitchPanelsDelay": {
+      "default": 128,
+      "type": "number"
+    },
+    "navSwitchPanelsWheel": {
+      "default": false,
+      "type": "boolean"
+    },
+    "navTabsPanelMidClickAction": {
+      "default": "discard",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "rm_act_tab"
+        },
+        {
+          "caption": "",
+          "value": "rm_all"
+        },
+        {
+          "caption": "",
+          "value": "rm_rmp"
+        },
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "hide"
+        },
+        {
+          "caption": "",
+          "value": "bookmark"
+        },
+        {
+          "caption": "",
+          "value": "bkm_rmp"
+        },
+        {
+          "caption": "",
+          "value": "convert"
+        },
+        {
+          "caption": "",
+          "value": "conv_hide"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "newTabBarPosition": {
+      "default": "after_tabs",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "after_tabs"
+        },
+        {
+          "caption": "",
+          "value": "bottom"
+        }
+      ]
+    },
+    "newTabMiddleClickAction": {
+      "default": "new_child",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "new_child"
+        },
+        {
+          "caption": "",
+          "value": "reopen"
+        }
+      ]
+    },
+    "oldBookmarksAfterSave": {
+      "default": "ask",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "ask"
+        },
+        {
+          "caption": "",
+          "value": "del"
+        },
+        {
+          "caption": "",
+          "value": "keep"
+        }
+      ]
+    },
+    "omniMoveToGroup": {
+      "default": true,
+      "type": "boolean"
+    },
+    "omniMoveToGroupPrefix": {
+      "default": "",
+      "type": "string"
+    },
+    "omniMoveToPanel": {
+      "default": true,
+      "type": "boolean"
+    },
+    "omniMoveToPanelPrefix": {
+      "default": "",
+      "type": "string"
+    },
+    "omniReopenInCtr": {
+      "default": true,
+      "type": "boolean"
+    },
+    "omniReopenInCtrPrefix": {
+      "default": "",
+      "type": "string"
+    },
+    "omniSwitchToPanel": {
+      "caption": "Whether the address bar can switch panels.",
+      "default": true,
+      "type": "boolean"
+    },
+    "omniSwitchToPanelPrefix": {
+      "default": "",
+      "type": "string"
+    },
+    "onePanelSwitchPerScroll": {
+      "default": false,
+      "type": "boolean"
+    },
+    "pinOpenedBookmarksFolder": {
+      "default": true,
+      "type": "boolean"
+    },
+    "pinnedAutoGroup": {
+      "default": false,
+      "type": "boolean"
+    },
+    "pinnedForcedDiscard": {
+      "default": false,
+      "type": "boolean"
+    },
+    "pinnedNoUnload": {
+      "default": false,
+      "type": "boolean"
+    },
+    "pinnedNoUnloadExplicit": {
+      "default": true,
+      "type": "boolean"
+    },
+    "pinnedTabsList": {
+      "default": false,
+      "type": "boolean"
+    },
+    "pinnedTabsPosition": {
+      "caption": "Where pinned tabs are.",
+      "default": "top",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "panel"
+        },
+        {
+          "caption": "",
+          "value": "top"
+        },
+        {
+          "caption": "",
+          "value": "left"
+        },
+        {
+          "caption": "",
+          "value": "right"
+        }
+      ]
+    },
+    "previewTabsCropRight": {
+      "default": 0,
+      "type": "number"
+    },
+    "previewTabsDelay": {
+      "default": 450,
+      "type": "number"
+    },
+    "previewTabsFollowMouse": {
+      "default": true,
+      "type": "boolean"
+    },
+    "previewTabsInPageOffsetX": {
+      "default": 0,
+      "type": "number"
+    },
+    "previewTabsInPageOffsetY": {
+      "default": 0,
+      "type": "number"
+    },
+    "previewTabsInlineHeight": {
+      "default": 0,
+      "type": "number"
+    },
+    "previewTabsMode": {
+      "caption": "Whether the preview is in the sidebar (`i`) or in the page (`p`).",
+      "default": "p",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "i"
+        },
+        {
+          "caption": "",
+          "value": "p"
+        }
+      ]
+    },
+    "previewTabsPageModeFallback": {
+      "default": "i",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "i"
+        },
+        {
+          "caption": "",
+          "value": "n"
+        }
+      ]
+    },
+    "previewTabsPopupWidth": {
+      "default": 280,
+      "type": "number"
+    },
+    "previewTabsSide": {
+      "default": "right",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "right"
+        },
+        {
+          "caption": "",
+          "value": "left"
+        }
+      ]
+    },
+    "previewTabsTitle": {
+      "default": 2,
+      "type": "number"
+    },
+    "previewTabsUrl": {
+      "default": 1,
+      "type": "number"
+    },
+    "rmChildTabs": {
+      "caption": "Which tabs under a closed one are closed too.",
+      "default": "folded",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "all"
+        },
+        {
+          "caption": "",
+          "value": "folded"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "scrollPanelAfterSwitchingTab": {
+      "default": "always",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "always"
+        },
+        {
+          "caption": "",
+          "value": "mouseleave"
+        },
+        {
+          "caption": "",
+          "value": "no"
+        }
+      ]
+    },
+    "scrollThroughTabs": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "panel"
+        },
+        {
+          "caption": "",
+          "value": "global"
+        },
+        {
+          "caption": "",
+          "value": "psp"
+        },
+        {
+          "caption": "",
+          "value": "psg"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "scrollThroughTabsCyclic": {
+      "default": false,
+      "type": "boolean"
+    },
+    "scrollThroughTabsExceptOverflow": {
+      "default": true,
+      "type": "boolean"
+    },
+    "scrollThroughTabsGlobPinIsolate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "scrollThroughTabsPreselAct": {
+      "default": false,
+      "type": "boolean"
+    },
+    "scrollThroughTabsPreselDelay": {
+      "default": 0,
+      "type": "number"
+    },
+    "scrollThroughTabsScrollArea": {
+      "default": 0,
+      "type": "number"
+    },
+    "scrollThroughTabsSkipDiscarded": {
+      "default": true,
+      "type": "boolean"
+    },
+    "scrollThroughVisibleTabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "searchBarMode": {
+      "default": "dynamic",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "static"
+        },
+        {
+          "caption": "",
+          "value": "dynamic"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "searchBookmarksShortcut": {
+      "default": "",
+      "type": "string"
+    },
+    "searchHistoryShortcut": {
+      "default": "",
+      "type": "string"
+    },
+    "searchInputTimeout": {
+      "default": 300,
+      "type": "number"
+    },
+    "searchMenuTrig": {
+      "default": false,
+      "type": "boolean"
+    },
+    "searchPanelSwitch": {
+      "default": "same_type",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "any"
+        },
+        {
+          "caption": "",
+          "value": "same_type"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "searchTabSwitch": {
+      "default": false,
+      "type": "boolean"
+    },
+    "selLen": {
+      "default": true,
+      "type": "boolean"
+    },
+    "selectActiveTabFirst": {
+      "default": true,
+      "type": "boolean"
+    },
+    "selectCyclic": {
+      "default": false,
+      "type": "boolean"
+    },
+    "shiftSelAct": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showBookmarkLen": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showNewGroupConf": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showNewTabBtns": {
+      "default": true,
+      "type": "boolean"
+    },
+    "snapAutoExportPath": {
+      "default": "Sidebery/snapshot-%Y.%M.%D-%h.%m.%s",
+      "type": "string"
+    },
+    "snapAutoExportType": {
+      "default": "json",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "json"
+        },
+        {
+          "caption": "",
+          "value": "md"
+        },
+        {
+          "caption": "",
+          "value": "both"
+        }
+      ]
+    },
+    "snapExcludePrivate": {
+      "default": true,
+      "type": "boolean"
+    },
+    "snapInterval": {
+      "caption": "Time between snapshots, 0 for never.",
+      "default": 0,
+      "type": "number"
+    },
+    "snapIntervalUnit": {
+      "default": "min",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "min"
+        },
+        {
+          "caption": "",
+          "value": "hr"
+        },
+        {
+          "caption": "",
+          "value": "day"
+        }
+      ]
+    },
+    "snapLimit": {
+      "caption": "How many snapshots to keep, 0 for all.",
+      "default": 0,
+      "type": "number"
+    },
+    "snapLimitUnit": {
+      "default": "snap",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "snap"
+        },
+        {
+          "caption": "",
+          "value": "kb"
+        },
+        {
+          "caption": "",
+          "value": "day"
+        }
+      ]
+    },
+    "snapMdFullTree": {
+      "default": false,
+      "type": "boolean"
+    },
+    "snapNotify": {
+      "default": true,
+      "type": "boolean"
+    },
+    "sortGroupsFirst": {
+      "default": true,
+      "type": "boolean"
+    },
+    "stickyActiveTab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "stickyAncestorTabs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "stickyAncestorTabsLayout": {
+      "default": "col",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "col"
+        },
+        {
+          "caption": "",
+          "value": "row"
+        }
+      ]
+    },
+    "stickyAncestorTabsLimit": {
+      "default": 3,
+      "type": "number",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        },
+        {
+          "caption": "",
+          "value": 5
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "subPanelBookmarks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "subPanelHistory": {
+      "default": true,
+      "type": "boolean"
+    },
+    "subPanelRecentlyClosedBar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "subPanelSync": {
+      "default": false,
+      "type": "boolean"
+    },
+    "switchPanelAfterSwitchingTab": {
+      "default": "always",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "always"
+        },
+        {
+          "caption": "",
+          "value": "mouseleave"
+        },
+        {
+          "caption": "",
+          "value": "no"
+        }
+      ]
+    },
+    "syncSaveCtxMenu": {
+      "default": false,
+      "type": "boolean"
+    },
+    "syncSaveKeybindings": {
+      "default": false,
+      "type": "boolean"
+    },
+    "syncSaveSettings": {
+      "default": false,
+      "type": "boolean"
+    },
+    "syncSaveStyles": {
+      "default": false,
+      "type": "boolean"
+    },
+    "syncUseFirefox": {
+      "caption": "Whether to sync through your Firefox account.",
+      "default": true,
+      "type": "boolean"
+    },
+    "tabCloseMiddleClick": {
+      "default": "close",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "close"
+        },
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "discard_or_close"
+        }
+      ]
+    },
+    "tabCloseOnMouseUp": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabDoubleClick": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "reload"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "dup_child"
+        },
+        {
+          "caption": "",
+          "value": "pin"
+        },
+        {
+          "caption": "",
+          "value": "mute"
+        },
+        {
+          "caption": "",
+          "value": "clear_cookies"
+        },
+        {
+          "caption": "",
+          "value": "exp"
+        },
+        {
+          "caption": "",
+          "value": "new_after"
+        },
+        {
+          "caption": "",
+          "value": "new_child"
+        },
+        {
+          "caption": "",
+          "value": "close"
+        },
+        {
+          "caption": "",
+          "value": "edit_title"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabLongLeftClick": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "reload"
+        },
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "dup_child"
+        },
+        {
+          "caption": "",
+          "value": "pin"
+        },
+        {
+          "caption": "",
+          "value": "mute"
+        },
+        {
+          "caption": "",
+          "value": "clear_cookies"
+        },
+        {
+          "caption": "",
+          "value": "new_after"
+        },
+        {
+          "caption": "",
+          "value": "new_child"
+        },
+        {
+          "caption": "",
+          "value": "edit_title"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabLongRightClick": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "reload"
+        },
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "dup_child"
+        },
+        {
+          "caption": "",
+          "value": "pin"
+        },
+        {
+          "caption": "",
+          "value": "mute"
+        },
+        {
+          "caption": "",
+          "value": "clear_cookies"
+        },
+        {
+          "caption": "",
+          "value": "new_after"
+        },
+        {
+          "caption": "",
+          "value": "new_child"
+        },
+        {
+          "caption": "",
+          "value": "edit_title"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabMiddleClick": {
+      "default": "close",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "close"
+        },
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "discard_or_close"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "dup_child"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabMiddleClickCtrl": {
+      "default": "discard",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "discard_or_close"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "dup_child"
+        },
+        {
+          "caption": "",
+          "value": "edit_title"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabMiddleClickShift": {
+      "default": "duplicate",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "discard_or_close"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "dup_child"
+        },
+        {
+          "caption": "",
+          "value": "edit_title"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabPinnedMiddleClick": {
+      "default": "discard",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "close"
+        },
+        {
+          "caption": "",
+          "value": "discard"
+        },
+        {
+          "caption": "",
+          "value": "discard_or_close"
+        },
+        {
+          "caption": "",
+          "value": "duplicate"
+        },
+        {
+          "caption": "",
+          "value": "unpin"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabRmBtn": {
+      "caption": "When a tab shows its close button.",
+      "default": "hover",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "always"
+        },
+        {
+          "caption": "",
+          "value": "hover"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabSwitchDelay": {
+      "default": 0,
+      "type": "number"
+    },
+    "tabUpdDelay": {
+      "default": 150,
+      "type": "number"
+    },
+    "tabWarmupOnHover": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsBadge": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsBadgeRules": {
+      "default": "minIdleTime:5000; urgent",
+      "type": "string"
+    },
+    "tabsContainerInTooltip": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsLvlDots": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsPanelDoubleClickAction": {
+      "default": "tab",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "collapse"
+        },
+        {
+          "caption": "",
+          "value": "tab"
+        },
+        {
+          "caption": "",
+          "value": "undo"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabsPanelDoubleClickTabPos": {
+      "default": "general",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "general"
+        },
+        {
+          "caption": "",
+          "value": "btn"
+        },
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "tabsPanelLeftClickAction": {
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "prev"
+        },
+        {
+          "caption": "",
+          "value": "expand"
+        },
+        {
+          "caption": "",
+          "value": "parent"
+        },
+        {
+          "caption": "",
+          "value": "tab"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabsPanelLeftClickTabPos": {
+      "default": "general",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "general"
+        },
+        {
+          "caption": "",
+          "value": "btn"
+        },
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "tabsPanelMiddleClickAction": {
+      "default": "tab",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "rm_act_tab"
+        },
+        {
+          "caption": "",
+          "value": "tab"
+        },
+        {
+          "caption": "",
+          "value": "undo"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabsPanelMiddleClickTabPos": {
+      "default": "general",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "general"
+        },
+        {
+          "caption": "",
+          "value": "btn"
+        },
+        {
+          "caption": "",
+          "value": "start"
+        },
+        {
+          "caption": "",
+          "value": "end"
+        }
+      ]
+    },
+    "tabsPanelRightClickAction": {
+      "default": "menu",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "next"
+        },
+        {
+          "caption": "",
+          "value": "expand"
+        },
+        {
+          "caption": "",
+          "value": "parent"
+        },
+        {
+          "caption": "",
+          "value": "menu"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabsPanelSwitchActMove": {
+      "default": false,
+      "type": "boolean"
+    },
+    "tabsPanelSwitchActMoveAuto": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsReloadLimit": {
+      "default": 5,
+      "type": "number"
+    },
+    "tabsReloadLimitNotif": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsRmUndoNote": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsSecondClickActPrev": {
+      "default": false,
+      "type": "boolean"
+    },
+    "tabsSecondClickActPrevNoUnload": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsSecondClickActPrevPanelOnly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "tabsTitleLinesBr": {
+      "default": "w",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "w"
+        },
+        {
+          "caption": "",
+          "value": "c"
+        }
+      ]
+    },
+    "tabsTitleLinesMax": {
+      "default": 1,
+      "type": "number"
+    },
+    "tabsTree": {
+      "caption": "Whether tabs form a tree.",
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsTreeBookmarks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabsTreeLimit": {
+      "caption": "How deep the tree can be.",
+      "default": "none",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 4
+        },
+        {
+          "caption": "",
+          "value": 5
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "tabsUnreadMark": {
+      "default": false,
+      "type": "boolean"
+    },
+    "tabsUrlInTooltip": {
+      "default": "full",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "full"
+        },
+        {
+          "caption": "",
+          "value": "stripped"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "theme": {
+      "caption": "Look of the sidebar.",
+      "default": "proton",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "proton"
+        },
+        {
+          "caption": "",
+          "value": "plain"
+        }
+      ]
+    },
+    "treeRmOutdent": {
+      "default": "branch",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "branch"
+        },
+        {
+          "caption": "",
+          "value": "first_child"
+        }
+      ]
+    },
+    "updTooltipDelay": {
+      "default": 100,
+      "type": "number"
+    },
+    "updateSidebarTitle": {
+      "default": true,
+      "type": "boolean"
+    },
+    "warnOnMultiBookmarkDelete": {
+      "default": "collapsed",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "any"
+        },
+        {
+          "caption": "",
+          "value": "collapsed"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "warnOnMultiTabClose": {
+      "caption": "When to ask before closing several tabs.",
+      "default": "collapsed",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "any"
+        },
+        {
+          "caption": "",
+          "value": "collapsed"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "wheelAccumulationX": {
+      "default": true,
+      "type": "boolean"
+    },
+    "wheelAccumulationY": {
+      "default": true,
+      "type": "boolean"
+    },
+    "wheelThreshold": {
+      "default": false,
+      "type": "boolean"
+    },
+    "wheelThresholdX": {
+      "default": 10,
+      "type": "number"
+    },
+    "wheelThresholdY": {
+      "default": 60,
+      "type": "number"
+    }
+  },
+  "version": "5.7.0"
+}

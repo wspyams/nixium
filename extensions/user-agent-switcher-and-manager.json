@@ -1,0 +1,55 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "b2bcfc9a754231a1ac2fdef5452127a8c3ea774f2f3fa5c22b8e485b25009c5c",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5275336/user_agent_string_switcher-0.7.3.xpi"
+  },
+  "settings": {
+    "blacklist": {
+      "caption": "Sites that get the real browser, if `mode` is `blacklist`.",
+      "default": [],
+      "type": "strings"
+    },
+    "mode": {
+      "caption": "Which list counts.",
+      "default": "blacklist",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "blacklist"
+        },
+        {
+          "caption": "",
+          "value": "custom"
+        },
+        {
+          "caption": "",
+          "value": "whitelist"
+        }
+      ]
+    },
+    "pageContextMenus": {
+      "caption": "Whether to add entries to the context menu.",
+      "default": false,
+      "type": "boolean"
+    },
+    "protected": {
+      "caption": "Addresses that always get the real browser.",
+      "default": [
+        "google.com/recaptcha",
+        "gstatic.com/recaptcha",
+        "accounts.google.com",
+        "accounts.youtube.com",
+        "gitlab.com/users/sign_in"
+      ],
+      "type": "strings"
+    },
+    "whitelist": {
+      "caption": "The only sites that get another browser, if `mode` is `whitelist`.",
+      "default": [],
+      "type": "strings"
+    }
+  },
+  "version": "0.7.3"
+}

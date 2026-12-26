@@ -1,0 +1,177 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "0f089056c1aa0855f4dd8751badc4c798c26a87f49747728ff1dec0bd5de9986",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5431823/popup_blocker-0.9.5.1.xpi"
+  },
+  "settings": {
+    "aggressive": {
+      "default": false,
+      "type": "boolean"
+    },
+    "badge": {
+      "caption": "Whether the toolbar button counts blocked popups.",
+      "default": true,
+      "type": "boolean"
+    },
+    "badge-color": {
+      "default": "#6e6e6e",
+      "type": "string"
+    },
+    "block-automated-redirection": {
+      "default": false,
+      "type": "boolean"
+    },
+    "block-page-redirection": {
+      "default": false,
+      "type": "boolean"
+    },
+    "block-page-redirection-hostnames": {
+      "default": [],
+      "type": "strings"
+    },
+    "block-page-redirection-same-origin": {
+      "default": true,
+      "type": "boolean"
+    },
+    "countdown": {
+      "caption": "Seconds until `default-action`.",
+      "default": 5,
+      "type": "number"
+    },
+    "default-action": {
+      "caption": "What to do when nobody answers.",
+      "default": "ignore",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "ignore"
+        },
+        {
+          "caption": "",
+          "value": "open-tab"
+        },
+        {
+          "caption": "",
+          "value": "popup-denied"
+        },
+        {
+          "caption": "",
+          "value": "popup-redirect"
+        }
+      ]
+    },
+    "enabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "focus-popup": {
+      "default": false,
+      "type": "boolean"
+    },
+    "immediate-action": {
+      "default": false,
+      "type": "boolean"
+    },
+    "numbers": {
+      "caption": "How many requests show at once.",
+      "default": 5,
+      "type": "number"
+    },
+    "placement": {
+      "caption": "Corner of the page for requests, such as `tr` for the top right.",
+      "default": "tr",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "bl"
+        },
+        {
+          "caption": "",
+          "value": "br"
+        },
+        {
+          "caption": "",
+          "value": "tl"
+        },
+        {
+          "caption": "",
+          "value": "tr"
+        }
+      ]
+    },
+    "popup-hosts": {
+      "caption": "Sites that popups can always open.",
+      "default": [
+        "google.com",
+        "bing.com",
+        "t.co",
+        "twitter.com",
+        "disqus.com",
+        "login.yahoo.com",
+        "mail.google.com",
+        "doubleclick.net"
+      ],
+      "type": "strings"
+    },
+    "protocols": {
+      "default": [
+        "magnet:"
+      ],
+      "type": "strings"
+    },
+    "respect-user-command": {
+      "default": true,
+      "type": "boolean"
+    },
+    "scope": {
+      "default": [
+        "*://*/*"
+      ],
+      "type": "strings"
+    },
+    "target": {
+      "default": true,
+      "type": "boolean"
+    },
+    "timeout": {
+      "caption": "Seconds that a request shows.",
+      "default": 30,
+      "type": "number"
+    },
+    "top-hosts": {
+      "caption": "Sites that can always open popups.",
+      "default": [
+        "github.com",
+        "twitter.com",
+        "webextension.org",
+        "google.com",
+        "paypal.com"
+      ],
+      "type": "strings"
+    },
+    "whitelist-mode": {
+      "caption": "Which of the two lists counts.",
+      "default": "popup-hosts",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "popup-hosts"
+        },
+        {
+          "caption": "",
+          "value": "top-hosts"
+        }
+      ]
+    },
+    "width": {
+      "caption": "Width of a request in pixels.",
+      "default": 420,
+      "type": "number"
+    }
+  },
+  "version": "0.9.5.1"
+}

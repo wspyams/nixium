@@ -1,0 +1,112 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "efebf6a9f73a1747044624ddbad7a78fd90ffccdb34a426cf6bb555eda307c49",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4469818/simple_tab_groups-5.3.2.xpi"
+  },
+  "settings": {
+    "alwaysAskNewGroupName": {
+      "caption": "Whether to ask for the name of a new group.",
+      "default": true,
+      "type": "boolean"
+    },
+    "autoBackupByDayIndex": {
+      "caption": "Whether a backup replaces the one of the same day of the month before.",
+      "default": true,
+      "type": "boolean"
+    },
+    "autoBackupEnable": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoBackupFolderName": {
+      "default": "",
+      "type": "string"
+    },
+    "autoBackupIncludeTabFavIcons": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoBackupIncludeTabThumbnails": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoBackupIntervalValue": {
+      "caption": "Time between backups, in the unit set in the extension.",
+      "default": 1,
+      "type": "number"
+    },
+    "closePopupAfterChangeGroup": {
+      "default": true,
+      "type": "boolean"
+    },
+    "closePopupAfterSelectTab": {
+      "default": false,
+      "type": "boolean"
+    },
+    "createNewGroupWhenOpenNewWindow": {
+      "default": false,
+      "type": "boolean"
+    },
+    "fullPopupWidth": {
+      "default": false,
+      "type": "boolean"
+    },
+    "openGroupAfterChange": {
+      "default": false,
+      "type": "boolean"
+    },
+    "openManageGroupsInTab": {
+      "caption": "Whether the overview of groups opens in a tab.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showConfirmDialogBeforeGroupArchiving": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showConfirmDialogBeforeGroupDelete": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showContextMenuOnLinks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showContextMenuOnTabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showExtendGroupsPopupWithActiveTabs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "showNotificationAfterGroupDelete": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showTabsWithThumbnailsInManageGroups": {
+      "default": false,
+      "type": "boolean"
+    },
+    "theme": {
+      "default": "auto",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "auto"
+        },
+        {
+          "caption": "",
+          "value": "dark"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        }
+      ]
+    }
+  },
+  "version": "5.3.2"
+}

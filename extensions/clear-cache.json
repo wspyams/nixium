@@ -1,0 +1,59 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "98b8168d4e851bb2d57103fc2028beb355ab83e3d78c0f88469a7663d348c25f",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5332491/clearcache-4.11.xpi"
+  },
+  "settings": {
+    "dataTypes": {
+      "caption": "What to clear, such as `\"cache\"` and `\"cookies\"`.",
+      "default": [
+        "cache"
+      ],
+      "type": "strings"
+    },
+    "notification": {
+      "caption": "Whether to say when something failed.",
+      "default": true,
+      "type": "boolean"
+    },
+    "notifySuccess": {
+      "caption": "Whether to say when it is done.",
+      "default": false,
+      "type": "boolean"
+    },
+    "reload": {
+      "caption": "Whether to reload the tab afterwards.",
+      "default": true,
+      "type": "boolean"
+    },
+    "timePeriod": {
+      "caption": "How far back to clear.",
+      "default": "all",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "15min"
+        },
+        {
+          "caption": "",
+          "value": "1hour"
+        },
+        {
+          "caption": "",
+          "value": "24hours"
+        },
+        {
+          "caption": "",
+          "value": "1week"
+        },
+        {
+          "caption": "",
+          "value": "all"
+        }
+      ]
+    }
+  },
+  "version": "4.11"
+}

@@ -1,0 +1,104 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "1ed9c4ca15fced2963dc001d95c4745eed9a1c5bb9d76d70a3140dbd5715b9d7",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4968151/skip_redirect-3.0.2.xpi"
+  },
+  "settings": {
+    "blacklist": {
+      "caption": "Parts of addresses that are not skipped, if `mode` is `blacklist`.",
+      "default": [
+        "/abp",
+        "/account",
+        "/adfs",
+        "/auth",
+        "/cookie",
+        "/download",
+        "/eid-client",
+        "/login",
+        "/logoff",
+        "/logon",
+        "/logout",
+        "/oauth",
+        "/openid",
+        "/pay",
+        "/preference",
+        "/profile",
+        "/register",
+        "/saml",
+        "/signin",
+        "/signoff",
+        "/signon",
+        "/signout",
+        "/signup",
+        "/sso",
+        "/subscribe",
+        "/unauthenticated",
+        "/verification"
+      ],
+      "type": "strings"
+    },
+    "contextMenuEnabled": {
+      "caption": "Whether to add entries to the context menu.",
+      "default": true,
+      "type": "boolean"
+    },
+    "mode": {
+      "caption": "Whether to skip all but `blacklist`, only `whitelist`, or nothing.",
+      "default": "blacklist",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "blacklist"
+        },
+        {
+          "caption": "",
+          "value": "off"
+        },
+        {
+          "caption": "",
+          "value": "whitelist"
+        }
+      ]
+    },
+    "no-skip-parameters-list": {
+      "caption": "Parameters of addresses that are not looked at.",
+      "default": [
+        "from",
+        "ref",
+        "ref_url",
+        "referer",
+        "referrer",
+        "source"
+      ],
+      "type": "strings"
+    },
+    "notificationDuration": {
+      "caption": "Seconds that a notification shows.",
+      "default": 3,
+      "type": "number"
+    },
+    "notificationPopupEnabled": {
+      "caption": "Whether to say when a redirect was skipped.",
+      "default": true,
+      "type": "boolean"
+    },
+    "skipRedirectsToSameDomain": {
+      "caption": "Whether to also skip redirects in the same domain.",
+      "default": false,
+      "type": "boolean"
+    },
+    "syncListsEnabled": {
+      "caption": "Whether to sync the lists.",
+      "default": false,
+      "type": "boolean"
+    },
+    "whitelist": {
+      "caption": "Parts of addresses that are skipped, if `mode` is `whitelist`.",
+      "default": [],
+      "type": "strings"
+    }
+  },
+  "version": "3.0.2"
+}

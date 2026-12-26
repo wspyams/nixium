@@ -1,0 +1,235 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "5e074465c7fdd31934e5b4664e3d2eac54269df575a0c0db52c843fe9afd81df",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5170937/violentmonkey-2.50.0.xpi"
+  },
+  "settings": {
+    "autoReload": {
+      "caption": "Whether to reload the page when a script was turned on or off.",
+      "default": false,
+      "type": "boolean"
+    },
+    "badgeColor": {
+      "default": "#880088",
+      "type": "string"
+    },
+    "badgeColorBlocked": {
+      "caption": "Badge color on sites where scripts cannot run.",
+      "default": "#888888",
+      "type": "string"
+    },
+    "blacklist": {
+      "caption": "Sites without scripts, one in each line.",
+      "default": "file://*/*",
+      "type": "string"
+    },
+    "blacklistNet": {
+      "caption": "Addresses that scripts cannot request, one in each line.",
+      "default": "file://*/*",
+      "type": "string"
+    },
+    "closeAfterInstall": {
+      "default": false,
+      "type": "boolean"
+    },
+    "customCSS": {
+      "caption": "CSS for the pages of Violentmonkey.",
+      "default": "",
+      "type": "string"
+    },
+    "defaultInjectInto": {
+      "caption": "Where scripts run if they do not say so. In Firefox, the first start turns `page` into `auto`.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "auto"
+        },
+        {
+          "caption": "",
+          "value": "content"
+        },
+        {
+          "caption": "",
+          "value": "page"
+        }
+      ]
+    },
+    "editAfterInstall": {
+      "default": false,
+      "type": "boolean"
+    },
+    "editor": {
+      "caption": "The script editor.",
+      "options": {
+        "autocompleteOnTyping": {
+          "caption": "Milliseconds until suggestions show, 0 for none.",
+          "default": 100,
+          "required": true,
+          "type": "number"
+        },
+        "indentUnit": {
+          "default": 2,
+          "required": true,
+          "type": "number"
+        },
+        "indentWithTabs": {
+          "default": false,
+          "required": true,
+          "type": "boolean"
+        },
+        "killTrailingSpaceOnSave": {
+          "default": true,
+          "required": true,
+          "type": "boolean"
+        },
+        "lineWrapping": {
+          "default": false,
+          "required": true,
+          "type": "boolean"
+        },
+        "showTrailingSpace": {
+          "default": true,
+          "required": true,
+          "type": "boolean"
+        },
+        "tabSize": {
+          "default": 2,
+          "required": true,
+          "type": "number"
+        },
+        "undoDepth": {
+          "default": 500,
+          "required": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "editorTheme": {
+      "caption": "CSS with the theme of the editor.",
+      "default": "",
+      "type": "string"
+    },
+    "editorWindow": {
+      "caption": "Whether to edit scripts from the popup in a window of their own.",
+      "default": false,
+      "type": "boolean"
+    },
+    "editorWindowSimple": {
+      "caption": "Whether that window has no toolbars.",
+      "default": true,
+      "type": "boolean"
+    },
+    "exportNameTemplate": {
+      "caption": "Name of an exported file.",
+      "default": "[violentmonkey]_YYYY-MM-DD_HH.mm.ss",
+      "type": "string"
+    },
+    "exportValues": {
+      "caption": "Whether an export has the values that scripts stored.",
+      "default": true,
+      "type": "boolean"
+    },
+    "ffCsp": {
+      "caption": "Whether to loosen the content security policy of sites for scripts, in Firefox.",
+      "default": false,
+      "type": "boolean"
+    },
+    "ffInject": {
+      "caption": "Whether to run scripts earlier, in Firefox.",
+      "default": false,
+      "type": "boolean"
+    },
+    "gmCookieHttpOnly": {
+      "caption": "Whether scripts can read HttpOnly cookies.",
+      "default": false,
+      "type": "boolean"
+    },
+    "helpForLocalFile": {
+      "caption": "Whether to explain how local files are installed.",
+      "default": true,
+      "type": "boolean"
+    },
+    "notifyUpdates": {
+      "caption": "Whether to say when scripts were updated.",
+      "default": false,
+      "type": "boolean"
+    },
+    "notifyUpdatesGlobal": {
+      "caption": "Whether this goes before what single scripts have set.",
+      "default": false,
+      "type": "boolean"
+    },
+    "pageMenuCommands": {
+      "caption": "Whether the context menu has the commands of scripts.",
+      "default": false,
+      "type": "boolean"
+    },
+    "popupWidth": {
+      "caption": "Width of the popup in pixels.",
+      "default": 320,
+      "type": "number"
+    },
+    "showBadge": {
+      "caption": "What the badge counts: `unique` scripts, their `total` runs, or nothing.",
+      "default": "unique",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": ""
+        },
+        {
+          "caption": "",
+          "value": "total"
+        },
+        {
+          "caption": "",
+          "value": "unique"
+        }
+      ]
+    },
+    "trackLocalFile": {
+      "caption": "Whether to update a script when its local file changes.",
+      "default": false,
+      "type": "boolean"
+    },
+    "uiTheme": {
+      "caption": "Colors of the pages, `\"\"` for those of the system.",
+      "default": "",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": ""
+        },
+        {
+          "caption": "",
+          "value": "dark"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        }
+      ]
+    },
+    "updateCron": {
+      "caption": "When to look for updates, as a cron schedule.",
+      "default": "0 12 * * *",
+      "type": "string"
+    },
+    "updateEnabledScriptsOnly": {
+      "caption": "Whether to only update scripts that are on.",
+      "default": true,
+      "type": "boolean"
+    },
+    "xhrInject": {
+      "caption": "Whether to run scripts earlier through a synchronous request.",
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "version": "2.50.0"
+}

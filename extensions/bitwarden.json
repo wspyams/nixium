@@ -1,0 +1,44 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "c14295d6e4f72220ad9123eb4ea79e081292c8573b7cb35aaa08febdbb843448",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5423211/bitwarden_password_manager-2026.11.2.xpi"
+  },
+  "settings": {
+    "environment": {
+      "caption": "The server to use, if you host your own.",
+      "options": {
+        "api": {
+          "caption": "Address of the API, if it is not under `base`.",
+          "type": "string"
+        },
+        "base": {
+          "caption": "Address of the server. It is enough for most.",
+          "type": "string"
+        },
+        "events": {
+          "caption": "Address of the event server, if it is not under `base`.",
+          "type": "string"
+        },
+        "icons": {
+          "caption": "Address of the icon server, if it is not under `base`.",
+          "type": "string"
+        },
+        "identity": {
+          "caption": "Address of the identity server, if it is not under `base`.",
+          "type": "string"
+        },
+        "notifications": {
+          "caption": "Address of the notification server, if it is not under `base`.",
+          "type": "string"
+        },
+        "webVault": {
+          "caption": "Address of the web vault, if it is not under `base`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "version": "2026.11.2"
+}

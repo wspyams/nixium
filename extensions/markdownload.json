@@ -1,0 +1,267 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "d5df4544d1775242872cb3be968188ba281684d5b741da45392b4364278d7119",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4006297/markdownload-3.2.0.xpi"
+  },
+  "settings": {
+    "backmatter": {
+      "caption": "Text after the page, if `includeTemplate` is on.",
+      "default": "",
+      "type": "string"
+    },
+    "bulletListMarker": {
+      "default": "-",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "*"
+        },
+        {
+          "caption": "",
+          "value": "+"
+        },
+        {
+          "caption": "",
+          "value": "-"
+        }
+      ]
+    },
+    "codeBlockStyle": {
+      "default": "fenced",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "fenced"
+        },
+        {
+          "caption": "",
+          "value": "indented"
+        }
+      ]
+    },
+    "contextMenus": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disallowedChars": {
+      "caption": "Characters to leave out of file names.",
+      "default": "[]#^",
+      "type": "string"
+    },
+    "downloadImages": {
+      "caption": "Whether to also download images.",
+      "default": false,
+      "type": "boolean"
+    },
+    "downloadMode": {
+      "default": "downloadsApi",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "contentLink"
+        },
+        {
+          "caption": "",
+          "value": "downloadsApi"
+        }
+      ]
+    },
+    "emDelimiter": {
+      "default": "_",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "*"
+        },
+        {
+          "caption": "",
+          "value": "_"
+        }
+      ]
+    },
+    "fence": {
+      "default": "```",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "```"
+        },
+        {
+          "caption": "",
+          "value": "~~~"
+        }
+      ]
+    },
+    "frontmatter": {
+      "caption": "Text before the page, if `includeTemplate` is on.",
+      "default": "---\ncreated: {date:YYYY-MM-DDTHH:mm:ss} (UTC {date:Z})\ntags: [{keywords}]\nsource: {baseURI}\nauthor: {byline}\n---\n\n# {pageTitle}\n\n> ## Excerpt\n> {excerpt}\n\n---",
+      "type": "string"
+    },
+    "headingStyle": {
+      "default": "atx",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "atx"
+        },
+        {
+          "caption": "",
+          "value": "setext"
+        }
+      ]
+    },
+    "hr": {
+      "default": "___",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "***"
+        },
+        {
+          "caption": "",
+          "value": "---"
+        },
+        {
+          "caption": "",
+          "value": "___"
+        }
+      ]
+    },
+    "imagePrefix": {
+      "caption": "Directory for images, with variables such as `{pageTitle}`.",
+      "default": "{pageTitle}/",
+      "type": "string"
+    },
+    "imageRefStyle": {
+      "default": "inlined",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "inlined"
+        },
+        {
+          "caption": "",
+          "value": "referenced"
+        }
+      ]
+    },
+    "imageStyle": {
+      "default": "markdown",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "base64"
+        },
+        {
+          "caption": "",
+          "value": "markdown"
+        },
+        {
+          "caption": "",
+          "value": "noImage"
+        },
+        {
+          "caption": "",
+          "value": "obsidian"
+        },
+        {
+          "caption": "",
+          "value": "obsidian-nofolder"
+        },
+        {
+          "caption": "",
+          "value": "originalSource"
+        }
+      ]
+    },
+    "includeTemplate": {
+      "caption": "Whether to add `frontmatter` and `backmatter`.",
+      "default": false,
+      "type": "boolean"
+    },
+    "linkReferenceStyle": {
+      "default": "full",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "collapsed"
+        },
+        {
+          "caption": "",
+          "value": "full"
+        },
+        {
+          "caption": "",
+          "value": "shortcut"
+        }
+      ]
+    },
+    "linkStyle": {
+      "default": "inlined",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "inlined"
+        },
+        {
+          "caption": "",
+          "value": "referenced"
+        },
+        {
+          "caption": "",
+          "value": "stripLinks"
+        }
+      ]
+    },
+    "obsidianFolder": {
+      "default": "",
+      "type": "string"
+    },
+    "obsidianIntegration": {
+      "default": false,
+      "type": "boolean"
+    },
+    "saveAs": {
+      "caption": "Whether to ask where to save.",
+      "default": false,
+      "type": "boolean"
+    },
+    "strongDelimiter": {
+      "default": "**",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "**"
+        },
+        {
+          "caption": "",
+          "value": "__"
+        }
+      ]
+    },
+    "title": {
+      "caption": "Name of the file, with variables such as `{pageTitle}`.",
+      "default": "{pageTitle}",
+      "type": "string"
+    },
+    "turndownEscape": {
+      "caption": "Whether to escape characters that Markdown would use.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "3.2.0"
+}

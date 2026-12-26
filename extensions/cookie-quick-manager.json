@@ -1,0 +1,65 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "b826e443438c880b3998e42e099d0e1949ff51489c788b50193b92ef80426c6e",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/3343599/cookie_quick_manager-0.5rc2.xpi"
+  },
+  "settings": {
+    "delete_all_on_restart": {
+      "caption": "Whether to delete cookies that are not protected when the browser starts.",
+      "default": false,
+      "type": "boolean"
+    },
+    "display_deletion_alert": {
+      "caption": "Whether to ask before deleting.",
+      "default": true,
+      "type": "boolean"
+    },
+    "import_protected_cookies": {
+      "caption": "Whether imported cookies are protected.",
+      "default": false,
+      "type": "boolean"
+    },
+    "open_in_new_tab": {
+      "caption": "Whether to open in a tab.",
+      "default": true,
+      "type": "boolean"
+    },
+    "prevent_protected_cookies_deletion": {
+      "caption": "Whether sites cannot delete protected cookies.",
+      "default": true,
+      "type": "boolean"
+    },
+    "skin": {
+      "caption": "Colors.",
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "hacker_style"
+        }
+      ]
+    },
+    "template": {
+      "caption": "Format of exported cookies.",
+      "default": "JSON",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "JSON"
+        },
+        {
+          "caption": "",
+          "value": "NETSCAPE"
+        }
+      ]
+    }
+  },
+  "version": "0.5rc2"
+}

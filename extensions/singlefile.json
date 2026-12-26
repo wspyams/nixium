@@ -1,0 +1,526 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "d761e6b25841df1ba897f3b3869277e500cc10c7f6eb9a78e7b2dfd7232e06af",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5457563/single_file-1.48.1.xpi"
+  },
+  "settings": {
+    "animateInfobar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "applyPrintStylesheets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "applySystemTheme": {
+      "default": true,
+      "type": "boolean"
+    },
+    "archiveDedupPages": {
+      "default": false,
+      "type": "boolean"
+    },
+    "archiveMarkUnarchivedLinks": {
+      "default": false,
+      "type": "boolean"
+    },
+    "archivePageTransitions": {
+      "default": "auto",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "auto"
+        },
+        {
+          "caption": "",
+          "value": "fade"
+        },
+        {
+          "caption": "",
+          "value": "none"
+        }
+      ]
+    },
+    "archiveTableOfContents": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoClose": {
+      "caption": "Whether to close the tab after saving.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoOpenEditor": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoSaveDelay": {
+      "caption": "Seconds to wait after the page loaded, for `autoSaveLoad`.",
+      "default": 1,
+      "type": "number"
+    },
+    "autoSaveDiscard": {
+      "caption": "Whether to save a page when its tab is unloaded.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoSaveLoad": {
+      "caption": "Whether to save pages when they load, in tabs with automatic saving.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoSaveLoadOrUnload": {
+      "default": true,
+      "type": "boolean"
+    },
+    "autoSaveRemove": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoSaveRepeat": {
+      "default": false,
+      "type": "boolean"
+    },
+    "autoSaveRepeatDelay": {
+      "caption": "Seconds between saves, for `autoSaveRepeat`.",
+      "default": 10,
+      "type": "number"
+    },
+    "autoSaveUnload": {
+      "default": false,
+      "type": "boolean"
+    },
+    "blockAudios": {
+      "default": true,
+      "type": "boolean"
+    },
+    "blockFonts": {
+      "default": false,
+      "type": "boolean"
+    },
+    "blockImages": {
+      "default": false,
+      "type": "boolean"
+    },
+    "blockMixedContent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "blockScripts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "blockStylesheets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "blockVideos": {
+      "default": true,
+      "type": "boolean"
+    },
+    "browserActionMenuEnabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "buttonSaveSelection": {
+      "default": false,
+      "type": "boolean"
+    },
+    "compressContent": {
+      "caption": "Whether to save a file that is also a ZIP archive.",
+      "default": false,
+      "type": "boolean"
+    },
+    "compressHTML": {
+      "default": true,
+      "type": "boolean"
+    },
+    "confirmFilename": {
+      "caption": "Whether to ask for the name of the file.",
+      "default": false,
+      "type": "boolean"
+    },
+    "confirmInfobarContent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "contentWidth": {
+      "caption": "Width of the text in the editor, in `em`.",
+      "default": 70,
+      "type": "number"
+    },
+    "contextMenuEnabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "createRootDirectory": {
+      "default": false,
+      "type": "boolean"
+    },
+    "customStylesheet": {
+      "caption": "CSS to add to saved pages.",
+      "default": "",
+      "type": "string"
+    },
+    "defaultEditorMode": {
+      "caption": "What the editor starts with.",
+      "default": "normal",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "cut"
+        },
+        {
+          "caption": "",
+          "value": "cut-external"
+        },
+        {
+          "caption": "",
+          "value": "edit"
+        },
+        {
+          "caption": "",
+          "value": "format"
+        },
+        {
+          "caption": "",
+          "value": "normal"
+        }
+      ]
+    },
+    "delayAfterProcessing": {
+      "default": 0,
+      "type": "number"
+    },
+    "delayBeforeProcessing": {
+      "caption": "Milliseconds to wait before saving.",
+      "default": 0,
+      "type": "number"
+    },
+    "disableCompression": {
+      "default": false,
+      "type": "boolean"
+    },
+    "displayInfobar": {
+      "caption": "Whether a saved page has a button that tells where it is from.",
+      "default": true,
+      "type": "boolean"
+    },
+    "displayInfobarInEditor": {
+      "default": false,
+      "type": "boolean"
+    },
+    "displayStats": {
+      "default": false,
+      "type": "boolean"
+    },
+    "filenameConflictAction": {
+      "caption": "What to do when the file is already there.",
+      "default": "uniquify",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "overwrite"
+        },
+        {
+          "caption": "",
+          "value": "prompt"
+        },
+        {
+          "caption": "",
+          "value": "skip"
+        },
+        {
+          "caption": "",
+          "value": "uniquify"
+        }
+      ]
+    },
+    "filenameMaxLength": {
+      "caption": "How long the name of the file can be.",
+      "default": 192,
+      "type": "number"
+    },
+    "filenameMaxLengthUnit": {
+      "default": "bytes",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "bytes"
+        },
+        {
+          "caption": "",
+          "value": "chars"
+        }
+      ]
+    },
+    "filenameReplacementCharacter": {
+      "default": "_",
+      "type": "string"
+    },
+    "filenameTemplate": {
+      "caption": "Name of the file, with variables such as `{page-title}`.",
+      "default": "%if-empty<{page-title}|No title> ({date-locale} {time-locale}).{filename-extension}",
+      "type": "string"
+    },
+    "groupDuplicateImages": {
+      "default": true,
+      "type": "boolean"
+    },
+    "groupDuplicateStylesheets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "imageQuality": {
+      "default": 0.8,
+      "type": "number"
+    },
+    "imageReductionFactor": {
+      "caption": "How many times smaller images get.",
+      "default": 1,
+      "type": "number"
+    },
+    "includeBOM": {
+      "default": false,
+      "type": "boolean"
+    },
+    "infobarPositionAbsolute": {
+      "default": false,
+      "type": "boolean"
+    },
+    "infobarPositionBottom": {
+      "default": "",
+      "type": "string"
+    },
+    "infobarPositionLeft": {
+      "default": "",
+      "type": "string"
+    },
+    "infobarPositionRight": {
+      "default": "16px",
+      "type": "string"
+    },
+    "infobarPositionTop": {
+      "default": "16px",
+      "type": "string"
+    },
+    "infobarTemplate": {
+      "caption": "Text of that button.",
+      "default": "",
+      "type": "string"
+    },
+    "insertCanonicalLink": {
+      "default": true,
+      "type": "boolean"
+    },
+    "insertEmbeddedImage": {
+      "default": false,
+      "type": "boolean"
+    },
+    "insertEmbeddedScreenshotImage": {
+      "default": false,
+      "type": "boolean"
+    },
+    "insertMetaCSP": {
+      "default": true,
+      "type": "boolean"
+    },
+    "insertMetaNoIndex": {
+      "default": false,
+      "type": "boolean"
+    },
+    "insertSingleFileComment": {
+      "default": true,
+      "type": "boolean"
+    },
+    "insertTextBody": {
+      "default": false,
+      "type": "boolean"
+    },
+    "linkBlockedImages": {
+      "default": false,
+      "type": "boolean"
+    },
+    "loadDeferredContent": {
+      "caption": "Whether to also save images that load while you scroll.",
+      "default": true,
+      "type": "boolean"
+    },
+    "loadDeferredContentBeforeFrames": {
+      "default": false,
+      "type": "boolean"
+    },
+    "loadDeferredContentBlockCookies": {
+      "default": false,
+      "type": "boolean"
+    },
+    "loadDeferredContentBlockStorage": {
+      "default": false,
+      "type": "boolean"
+    },
+    "loadDeferredContentDispatchScrollEvent": {
+      "default": true,
+      "type": "boolean"
+    },
+    "loadDeferredContentKeepEmulatedScreenSize": {
+      "default": false,
+      "type": "boolean"
+    },
+    "loadDeferredContentKeepZoomLevel": {
+      "default": false,
+      "type": "boolean"
+    },
+    "loadDeferredContentMaxIdleTime": {
+      "caption": "Milliseconds to wait for them.",
+      "default": 1500,
+      "type": "number"
+    },
+    "loadDeferredContentMinZoomFactor": {
+      "default": 0,
+      "type": "number"
+    },
+    "logsEnabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "maxResourceSize": {
+      "caption": "Largest size of a file in MB, if `maxResourceSizeEnabled` is on.",
+      "default": 10,
+      "type": "number"
+    },
+    "maxResourceSizeEnabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "moveStylesInHead": {
+      "default": false,
+      "type": "boolean"
+    },
+    "networkTimeout": {
+      "caption": "Milliseconds after which a file is left out, 0 for never.",
+      "default": 0,
+      "type": "number"
+    },
+    "openEditor": {
+      "default": false,
+      "type": "boolean"
+    },
+    "openInfobar": {
+      "default": false,
+      "type": "boolean"
+    },
+    "openSavedPage": {
+      "default": false,
+      "type": "boolean"
+    },
+    "preventAppendedData": {
+      "default": false,
+      "type": "boolean"
+    },
+    "progressBarEnabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeAlternativeFonts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeAlternativeImages": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeAlternativeMedias": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeFrames": {
+      "default": false,
+      "type": "boolean"
+    },
+    "removeHiddenElements": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeNoScriptTags": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeSavedDate": {
+      "default": false,
+      "type": "boolean"
+    },
+    "removeUnusedFonts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removeUnusedGlyphs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "removeUnusedStyles": {
+      "default": true,
+      "type": "boolean"
+    },
+    "removedElementsSelector": {
+      "caption": "CSS selector of elements to leave out.",
+      "default": "",
+      "type": "string"
+    },
+    "replaceEmojisInFilename": {
+      "default": false,
+      "type": "boolean"
+    },
+    "resolveFragmentIdentifierURLs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "resolveLinks": {
+      "caption": "Whether links in the page have their whole address.",
+      "default": true,
+      "type": "boolean"
+    },
+    "saveFavicon": {
+      "default": true,
+      "type": "boolean"
+    },
+    "saveOriginalURLs": {
+      "caption": "Whether to note where files came from.",
+      "default": false,
+      "type": "boolean"
+    },
+    "saveRawPage": {
+      "caption": "Whether to save the page as the server sent it.",
+      "default": false,
+      "type": "boolean"
+    },
+    "selfExtractingArchive": {
+      "caption": "Whether that archive opens by itself in a browser.",
+      "default": false,
+      "type": "boolean"
+    },
+    "shadowEnabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tabMenuEnabled": {
+      "default": true,
+      "type": "boolean"
+    },
+    "userScriptEnabled": {
+      "caption": "Whether scripts of other extensions can take part in saving.",
+      "default": false,
+      "type": "boolean"
+    },
+    "warnUnsavedPage": {
+      "caption": "Whether the editor warns before you lose changes.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "1.48.1"
+}

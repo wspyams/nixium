@@ -1,0 +1,40 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "a2119abc329638d6e7af1ab4e5548a348465e02eec11de08dee0af84919923dc",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4515369/consent_o_matic-1.1.5.xpi"
+  },
+  "settings": {
+    "A": {
+      "caption": "Whether to allow preferences and functionality.",
+      "default": false,
+      "type": "boolean"
+    },
+    "B": {
+      "caption": "Whether to allow performance measurements and analytics.",
+      "default": false,
+      "type": "boolean"
+    },
+    "D": {
+      "caption": "Whether to allow storing information on your device.",
+      "default": false,
+      "type": "boolean"
+    },
+    "E": {
+      "caption": "Whether to allow choosing content for you, and reports about it.",
+      "default": false,
+      "type": "boolean"
+    },
+    "F": {
+      "caption": "Whether to allow choosing advertisements for you, and reports about them.",
+      "default": false,
+      "type": "boolean"
+    },
+    "X": {
+      "caption": "Whether to allow all other purposes.",
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "version": "1.1.5"
+}

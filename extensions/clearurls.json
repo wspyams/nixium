@@ -1,0 +1,85 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "693601ba1f21c6940374f76acc2dd4bd3201869b0fe10ab1b927b593ee2508d1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5286652/clearurls-1.28.0.xpi"
+  },
+  "settings": {
+    "badgedStatus": {
+      "caption": "Whether the toolbar button counts what was removed.",
+      "default": true,
+      "type": "boolean"
+    },
+    "badged_color": {
+      "caption": "Color of the badge.",
+      "default": "#ffa500",
+      "type": "string"
+    },
+    "contextMenuEnabled": {
+      "caption": "Whether the context menu can copy a clean link.",
+      "default": true,
+      "type": "boolean"
+    },
+    "domainBlocking": {
+      "caption": "Whether to block the domains in the rules.",
+      "default": true,
+      "type": "boolean"
+    },
+    "eTagFiltering": {
+      "caption": "Whether to remove ETags, which can identify you.",
+      "default": false,
+      "type": "boolean"
+    },
+    "globalStatus": {
+      "caption": "Whether ClearURLs changes anything.",
+      "default": true,
+      "type": "boolean"
+    },
+    "hashURL": {
+      "caption": "Address of the checksum of the rules.",
+      "default": "https://rules2.clearurls.xyz/rules.minify.hash",
+      "type": "string"
+    },
+    "historyListenerEnabled": {
+      "caption": "Whether to clean addresses that a page changes by itself.",
+      "default": true,
+      "type": "boolean"
+    },
+    "localHostsSkipping": {
+      "caption": "Whether to leave addresses in your own network alone.",
+      "default": true,
+      "type": "boolean"
+    },
+    "logLimit": {
+      "caption": "How many entries the log keeps.",
+      "default": 100,
+      "type": "number"
+    },
+    "loggingStatus": {
+      "caption": "Whether to keep a log.",
+      "default": false,
+      "type": "boolean"
+    },
+    "pingBlocking": {
+      "caption": "Whether to stop links from reporting clicks.",
+      "default": true,
+      "type": "boolean"
+    },
+    "referralMarketing": {
+      "caption": "Whether to keep what gives others a commission.",
+      "default": true,
+      "type": "boolean"
+    },
+    "ruleURL": {
+      "caption": "Address of the rules. `hashURL` has to fit it.",
+      "default": "https://rules2.clearurls.xyz/data.minify.json",
+      "type": "string"
+    },
+    "statisticsStatus": {
+      "caption": "Whether to count what was removed.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "1.28.0"
+}

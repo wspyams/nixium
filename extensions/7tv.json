@@ -1,0 +1,153 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "02ed3fdcfe02f42987afb9ec95a60d3cd3f65a55a24e9c0a6d1d6c72b660be6e",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5426742/7tv_new-1.12.1.xpi"
+  },
+  "settings": {
+    "chat.emote_scale_factor": {
+      "caption": "Size of emotes in chat, from 0.25 to 3. It is 1 by default.",
+      "type": "number"
+    },
+    "chat.emote_spacing": {
+      "caption": "Space around emotes in chat, from -1 to 1. It is -0.5 by default.",
+      "type": "number"
+    },
+    "chat.tooltips.compact_emotes": {
+      "caption": "Whether the tooltip of an emote has text only.",
+      "type": "boolean"
+    },
+    "chat.tooltips.cosmetics_enabled": {
+      "caption": "Whether badges and name colors in chat have a tooltip.",
+      "type": "boolean"
+    },
+    "chat.tooltips.delay_duration": {
+      "caption": "Milliseconds until a tooltip shows, up to 1500.",
+      "type": "integer"
+    },
+    "chat.tooltips.emotes_enabled": {
+      "caption": "Whether emotes in chat have a tooltip.",
+      "type": "boolean"
+    },
+    "chat.unlisted_emotes_mode": {
+      "caption": "What to do with emotes that 7TV has not approved.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "blur"
+        },
+        {
+          "caption": "",
+          "value": "hide"
+        },
+        {
+          "caption": "",
+          "value": "show"
+        }
+      ]
+    },
+    "chat.url_previews.7tv_emotes": {
+      "caption": "Whether links to emotes show the emote.",
+      "type": "boolean"
+    },
+    "chat.url_previews.youtube": {
+      "caption": "Whether links to YouTube show the video.",
+      "type": "boolean"
+    },
+    "ui.corner_style": {
+      "caption": "Shape of the corners.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "rounded"
+        },
+        {
+          "caption": "",
+          "value": "sharp"
+        }
+      ]
+    },
+    "ui.emote_menu.autofocus_search": {
+      "caption": "Whether the emote menu starts in its search field.",
+      "type": "boolean"
+    },
+    "ui.emote_menu.default_tab": {
+      "caption": "What the emote menu shows first.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "7TV"
+        },
+        {
+          "caption": "",
+          "value": "BTTV"
+        },
+        {
+          "caption": "",
+          "value": "EMOJI"
+        },
+        {
+          "caption": "",
+          "value": "FAVORITE"
+        },
+        {
+          "caption": "",
+          "value": "FFZ"
+        },
+        {
+          "caption": "",
+          "value": "PLATFORM"
+        }
+      ]
+    },
+    "ui.emote_menu.hover_preview": {
+      "caption": "Whether the emote menu shows a large emote on hover.",
+      "type": "boolean"
+    },
+    "ui.emote_menu.keyboard_shortcut": {
+      "caption": "Whether the emote menu has a keyboard shortcut.",
+      "type": "boolean"
+    },
+    "ui.image_format_7tv": {
+      "caption": "Format of the images.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "AVIF"
+        },
+        {
+          "caption": "",
+          "value": "WEBP"
+        }
+      ]
+    },
+    "vanity.paints_drop_shadows": {
+      "caption": "How many shadows a name can have.",
+      "names": {
+        "all": 1,
+        "none": 0,
+        "one": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "version": "1.12.1"
+}

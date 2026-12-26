@@ -1,0 +1,93 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "448c63fbd4036ed913b85a93ea57480fd7a8f8dbcaa7d8a24f99b34443a9fad1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4349427/offline_qr_code_generator-1.9.xpi"
+  },
+  "settings": {
+    "autoGetSelectedText": {
+      "caption": "Whether to start with the selected text.",
+      "default": false,
+      "type": "boolean"
+    },
+    "monospaceFont": {
+      "caption": "Whether the text field has a font with fixed widths.",
+      "default": false,
+      "type": "boolean"
+    },
+    "popupIconColored": {
+      "caption": "Whether the toolbar icon has colors.",
+      "default": false,
+      "type": "boolean"
+    },
+    "qrBackgroundColor": {
+      "caption": "Color of the background.",
+      "type": "string"
+    },
+    "qrCodeSize": {
+      "caption": "Size of the code.",
+      "options": {
+        "size": {
+          "caption": "Size in pixels.",
+          "default": 220,
+          "required": true,
+          "type": "number"
+        },
+        "sizeType": {
+          "default": "fixed",
+          "required": true,
+          "type": "string",
+          "values": [
+            {
+              "caption": "",
+              "value": "auto"
+            },
+            {
+              "caption": "",
+              "value": "fixed"
+            },
+            {
+              "caption": "",
+              "value": "remember"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "qrColor": {
+      "caption": "Color of the code.",
+      "default": "#0c0c0d",
+      "type": "string"
+    },
+    "qrErrorCorrection": {
+      "caption": "How much of the code can be damaged, from `L` to `H`.",
+      "default": "Q",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "H"
+        },
+        {
+          "caption": "",
+          "value": "L"
+        },
+        {
+          "caption": "",
+          "value": "M"
+        },
+        {
+          "caption": "",
+          "value": "Q"
+        }
+      ]
+    },
+    "qrQuietZone": {
+      "caption": "Width of the border.",
+      "default": 1,
+      "type": "number"
+    }
+  },
+  "version": "1.9"
+}

@@ -1,0 +1,80 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "b81edcb1eca28055328e3af50c019aaee654c0aa630563f0442dad1d5467bb2b",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5002324/block_website-0.6.2.xpi"
+  },
+  "settings": {
+    "blocked": {
+      "caption": "Sites to block, such as `\"example.org\"`.",
+      "default": [],
+      "type": "strings"
+    },
+    "close": {
+      "caption": "Seconds after which a blocked page closes, 0 for never.",
+      "default": 0,
+      "type": "number"
+    },
+    "contextmenu-frame": {
+      "default": true,
+      "type": "boolean"
+    },
+    "contextmenu-pause": {
+      "default": true,
+      "type": "boolean"
+    },
+    "contextmenu-remove-temporary": {
+      "default": true,
+      "type": "boolean"
+    },
+    "contextmenu-resume": {
+      "default": true,
+      "type": "boolean"
+    },
+    "contextmenu-top": {
+      "default": true,
+      "type": "boolean"
+    },
+    "css": {
+      "caption": "CSS of the page that shows instead.",
+      "default": "",
+      "type": "string"
+    },
+    "initialBlockCurrent": {
+      "caption": "Whether to offer the current site when you add one.",
+      "default": true,
+      "type": "boolean"
+    },
+    "message": {
+      "caption": "Text on the page that shows instead.",
+      "default": "",
+      "type": "string"
+    },
+    "notification": {
+      "caption": "Whether to show notifications.",
+      "default": true,
+      "type": "boolean"
+    },
+    "redirect": {
+      "caption": "Address to open instead of blocked sites.",
+      "default": "",
+      "type": "string"
+    },
+    "reverse": {
+      "caption": "Whether to block everything but these sites.",
+      "default": false,
+      "type": "boolean"
+    },
+    "timeout": {
+      "caption": "Seconds for which a site is unlocked.",
+      "default": 60,
+      "type": "number"
+    },
+    "title": {
+      "caption": "Whether the page shows the title of the site.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "0.6.2"
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "2608a6a658cead5ef3408dfc3214255b8df55695dfebab5ed39d04811469b3e0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5443268/uaswitcher-1.4.120.xpi"
+  },
+  "settings": {
+    "random-enabled": {
+      "caption": "Whether to choose another browser from time to time.",
+      "default": false,
+      "type": "boolean"
+    },
+    "show-badge-text": {
+      "caption": "Whether the toolbar button shows the chosen browser.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "1.4.120"
+}

@@ -1,0 +1,638 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "bfeaaf67e22d35f08d66873f652066a93c24a3d48fa186a288bcc3208fcadce1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5470978/control_panel_for_twitter-4.99.10.xpi"
+  },
+  "settings": {
+    "addAddMutedWordMenuItem": {
+      "default": true,
+      "type": "boolean"
+    },
+    "addFocusedTweetAccountLocation": {
+      "default": false,
+      "type": "boolean"
+    },
+    "addUserHoverCardAccountLocation": {
+      "default": true,
+      "type": "boolean"
+    },
+    "bypassAgeVerification": {
+      "default": true,
+      "type": "boolean"
+    },
+    "bypassMediaContextMenu": {
+      "default": true,
+      "type": "boolean"
+    },
+    "cleanTweetLinks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "customCss": {
+      "caption": "CSS to add to the site.",
+      "default": "",
+      "type": "string"
+    },
+    "darkModeTheme": {
+      "default": "lightsOut",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "dim"
+        },
+        {
+          "caption": "",
+          "value": "gruvboxDarkSoft"
+        },
+        {
+          "caption": "",
+          "value": "lightsOut"
+        },
+        {
+          "caption": "",
+          "value": "monokaiExtended"
+        }
+      ]
+    },
+    "defaultFollowingToRecent": {
+      "default": true,
+      "type": "boolean"
+    },
+    "defaultToFollowing": {
+      "default": true,
+      "type": "boolean"
+    },
+    "defaultToLatestSearch": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableHomeTimeline": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableTweetTextFormatting": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disableUsSportFeatures": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableVideoLooping": {
+      "default": true,
+      "type": "boolean"
+    },
+    "disableVideoScrolling": {
+      "default": false,
+      "type": "boolean"
+    },
+    "disabledHomeTimelineRedirect": {
+      "default": "notifications",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "messages"
+        },
+        {
+          "caption": "",
+          "value": "notifications"
+        }
+      ]
+    },
+    "dontUseChirpFont": {
+      "default": false,
+      "type": "boolean"
+    },
+    "dropdownMenuFontWeight": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enableCustomCss": {
+      "default": true,
+      "type": "boolean"
+    },
+    "fastBlock": {
+      "default": true,
+      "type": "boolean"
+    },
+    "fontSize": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "default"
+        },
+        {
+          "caption": "",
+          "value": "large"
+        },
+        {
+          "caption": "",
+          "value": "small"
+        },
+        {
+          "caption": "",
+          "value": "xLarge"
+        },
+        {
+          "caption": "",
+          "value": "xSmall"
+        }
+      ]
+    },
+    "fullWidthContent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "fullWidthMedia": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideAccountSwitcher": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideAdsNav": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideAiTweets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideArticlesNav": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideBookmarkButton": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideBookmarkMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideBusinessNav": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideCalls": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideChatDrawer": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideChatNav": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideCommunitiesNav": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideComposeTweet": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideConnectNav": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideCreatorStudioNav": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideDiscoverSuggestions": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideEditImage": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideExploreNav": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideExploreNavWithSidebar": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideExplorePageContents": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideFollowingMenu": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideFollowingMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideForYouTimeline": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideGrok": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideGrokTweets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideHistoryNav": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideInlinePrompts": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideJobs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideLikeMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideListRetweets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideListsNav": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideLiveBroadcastBar": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideLiveBroadcasts": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideManageTimelines": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideMetrics": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideMoney": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideMoreFromThisAuthor": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideNotificationLikes": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideNotificationRecommendations": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideNotificationRetweets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideNotifications": {
+      "default": "ignore",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "badges"
+        },
+        {
+          "caption": "",
+          "value": "hide"
+        },
+        {
+          "caption": "",
+          "value": "ignore"
+        }
+      ]
+    },
+    "hidePaidPartnerships": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hidePremiumReplies": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hidePremiumUpsells": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideProfileHeaderMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideProfileRetweets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideQuoteTweetMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideReplyMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideRetweetMetrics": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSeeNewTweets": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideShareTweetButton": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideSidebarContent": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSortRepliesMenu": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideSpacesNav": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideSubscriptions": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSuggestedContentSearch": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSuggestedContentTimeline": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideSuggestedFollows": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideTimelineTweetBox": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideTodaysNews": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hideUnavailableQuoteTweets": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideVerifiedTabs": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideViewActivityLinks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideViews": {
+      "default": true,
+      "type": "boolean"
+    },
+    "hideWhatsHappening": {
+      "default": false,
+      "type": "boolean"
+    },
+    "lightModeTheme": {
+      "default": "light",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "catppuccinLatte"
+        },
+        {
+          "caption": "",
+          "value": "gruvboxLight"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        },
+        {
+          "caption": "",
+          "value": "solarizedLight"
+        }
+      ]
+    },
+    "mutableQuoteTweets": {
+      "default": true,
+      "type": "boolean"
+    },
+    "navBaseFontSize": {
+      "default": true,
+      "type": "boolean"
+    },
+    "navDensity": {
+      "default": "default",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "comfortable"
+        },
+        {
+          "caption": "",
+          "value": "compact"
+        },
+        {
+          "caption": "",
+          "value": "default"
+        }
+      ]
+    },
+    "premiumBlueChecks": {
+      "caption": "What to do with the check marks of paying accounts.",
+      "default": "replace",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "hide"
+        },
+        {
+          "caption": "",
+          "value": "ignore"
+        },
+        {
+          "caption": "",
+          "value": "replace"
+        }
+      ]
+    },
+    "preventNextVideoAutoplay": {
+      "default": true,
+      "type": "boolean"
+    },
+    "quoteTweets": {
+      "caption": "Whether posts with a quote stay, go, or get a timeline of their own.",
+      "default": "ignore",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "hide"
+        },
+        {
+          "caption": "",
+          "value": "ignore"
+        },
+        {
+          "caption": "",
+          "value": "separate"
+        }
+      ]
+    },
+    "reducedInteractionMode": {
+      "default": false,
+      "type": "boolean"
+    },
+    "removeSidebarPanelGradients": {
+      "default": false,
+      "type": "boolean"
+    },
+    "restoreLinkHeadlines": {
+      "default": true,
+      "type": "boolean"
+    },
+    "restoreOtherInteractionLinks": {
+      "default": true,
+      "type": "boolean"
+    },
+    "restoreQuoteTweetsLink": {
+      "default": true,
+      "type": "boolean"
+    },
+    "retweets": {
+      "caption": "Whether reposts stay, go, or get a timeline of their own.",
+      "default": "separate",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "hide"
+        },
+        {
+          "caption": "",
+          "value": "ignore"
+        },
+        {
+          "caption": "",
+          "value": "separate"
+        }
+      ]
+    },
+    "revertMediaCarousel": {
+      "default": true,
+      "type": "boolean"
+    },
+    "revertProfileTabs": {
+      "default": false,
+      "type": "boolean"
+    },
+    "revertTwemoji": {
+      "default": true,
+      "type": "boolean"
+    },
+    "revertXBranding": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showBookmarkButtonUnderFocusedTweets": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showPremiumReplyBusiness": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showPremiumReplyFollowedBy": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showPremiumReplyFollowersCount": {
+      "default": false,
+      "type": "boolean"
+    },
+    "showPremiumReplyFollowing": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showPremiumReplyGovernment": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showRelevantPeople": {
+      "default": false,
+      "type": "boolean"
+    },
+    "sortReplies": {
+      "default": "relevant",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "liked"
+        },
+        {
+          "caption": "",
+          "value": "recent"
+        },
+        {
+          "caption": "",
+          "value": "relevant"
+        }
+      ]
+    },
+    "themeFollowButtons": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tweakQuoteTweetsPage": {
+      "default": true,
+      "type": "boolean"
+    },
+    "tweetMediaGrid": {
+      "default": false,
+      "type": "boolean"
+    },
+    "unblurSensitiveContent": {
+      "default": false,
+      "type": "boolean"
+    },
+    "uninvertFollowButtons": {
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "4.99.10"
+}
