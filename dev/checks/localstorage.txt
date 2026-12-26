@@ -44,9 +44,9 @@ newer: the database has a format that is not known
 noObject: https://example.org: list: is not a JSON object
 noObject: https://example.org: text: is not a JSON object
 noObject: https://example.org: half: is not a JSON object
-noObject: https://example.org: half16: is not a JSON object
 noObject: https://example.org: deep: is not a JSON object
 noObject: https://example.org: deepObject: is not a JSON object
+notUnicode: https://example.org: settings: is not a JSON object
 ofTheWebsite: https://example.org: theme: exists already, and not from here
 ofTheWebsite: https://example.org: theme: is not a JSON object
 ofTheWebsite: same

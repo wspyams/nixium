@@ -81,6 +81,25 @@ let
   hasStorage = lib.any (ext: ext != { }) (
     lib.concatMap lib.attrValues ([ storage.shared ] ++ lib.attrValues storage.profiles)
   );
+
+  websitesOf = lib.mapAttrs' (_: site: lib.nameValuePair site.origin site.localStorage);
+  websites = rec {
+    shared = websitesOf config.websites;
+    profiles = lib.mapAttrs (
+      _: profile: lib.recursiveUpdate shared (websitesOf profile.websites)
+    ) config.profileSettings;
+  };
+  hasWebsites = lib.any (sites: sites != { }) (
+    [ websites.shared ] ++ lib.attrValues websites.profiles
+  );
+
+  script =
+    name: declared: files:
+    pkgs.writeText name ''
+      {
+      const declared = JSON.parse(${builtins.toJSON (builtins.toJSON declared)});
+      ${lib.concatMapStringsSep "\n" lib.readFile files}}
+    '';
 in
 {
   allPolicies = mergePolicies false ([ presetPolicies ] ++ policies);
@@ -156,12 +175,17 @@ in
           '')
         ]
         ++ lib.optional hasStorage (
-          pkgs.writeText "nixium-storage.js" ''
-            {
-            const declared = JSON.parse(${builtins.toJSON (builtins.toJSON storage)});
-            ${lib.readFile ../scripts/firefox-merge.js}
-            ${lib.readFile ../scripts/firefox-storage.js}}
-          ''
+          script "nixium-storage.js" storage [
+            ../scripts/firefox-merge.js
+            ../scripts/firefox-storage.js
+          ]
+        )
+        ++ lib.optional hasWebsites (
+          script "nixium-websites.js" websites [
+            ../scripts/firefox-merge.js
+            ../scripts/firefox-website.js
+            ../scripts/firefox-websites.js
+          ]
         );
     }
     // lib.optionalAttrs (removed != [ ] && old ? extraPoliciesFiles) {
@@ -173,8 +197,9 @@ in
         ''
       ) old.extraPoliciesFiles;
     }
-    // lib.optionalAttrs (profiles != { } || hasStorage) {
+    // lib.optionalAttrs (profiles != { } || hasStorage || hasWebsites) {
       # The sandbox of these files hides which profile is running, and the storage of extensions
+      # and websites
       extraAutoConfig = old.extraAutoConfig or "" + ''
         pref("general.config.sandbox_enabled", false);
       '';

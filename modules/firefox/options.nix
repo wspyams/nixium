@@ -31,6 +31,29 @@ let
     '';
   };
 
+  websites = lib.modules.importApply ../common/websites.nix {
+    inherit json;
+    description = ''
+      Data that websites keep in the browser. Values are readable by every user of the machine, in the
+      Nix store, so never put passwords or tokens here. Containers, private windows and other
+      partitions, such as a website inside of another, do not have them.
+
+      Set at every start, and removed once they are not declared, unless they were changed since. What
+      they replaced does not come back by itself. A key that the website already has is only changed
+      if both are JSON objects. If this is the last website that the browser declares, `{ }` for it
+      removes what was set.
+
+      Where the browser clears this data when it exits, as LibreWolf does, changes that you or the
+      website make are gone at the next start. After a crash it only does so while it starts, and then
+      the first page can miss the values.
+
+      The first start after a visit to such a website takes about 60 ms longer for each.
+
+      With this, configuration files of the browser such as `librewolf.overrides.cfg` run with full
+      access to it.
+    '';
+  };
+
   preferenceOptions = {
     preferences = mkSettings specs.preferences ''
       Settings of a profile. They can be changed in the browser, until it starts again. A policy that
@@ -54,6 +77,7 @@ let
 
   profile = {
     imports = [
+      websites
       (lib.modules.importApply ./shortcuts.nix {
         inherit id;
         specs = {
@@ -77,6 +101,8 @@ let
   };
 in
 {
+  imports = [ websites ];
+
   options = preferenceOptions // {
     package = mkOption {
       type = types.package;

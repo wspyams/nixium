@@ -57,7 +57,9 @@ let
                   name = "\"); */";
                 };
               };
+              websites."https://example.org".localStorage.a = 1;
               profileSettings.work = {
+                websites."https://example.org".localStorage.b.c = "d";
                 bookmarksBar.show = false;
                 startup = "home";
                 preferences."browser.ai.control.smartWindow" = "enabled";
@@ -175,6 +177,17 @@ testers.testEqualContents {
           builtins.toJSON {
             shared = theme 80;
             profiles.work = theme 70;
+          }
+        )
+      });"
+      "const declared = JSON.parse(${
+        builtins.toJSON (
+          builtins.toJSON {
+            shared."https://example.org".a = 1;
+            profiles.work."https://example.org" = {
+              a = 1;
+              b.c = "d";
+            };
           }
         )
       });"

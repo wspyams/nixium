@@ -2,6 +2,7 @@
   callPackage,
   formats,
   lib,
+  nodejs,
   python3,
   runCommand,
   testers,
@@ -116,7 +117,6 @@ let
         list = "[1]";
         text = "secret";
         half = ''{"secret'';
-        half16 = ''{"a":"\ud800secret"}'';
         deep = lib.strings.replicate 100000 "[";
         deepObject = lib.strings.replicate 100000 ''{"a":'';
       };
@@ -124,10 +124,14 @@ let
         "list"
         "text"
         "half"
-        "half16"
         "deep"
         "deepObject"
       ];
+    };
+    # Half of a character. Firefox can write it again, but not the JSON library
+    notUnicode = {
+      before.settings = ''{"mine":"\ud800secret"}'';
+      steps = [ { declared.settings.a = 1; } ];
     };
     large = {
       steps = [ { declared.text = lib.strings.replicate 11000000 "x"; } ];
@@ -194,6 +198,15 @@ let
       steps = [ { declared.theme = "dark"; } ];
     };
   };
+  merges = lib.getAttrs [
+    "changedSince"
+    "laterKinds"
+    "merge"
+    "noObject"
+    "ofTheWebsite"
+    "otherKinds"
+    "set"
+  ] cases;
 in
 testers.testEqualContents {
   assertion = "The localStorage of websites changes only where declared";
@@ -201,9 +214,19 @@ testers.testEqualContents {
   actual =
     runCommand "actual.txt"
       {
-        nativeBuildInputs = [ (python3.withPackages (python: [ python.plyvel ])) ];
+        nativeBuildInputs = [
+          (python3.withPackages (python: [ python.plyvel ]))
+          nodejs
+        ];
       }
       ''
+        node --input-type=module --eval "$(
+          cat ${../../modules/scripts/firefox-merge.js} ${../../modules/scripts/firefox-website.js} \
+            ${./localstorage.js}
+        )" ${json.generate "merges.json" merges} > firefox.txt
+        awk '/^[^ ]/ { on = /^(${lib.concatStringsSep "|" (lib.attrNames merges)}): [^r]/ } on' \
+          ${./localstorage.txt} | sed "s/: https:.*/: refused/" | diff - firefox.txt
+
         python ${./localstorage.py} ${tool} ${json.generate "cases.json" cases} > "$out"
       '';
 }
