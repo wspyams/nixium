@@ -25,7 +25,7 @@
       inherit (nixpkgs) lib;
       callFor =
         system: file:
-        import file {
+        (if lib.isFunction file then file else import file) {
           inherit
             inputs
             lib
@@ -44,5 +44,20 @@
         aarch64-linux = callFor "aarch64-linux" ./checks/linux.nix;
         aarch64-darwin = callFor "aarch64-darwin" ./checks/darwin.nix;
       };
+
+      # Not among the checks, because they download every browser
+      packages.x86_64-linux = callFor "x86_64-linux" (
+        { pkgs, withoutFlakes, ... }:
+        let
+          tests = import ./browsers {
+            inherit pkgs;
+            inherit (withoutFlakes) sources;
+          };
+        in
+        lib.mapAttrs' (name: lib.nameValuePair "storage-in-${name}") tests
+        // {
+          storage-in-browsers = pkgs.linkFarm "storage-in-browsers" tests;
+        }
+      );
     };
 }
