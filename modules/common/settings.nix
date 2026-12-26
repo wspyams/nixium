@@ -1,10 +1,14 @@
-{ lib, json }:
+{
+  lib,
+  json,
+  integer ? lib.types.int,
+}:
 let
   inherit (lib) mkOption types;
 
   baseTypes = {
     boolean = types.bool;
-    integer = types.int;
+    inherit integer;
     number = types.number;
     string = types.str;
     strings = types.listOf types.str;
@@ -25,7 +29,11 @@ let
     let
       enum = types.enum (map (v: v.value) spec.values);
     in
-    if !(spec ? values) then
+    if spec ? options then
+      types.submodule { options = mkOptions spec.options; }
+    else if spec ? either then
+      types.oneOf (map toType spec.either)
+    else if !(spec ? values) then
       baseTypes.${spec.type}
     else if spec.type == "strings" then
       types.listOf enum
@@ -41,7 +49,9 @@ let
         lib.optional (spec ? caption) spec.caption
         ++ lib.optional (spec ? default) "Default in the browser: `${builtins.toJSON spec.default}`"
         ++ lib.optional (spec ? values) (
-          lib.concatMapStringsSep "\n" (v: "- `${builtins.toJSON v.value}`: ${v.caption}") spec.values
+          lib.concatMapStringsSep "\n" (
+            v: "- `${builtins.toJSON v.value}`" + lib.optionalString (v.caption != "") ": ${v.caption}"
+          ) spec.values
         )
         ++ lib.optional (spec ? names) (
           "Names: "

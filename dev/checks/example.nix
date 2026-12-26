@@ -2,22 +2,36 @@
 let
   stub =
     id:
-    pkgs.writeShellApplication {
-      name = "stub-${id}";
-      text = ''echo "$@"'';
-    };
-in
-{
-  programs.nixium = lib.mapAttrs (
-    id: _:
-    {
-      enable = true;
-      package = lib.mkDefault (stub id);
+    lib.makeOverridable (
+      _:
+      pkgs.writeShellApplication {
+        name = "stub-${id}";
+        text = ''echo "$@"'';
+      }
+    ) { };
+
+  settings = {
+    chromium = id: {
       policies.PasswordManagerEnabled = false;
       startup = "last-session";
       preferences = lib.optionalAttrs (id != "vivaldi") { "bookmark_bar.show_on_all_tabs" = true; };
       extensions.oboonakemofpalcgghocfoadofidjkkk = { }; # KeePassXC-Browser
+    };
+    firefox = _: {
+      policies.HttpsOnlyMode = "force_enabled";
+      preferences."sidebar.verticalTabs" = true;
+      extensions."keepassxc-browser@keepassxc.org" = { };
+    };
+  };
+in
+{
+  programs.nixium = lib.mapAttrs (
+    id: browser:
+    {
+      enable = true;
+      package = lib.mkDefault (stub id);
     }
+    // settings.${browser.engine} id
     // lib.optionalAttrs (id == "vivaldi") { addressBar.position = "bottom"; }
   ) (import ../../browsers { inherit lib; });
 }

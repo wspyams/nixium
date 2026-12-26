@@ -30,19 +30,19 @@ let
     user: browsers:
     lib.concatMapStrings (browser: ''
       sudo --user=${lib.escapeShellArg user} --set-home -- ${lib.getExe browser.apply} || true
-    '') (lib.attrValues (nixium.enabled browsers));
+    '') (lib.attrValues (nixium.chromium browsers));
 in
 {
   assertions = nixium.darwinAssertions cfg;
   environment.systemPackages = nixium.packages cfg;
-  system.requiresPrimaryUser = lib.mkIf (nixium.enabled cfg != { }) [ "programs.nixium" ];
+  system.requiresPrimaryUser = lib.mkIf (nixium.chromium cfg != { }) [ "programs.nixium" ];
 
   # Home Manager applies its own preferences
   system.activationScripts.postActivation.text = lib.concatStrings (
     [
       "policies=${policies}\n"
       (lib.readFile ../scripts/darwin-policies.sh)
-      (lib.optionalString (nixium.enabled cfg != { }) (applyAs config.system.primaryUser cfg))
+      (lib.optionalString (nixium.chromium cfg != { }) (applyAs config.system.primaryUser cfg))
     ]
     ++ lib.mapAttrsToList (
       name: user: lib.optionalString user.enable (applyAs name (user.programs.nixium or { }))

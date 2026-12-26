@@ -2,7 +2,10 @@
 let
   browsers = import ../browsers { inherit lib; };
 
+  engine = name: lib.filterAttrs (_: browser: browser.engine == name) browsers;
+
   enabled = lib.filterAttrs (_: browser: browser.enable);
+  chromium = cfg: enabled (lib.intersectAttrs (engine "chromium") cfg);
 
   hasCrx = browser: lib.any (ext: ext.crx != null) (lib.attrValues browser.extensions);
 
@@ -11,7 +14,23 @@ let
     lib.mapAttrsToList (id: _: ''
       programs.nixium.${id}: this browser does not install extensions from policies, so `crx` does
       nothing.
-    '') (lib.filterAttrs (id: browser: hasCrx browser && !browsers.${id}.crx) (enabled cfg));
+    '') (lib.filterAttrs (id: browser: hasCrx browser && !browsers.${id}.crx) (chromium cfg));
+
+  # Firefox reads this file instead of the one in its package
+  policyFileWarnings =
+    cfg: osConfig:
+    lib.concatLists (
+      lib.mapAttrsToList (
+        id: browser:
+        let
+          file = "${browsers.${id}.policyDir}/policies.json";
+        in
+        lib.optional (browser.allPolicies != { } && osConfig.environment.etc.${file}.enable or false) ''
+          programs.nixium.${id}: the policies and extensions do nothing, because /etc/${file} replaces
+          them. `programs.firefox.enable` of NixOS writes this file for Firefox.
+        ''
+      ) (enabled (lib.intersectAttrs (engine "firefox") cfg))
+    );
 
   userConfigs =
     config:
@@ -21,7 +40,13 @@ let
     );
 in
 {
-  inherit browsers crxWarnings enabled;
+  inherit
+    browsers
+    chromium
+    crxWarnings
+    enabled
+    policyFileWarnings
+    ;
 
   packages =
     cfg:
@@ -37,7 +62,7 @@ in
             [ config.programs.nixium ] ++ userConfigs config
           )
         )
-      ) browsers
+      ) (engine "chromium")
     );
 
   darwinAssertions =
@@ -48,14 +73,14 @@ in
         programs.nixium.${id}: macOS resets these preferences when anything but the browser changes
         them, use a policy instead: ${lib.concatStringsSep ", " browser.trackedPreferences}
       '';
-    }) (enabled cfg)
+    }) (chromium cfg)
     ++ lib.mapAttrsToList (id: browser: {
       assertion = !hasCrx browser;
       message = ''
         programs.nixium.${id}: macOS browsers block extensions from outside the Chrome Web Store, so
         `crx` does not work.
       '';
-    }) (enabled cfg);
+    }) (chromium cfg);
 
   user =
     {
@@ -80,6 +105,7 @@ in
     {
       warnings =
         crxWarnings cfg
+        ++ policyFileWarnings cfg osConfig
         ++ lib.optionals (!managed) (
           lib.concatLists (
             lib.mapAttrsToList (
@@ -88,7 +114,7 @@ in
                 programs.nixium.${id}: these do nothing without nixium's NixOS or nix-darwin module,
                 because a user cannot set policies: ${lib.concatStringsSep ", " (ignored id browser)}
               ''
-            ) (enabled cfg)
+            ) (chromium cfg)
           )
         );
 
@@ -103,7 +129,7 @@ in
               }
             ) browser.extensions
           )
-        ) (enabled cfg)
+        ) (chromium cfg)
       );
     };
 }

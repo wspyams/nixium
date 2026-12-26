@@ -1,0 +1,117 @@
+{
+  browser,
+  config,
+  defaultPackage,
+  lib,
+  pkgs,
+  specs,
+  ...
+}:
+let
+  inherit (lib) mkOption types;
+  json = pkgs.formats.json { };
+  inherit
+    (import ../common/settings.nix {
+      inherit lib;
+      inherit json;
+      integer = types.ints.s32;
+    })
+    mkSettings
+    ;
+
+  preferenceOptions = {
+    preferences = mkSettings specs.preferences ''
+      Settings of a profile. They can be changed in the browser, until it starts again. A policy that
+      locks a preference goes before it, see `about:policies`.
+    '';
+    extraPreferences = mkOption {
+      type = types.attrsOf (
+        types.oneOf [
+          types.bool
+          types.ints.s32
+          types.str
+        ]
+      );
+      default = { };
+      description = ''
+        Preferences without an option in `preferences`. `about:config` lists them all. A policy that
+        locks a preference goes before it, see `about:policies`.
+      '';
+    };
+  };
+
+  profile = {
+    imports = [
+      (lib.modules.importApply ./shortcuts.nix {
+        specs = {
+          inherit (specs) preferences;
+          policies = { };
+          aliases = { };
+        };
+      })
+    ];
+    options = preferenceOptions;
+    config._module.args = { inherit pkgs; };
+  };
+in
+{
+  options = preferenceOptions // {
+    package = mkOption {
+      type = types.package;
+      default = defaultPackage;
+      defaultText = lib.literalMD "the package of ${browser.name}";
+      description = "The package, which has to come from `wrapFirefox` of nixpkgs.";
+    };
+
+    finalPackage = mkOption {
+      type = types.package;
+      readOnly = true;
+      description = "The package with its policies and preferences.";
+    };
+
+    profileSettings = mkOption {
+      type = types.attrsOf (types.submodule profile);
+      default = { };
+      example = {
+        work.startup = "home";
+      };
+      description = ''
+        Preferences of single profiles, by their name in `about:profiles`. They go before those of
+        all profiles, but a policy that locks a preference goes before both, see `about:policies`.
+        Those of Firefox Suggest, `quicksuggest`, can have no effect here.
+
+        With this, configuration files of the browser such as `librewolf.overrides.cfg` run with full
+        access to it.
+      '';
+    };
+
+    # Inside the type, where `policies = lib.mkDefault { … }` does not lose to it
+    policies = mkOption {
+      type = types.submodule {
+        config.ShowHomeButton = lib.mkIf (config.homeButton != null) config.homeButton;
+      };
+    };
+
+    homeButton = mkOption {
+      type = types.nullOr types.bool;
+      default = null;
+      description = ''
+        Whether to show the home button. It can be changed in the browser, until it starts again,
+        and stays as it is when you remove this.
+      '';
+    };
+
+    extensions = mkOption {
+      type = types.attrsOf (types.submodule ./extension.nix);
+      default = { };
+      description = "Extensions to install in every profile, by ID.";
+    };
+
+    presetPolicies = mkOption {
+      type = types.submodule { freeformType = json.type; };
+      default = { };
+      internal = true;
+      description = "Policies of the presets.";
+    };
+  };
+}

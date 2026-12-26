@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use anyhow::Result;
 use serde::Deserialize;
 
+use crate::firefox;
 use crate::net;
 use crate::preferences::{self, ALLOWLIST, BRAVE_ALLOWLIST};
 use crate::spec::{Kind, Spec};
@@ -17,17 +18,19 @@ pub enum Source {
     Chromium(String),
     Brave(String),
     Edge(String),
+    Firefox(PathBuf),
     Helium(String),
     Ungoogled(String),
     Vivaldi(PathBuf),
 }
 
 impl Source {
-    pub fn templates(&self) -> &'static [&'static str] {
+    pub fn templates<'a>(&self, name: &'a str) -> Vec<&'a str> {
         match self {
-            Source::Brave(_) => &["chromium", "brave"],
-            Source::Edge(_) => &["edge"],
-            _ => &["chromium"],
+            Source::Brave(_) => vec!["chromium", "brave"],
+            Source::Edge(_) => vec!["edge"],
+            Source::Firefox(_) => vec![name],
+            _ => vec!["chromium"],
         }
     }
 }
@@ -81,6 +84,7 @@ pub fn read(name: &str, source: &Source, overrides: &Overrides) -> Result<Browse
     };
     let mut allowlists = vec![ALLOWLIST];
     let tree = match source {
+        Source::Firefox(directory) => return firefox::read(directory, &overrides.names),
         Source::Vivaldi(definitions) => return vivaldi::read(definitions),
         Source::Chromium(version) | Source::Edge(version) => plain(version.clone()),
         Source::Brave(version) => {

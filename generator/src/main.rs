@@ -1,5 +1,6 @@
 mod browser;
 mod cpp;
+mod firefox;
 mod names;
 mod net;
 mod policies;
@@ -39,9 +40,9 @@ fn write(path: &Path, mut content: Value) -> Result<()> {
     Ok(fs::write(path, text)?)
 }
 
-fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&'static str, Policies>> {
+fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&str, Policies>> {
     let mut templates = BTreeMap::from([("chromium", policies::google()?)]);
-    for source in sources.values() {
+    for (name, source) in sources {
         match source {
             Source::Brave(version) if !templates.contains_key("brave") => {
                 templates.insert("brave", policies::brave(version)?);
@@ -49,7 +50,16 @@ fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&'static str
             Source::Edge(version) => {
                 templates.insert("edge", policies::edge(version)?);
             }
+            Source::Firefox(directory) => {
+                templates.insert(name, firefox::policies(directory)?);
+            }
             _ => {}
+        }
+    }
+    let newer = templates["firefox"].clone();
+    for (name, spec) in templates.get_mut("firefox-esr").unwrap() {
+        if let Some(newer) = newer.get(name) {
+            firefox::describe(spec, newer);
         }
     }
     Ok(templates)
@@ -103,7 +113,7 @@ fn main() -> Result<()> {
             browser.local_state.len()
         );
         let content = json!({
-            "policies": sources[name].templates(),
+            "policies": sources[name].templates(name),
             "preferences": browser.preferences,
             "localState": browser.local_state,
         });

@@ -27,7 +27,7 @@ in
       lib.nameValuePair "nixium-${id}" (
         lib.hm.dag.entryAfter [ "writeBoundary" ] "run ${lib.getExe browser.apply} || true"
       )
-    ) (nixium.enabled cfg)
+    ) (nixium.chromium cfg)
   );
   assertions = lib.mkIf isDarwin (nixium.darwinAssertions cfg);
   inherit (user) warnings;

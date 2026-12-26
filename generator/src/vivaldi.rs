@@ -44,9 +44,9 @@ fn spec(node: &Value) -> Spec {
     );
     Spec {
         names,
-        kind,
         default,
         values,
+        ..Spec::from(kind)
     }
 }
 

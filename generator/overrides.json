@@ -83,6 +83,9 @@
     ]
   },
   "names": {
+    "ENABLED_AUTOFILL_ADDRESSES_PREF": "extensions.formautofill.addresses.enabled",
+    "ENABLED_AUTOFILL_CREDITCARDS_PREF": "extensions.formautofill.creditCards.enabled",
+    "ENABLED_AUTOFILL_CREDITCARDS_CVV_PREF": "extensions.formautofill.creditCards.cvv.enabled",
     "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kCompose)": "optimization_guide.compose_setting_state",
     "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kContextualCueing)": "optimization_guide.contextual_cueing_setting_state",
     "optimization_guide::prefs::GetSettingEnabledPrefName(optimization_guide::UserVisibleFeatureKey::kPasswordChangeSubmission)": "optimization_guide.password_change_submission_setting_state",
@@ -450,6 +453,24 @@
       "ultra": 4
     },
     "EnableProxyOverrideRulesForAllUsers": {
+      "off": 0,
+      "on": 1
+    },
+    "DefaultSerialGuardSetting": {
+      "block": 2,
+      "ask": 3
+    },
+    "browser.startup.page": {
+      "blank": 0,
+      "home": 1,
+      "last-session": 3
+    },
+    "browser.uidensity": {
+      "default": 0,
+      "compact": 1,
+      "touch": 2
+    },
+    "layout.spellcheckDefault": {
       "off": 0,
       "on": 1
     }

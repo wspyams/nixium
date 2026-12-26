@@ -1,5 +1,5 @@
 {
-  description = "Declarative Chromium browsers, with options generated from their source";
+  description = "Declarative browsers, with options generated from their source";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

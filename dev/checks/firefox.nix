@@ -1,0 +1,224 @@
+{
+  formats,
+  jq,
+  lib,
+  pkgs,
+  runCommand,
+  sources,
+  testers,
+  writeText,
+}:
+let
+  json = formats.json { };
+  id = "uBlock0@raymondhill.net";
+  xpi = writeText "extension.xpi" "";
+
+  # Writes down what the wrapper of nixpkgs would get
+  package = lib.makeOverridable (json.generate "arguments.json");
+
+  inherit
+    ((lib.evalModules {
+      specialArgs = { inherit pkgs; };
+      modules = [
+        (import ../../modules/common sources)
+        {
+          programs.nixium = {
+            firefox = {
+              package = package {
+                extraPolicies = {
+                  AIControls.PDFAltText.Value = "available";
+                  ExtensionSettings."other@example.org".installation_mode = "blocked";
+                };
+              };
+              ai.enable = false;
+              telemetry = false;
+              homeButton = true;
+              startup = "last-session";
+              translate = true;
+              preferences = {
+                "browser.urlbar.suggest.quicksuggest.all" = false;
+                "datareporting.healthreport.uploadEnabled" = true;
+              };
+              policies = lib.mkDefault {
+                DisplayBookmarksToolbar = "always";
+                GenerativeAI = {
+                  Chatbot = true;
+                  TabGroups = false;
+                };
+                Proxy.Mode = null;
+              };
+              extraPolicies.AIControls.SpeechRecognition.Value = "available";
+              extensions.${id} = {
+                inherit xpi;
+                pinned = true;
+                settings.theme = null;
+              };
+              profileSettings.work = {
+                bookmarksBar.show = false;
+                startup = "home";
+                preferences."browser.ai.control.smartWindow" = "enabled";
+              };
+            };
+            librewolf = {
+              package = package {
+                extraPoliciesFiles = [
+                  (json.generate "policies.json" {
+                    policies = {
+                      AIControls.PDFAltText.Value = "blocked";
+                      ExtensionSettings.${id} = {
+                        install_url = "https://example.org/latest.xpi";
+                        private_browsing = true;
+                      };
+                      FirefoxHome = {
+                        TopSites = false;
+                        Weather = false;
+                      };
+                      HttpsOnlyMode = "enabled";
+                      LocalNetworkAccess.Enabled = true;
+                    };
+                  })
+                ];
+                extraPrefsFiles = [ (writeText "librewolf.cfg" "const own = 1;\n") ];
+              };
+              ai.enable = false;
+              searchSuggestions = false;
+              policies.LocalNetworkAccess.Enabled = false;
+              extraPreferences."network.lna.enabled" = true;
+              preferences = lib.mkDefault {
+                "browser.ai.control.pdfjsAltText" = "available";
+                "dom.security.https_only_mode" = false;
+              };
+              profileSettings.work.extraPreferences."browser.newtabpage.activity-stream.feeds.topsites" = true;
+              extensions.${id} = {
+                mode = "force_installed";
+                updateUrl = "https://example.org/updates.json";
+              };
+            };
+          };
+        }
+      ];
+    }).config.programs.nixium
+    )
+    firefox
+    librewolf
+    ;
+
+  controls = Value: Locked: { inherit Locked Value; };
+in
+assert !(librewolf ? telemetry);
+testers.testEqualContents {
+  assertion = "The packages get the policies and preferences";
+  expected = json.generate "expected.json" [
+    {
+      extraAutoConfig = "pref(\"general.config.sandbox_enabled\", false);\n";
+      extraPolicies = {
+        "3rdparty".Extensions.${id}.theme = null;
+        AIControls = {
+          CustomWidgets = controls "blocked" true;
+          LinkPreviewKeyPoints = controls "blocked" true;
+          PDFAltText = controls "available" false;
+          SidebarChatbot = controls "available" false;
+          SmartTabGroups = controls "blocked" true;
+          SpeechRecognition = controls "available" false;
+        };
+        DisableFirefoxStudies = true;
+        ExtensionSettings = {
+          "other@example.org".installation_mode = "blocked";
+          ${id} = {
+            default_area = "navbar";
+            install_url = "file://extension.xpi";
+            installation_mode = "normal_installed";
+            updates_disabled = true;
+          };
+        };
+        FirefoxSuggest.WebSuggestions = false;
+        GenerativeAI = {
+          Chatbot = true;
+          TabGroups = false;
+        };
+        ShowHomeButton = true;
+      };
+    }
+    [
+      "const shared = ${
+        builtins.toJSON {
+          "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
+          "browser.startup.page" = 3;
+          "browser.toolbars.bookmarks.visibility" = "always";
+          "browser.translations.automaticallyPopup" = true;
+          "browser.urlbar.suggest.quicksuggest.all" = false;
+          "datareporting.healthreport.uploadEnabled" = true;
+        }
+      };"
+      "const profiles = ${
+        builtins.toJSON {
+          work = {
+            "browser.ai.control.smartWindow" = "enabled";
+            "browser.startup.page" = 1;
+            "browser.toolbars.bookmarks.visibility" = "newtab";
+          };
+        }
+      };"
+    ]
+    {
+      extraAutoConfig = "pref(\"general.config.sandbox_enabled\", false);\n";
+      extraPolicies = {
+        AIControls = {
+          CustomWidgets = controls "blocked" true;
+          LinkPreviewKeyPoints = controls "blocked" true;
+          SidebarChatbot = controls "blocked" true;
+          SmartTabGroups = controls "blocked" true;
+          SmartWindow = controls "blocked" true;
+          SpeechRecognition = controls "blocked" true;
+          Translations = controls "blocked" true;
+        };
+        ExtensionSettings.${id} = {
+          default_area = "menupanel";
+          installation_mode = "force_installed";
+          update_url = "https://example.org/updates.json";
+        };
+        LocalNetworkAccess.Enabled = false;
+      };
+    }
+    # Without the policies that set a declared preference
+    {
+      policies = {
+        AIControls = { };
+        ExtensionSettings.${id}.private_browsing = true;
+        FirefoxHome.Weather = false;
+        LocalNetworkAccess.Enabled = true;
+      };
+    }
+    [
+      "const own = 1;"
+      "const shared = ${
+        builtins.toJSON {
+          "browser.ai.control.pdfjsAltText" = "available";
+          "browser.newtabpage.activity-stream.feeds.topsites" = false;
+          "browser.search.suggest.enabled" = false;
+          "browser.urlbar.suggest.searches" = false;
+          "dom.security.https_only_mode" = false;
+          "network.lna.enabled" = true;
+          "pdfjs.enableAltText" = false;
+        }
+      };"
+      "const profiles = ${
+        builtins.toJSON { work."browser.newtabpage.activity-stream.feeds.topsites" = true; }
+      };"
+    ]
+  ];
+  actual = runCommand "actual.json" { nativeBuildInputs = [ jq ]; } ''
+    url=$(jq -r '.extraPolicies.ExtensionSettings["${id}"].install_url' ${firefox.finalPackage})
+    cmp ${xpi} "''${url#file://}"
+
+    # The policies, the policies of the package, and the lines of its preferences that differ
+    show() {
+      jq 'del(.extraPoliciesFiles, .extraPrefsFiles)' "$1"
+      jq -r '.extraPoliciesFiles[]?' "$1" | xargs -r cat
+      jq -r '.extraPrefsFiles[]' "$1" | xargs cat | grep '^const [a-z]* = [1{].*;$' | jq -Rs 'split("\n")[:-1]'
+    }
+    { show ${firefox.finalPackage}; show ${librewolf.finalPackage}; } | jq -s --sort-keys '
+      .[0].extraPolicies.ExtensionSettings["${id}"].install_url = "file://extension.xpi"
+    ' > "$out"
+  '';
+}

@@ -22,6 +22,9 @@ let
   home = {
     home.stateVersion = lib.trivial.release;
   };
+  chromium = lib.filterAttrs (_: browser: browser.engine == "chromium") (
+    import ../../browsers { inherit lib; }
+  );
   policies = config: config.environment.etc."brave/policies/managed/nixium-brave.json".source;
 
   system = nixos [
@@ -58,6 +61,16 @@ let
       hjem.users.alice.imports = [ ./example.nix ];
     }
   ];
+  withFirefoxOfNixos = nixos [
+    nixium.nixosModules.default
+    {
+      programs.firefox.enable = true;
+      programs.nixium.firefox = {
+        enable = true;
+        policies.DisableTelemetry = true;
+      };
+    }
+  ];
   homeManagerAlone =
     (home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
@@ -79,6 +92,7 @@ in
   presets = pkgs.callPackage ./presets.nix { inherit (withoutFlakes) sources; };
   extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
   storage = pkgs.callPackage ./storage.nix { };
+  firefox = pkgs.callPackage ./firefox.nix { inherit (withoutFlakes) sources; };
 
   modules =
     assert policies system == policies systemWithoutFlakes;
@@ -86,7 +100,9 @@ in
     assert policies system == policies withHjem;
 
     assert withHomeManager.home-manager.users.alice.warnings == [ ];
-    assert lib.length homeManagerAlone.warnings == lib.length (lib.attrNames system.programs.nixium);
+    assert lib.length homeManagerAlone.warnings == lib.length (lib.attrNames chromium);
+    # The policies of Firefox do nothing next to the file that this option writes
+    assert lib.length withFirefoxOfNixos.warnings == 1;
     assert lib.length hjemAlone.hjem.users.alice.warnings == lib.length homeManagerAlone.warnings;
     pkgs.linkFarm "nixium-modules" {
       etc = system.system.build.etc;

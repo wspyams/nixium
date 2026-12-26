@@ -1,0 +1,162 @@
+{
+  config,
+  id,
+  lib,
+  pkgs,
+  specs,
+  ...
+}:
+let
+  inherit (import ./ai-controls.nix { inherit lib; }) mergePolicies;
+
+  declared = lib.filterAttrs (_: value: value != null);
+
+  policiesOf =
+    specs: values:
+    declared (
+      lib.mapAttrs (
+        name: value:
+        let
+          spec = lib.findFirst (spec: spec ? options) { } ([ specs.${name} ] ++ specs.${name}.either or [ ]);
+          policies = policiesOf spec.options value;
+        in
+        if !(spec ? options && lib.isAttrs value) then
+          value
+        else if policies == { } then
+          null
+        else
+          policies
+      ) values
+    );
+
+  extensionSettings = lib.mapAttrs (
+    _: ext:
+    {
+      installation_mode = ext.mode;
+      default_area = if ext.pinned then "navbar" else "menupanel";
+    }
+    // lib.optionalAttrs (ext.updateUrl != null) { update_url = ext.updateUrl; }
+    // lib.optionalAttrs (ext.xpi != null) {
+      # A store path can have characters that mean something else in a URL
+      install_url = "file://${
+        pkgs.linkFarm "nixium-extension" { "extension.xpi" = ext.xpi; }
+      }/extension.xpi";
+      updates_disabled = true;
+    }
+  ) config.extensions;
+
+  managedStorage = lib.filterAttrs (_: settings: settings != { }) (
+    lib.mapAttrs (_: ext: ext.settings) config.extensions
+  );
+
+  presetPolicies = policiesOf specs.policies config.presetPolicies;
+  policies = [
+    (policiesOf specs.policies (removeAttrs config.policies (lib.attrNames specs.aliases)))
+    (lib.optionalAttrs (extensionSettings != { }) { ExtensionSettings = extensionSettings; })
+    (lib.optionalAttrs (managedStorage != { }) { "3rdparty".Extensions = managedStorage; })
+    config.extraPolicies
+  ];
+
+  preferencesOf = settings: declared settings.preferences // settings.extraPreferences;
+  preferences = preferencesOf config;
+
+  # Firefox sets these for some countries after it has read the preferences, and before the policy
+  suggest =
+    lib.concatMapAttrs
+      (policy: name: lib.optionalAttrs (preferences ? ${name}) { ${policy} = preferences.${name}; })
+      {
+        OnlineEnabled = "browser.urlbar.quicksuggest.online.enabled";
+        SponsoredSuggestions = "browser.urlbar.suggest.quicksuggest.sponsored";
+        WebSuggestions = "browser.urlbar.suggest.quicksuggest.all";
+      };
+  profiles = lib.mapAttrs (_: preferencesOf) config.profileSettings;
+in
+{
+  allPolicies = mergePolicies false ([ presetPolicies ] ++ policies);
+
+  finalPackage = config.package.override (
+    old:
+    let
+      # An address to install from would go before the one for updates
+      updated = lib.attrNames (lib.filterAttrs (_: ext: ext.updateUrl != null) config.extensions);
+      withoutUpdated =
+        policies:
+        policies
+        // lib.optionalAttrs (policies ? ExtensionSettings) {
+          ExtensionSettings = lib.mapAttrs (
+            id: settings: if lib.elem id updated then removeAttrs settings [ "install_url" ] else settings
+          ) policies.ExtensionSettings;
+        };
+
+      all = mergePolicies (old ? extraPoliciesFiles) (
+        [
+          presetPolicies
+          (withoutUpdated old.extraPolicies or { })
+          (lib.optionalAttrs (suggest != { }) { FirefoxSuggest = suggest; })
+        ]
+        ++ policies
+      );
+
+      isDeclared = name: lib.any (set: set ? ${name}) ([ preferences ] ++ lib.attrValues profiles);
+
+      # Policies run after the preferences. Those of LibreWolf that set a declared one are left out,
+      # and what they set becomes a preference. Policies that you set stay
+      overruled = lib.optionalAttrs (id == "librewolf") (
+        lib.filterAttrs (
+          path: set:
+          lib.any isDeclared (lib.attrNames set) && !lib.hasAttrByPath (lib.splitString "." path) all
+        ) (import ./librewolf.nix { inherit lib; })
+      );
+      removed =
+        map (lib.splitString ".") (lib.attrNames overruled)
+        ++ map (id: [
+          "ExtensionSettings"
+          id
+          "install_url"
+        ]) updated;
+
+      # This policy writes into the profile once, which the preference clears at the next start
+      visibility = "browser.toolbars.bookmarks.visibility";
+      toolbar = all.DisplayBookmarksToolbar or null;
+      replaced = toolbar != null && isDeclared visibility;
+      shared =
+        lib.mergeAttrsList (lib.attrValues overruled)
+        // lib.optionalAttrs replaced {
+          ${visibility} =
+            if toolbar == true then
+              "always"
+            else if toolbar == false then
+              "newtab"
+            else
+              toolbar;
+        }
+        // preferences;
+    in
+    {
+      extraPolicies = removeAttrs all (lib.optional replaced "DisplayBookmarksToolbar");
+      extraPrefsFiles = old.extraPrefsFiles or [ ] ++ [
+        (pkgs.writeText "nixium-preferences.js" ''
+          {
+          const shared = ${builtins.toJSON shared};
+          const profiles = ${builtins.toJSON profiles};
+          ${lib.readFile ../scripts/firefox-preferences.js}}
+        '')
+      ];
+    }
+    // lib.optionalAttrs (removed != [ ] && old ? extraPoliciesFiles) {
+      extraPoliciesFiles = map (
+        file:
+        pkgs.runCommand "policies.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+          jq --argjson removed ${lib.escapeShellArg (builtins.toJSON removed)} \
+            '.policies |= delpaths($removed)' ${file} > "$out"
+        ''
+      ) old.extraPoliciesFiles;
+    }
+    // lib.optionalAttrs (profiles != { }) {
+      # The sandbox of these files hides which profile is running
+      extraAutoConfig = old.extraAutoConfig or "" + ''
+        pref("general.config.sandbox_enabled", false);
+      '';
+    }
+  );
+}

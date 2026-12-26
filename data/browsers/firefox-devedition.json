@@ -1,0 +1,896 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "localState": {},
+  "policies": [
+    "firefox-devedition"
+  ],
+  "preferences": {
+    "accessibility.blockautorefresh": {
+      "type": "boolean"
+    },
+    "accessibility.browsewithcaret": {
+      "type": "boolean"
+    },
+    "accessibility.tabfocus": {
+      "type": "integer"
+    },
+    "accessibility.typeaheadfind": {
+      "type": "boolean"
+    },
+    "app.shield.optoutstudies.enabled": {
+      "type": "boolean"
+    },
+    "app.update.disable_button.showUpdateHistory": {
+      "type": "boolean"
+    },
+    "app.update.suppressPrompts": {
+      "type": "boolean"
+    },
+    "browser.ai.control.default": {
+      "type": "string"
+    },
+    "browser.ai.control.generatedWidgets": {
+      "type": "string"
+    },
+    "browser.ai.control.linkPreviewKeyPoints": {
+      "type": "string"
+    },
+    "browser.ai.control.pdfjsAltText": {
+      "type": "string"
+    },
+    "browser.ai.control.sidebarChatbot": {
+      "type": "string"
+    },
+    "browser.ai.control.smartTabGroups": {
+      "type": "string"
+    },
+    "browser.ai.control.smartWindow": {
+      "type": "string"
+    },
+    "browser.ai.control.speechRecognition": {
+      "type": "string"
+    },
+    "browser.ai.control.translations": {
+      "type": "string"
+    },
+    "browser.anchor_color": {
+      "type": "string"
+    },
+    "browser.backup.enabled_on.profiles": {
+      "type": "string"
+    },
+    "browser.contentblocking.category": {
+      "type": "string"
+    },
+    "browser.contentblocking.features.strict": {
+      "type": "string"
+    },
+    "browser.crashReports.unsubmittedCheck.autoSubmit2": {
+      "type": "boolean"
+    },
+    "browser.ctrlTab.sortByRecentlyUsed": {
+      "type": "boolean"
+    },
+    "browser.dataFeatureRecommendations.enabled": {
+      "type": "boolean"
+    },
+    "browser.discovery.enabled": {
+      "type": "boolean"
+    },
+    "browser.display.background_color": {
+      "type": "string"
+    },
+    "browser.display.document_color_use": {
+      "type": "integer"
+    },
+    "browser.display.foreground_color": {
+      "type": "string"
+    },
+    "browser.display.use_document_fonts": {
+      "type": "integer"
+    },
+    "browser.download.always_ask_before_handling_new_types": {
+      "type": "boolean"
+    },
+    "browser.download.deletePrivate": {
+      "type": "boolean"
+    },
+    "browser.download.dir": {
+      "type": "string"
+    },
+    "browser.download.enableDeletePrivate": {
+      "type": "boolean"
+    },
+    "browser.download.folderList": {
+      "type": "integer"
+    },
+    "browser.download.useDownloadDir": {
+      "type": "boolean"
+    },
+    "browser.formfill.enable": {
+      "type": "boolean"
+    },
+    "browser.highlightToSearch.copy.enabled": {
+      "type": "boolean"
+    },
+    "browser.highlightToSearch.enabled": {
+      "type": "boolean"
+    },
+    "browser.highlightToSearch.featureGate": {
+      "type": "boolean"
+    },
+    "browser.highlightToSearch.search.enabled": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.autoStartEnabled": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.autoStartPrivateEnabled": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.bandwidth.enabled": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.enabled": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.entitlementCache": {
+      "type": "string"
+    },
+    "browser.ipProtection.features.autoStart": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.features.siteExceptions": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.features.siteInclusions": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.upgradeNotAvailable": {
+      "type": "boolean"
+    },
+    "browser.ipProtection.usageCache": {
+      "type": "string"
+    },
+    "browser.link.force_default_user_context_id_for_external_opens": {
+      "type": "boolean"
+    },
+    "browser.link.open_newwindow": {
+      "type": "integer"
+    },
+    "browser.link.open_newwindow.override.external": {
+      "type": "integer"
+    },
+    "browser.ml.chat.provider": {
+      "type": "string"
+    },
+    "browser.ml.chat.shortcuts": {
+      "type": "boolean"
+    },
+    "browser.ml.chat.shortcuts.smartwindow": {
+      "type": "boolean"
+    },
+    "browser.ml.linkPreview.enabled": {
+      "type": "boolean"
+    },
+    "browser.ml.linkPreview.longPress": {
+      "type": "boolean"
+    },
+    "browser.ml.linkPreview.optin": {
+      "type": "boolean"
+    },
+    "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons": {
+      "type": "boolean"
+    },
+    "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features": {
+      "type": "boolean"
+    },
+    "browser.newtabpage.enabled": {
+      "type": "boolean"
+    },
+    "browser.preferences.advanced.selectedTabIndex": {
+      "type": "integer"
+    },
+    "browser.preferences.aiControls.showUnavailable": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.dismissAll": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.donottrackheader.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningAllowFingerprinters.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningDoH.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningECH.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningExtensionInstall.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningPasswordManager.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningPopupBlocker.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningProxyAutodetection.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningSafeBrowsing.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningTest.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.config_warning.warningThirdPartyCookies.dismissed": {
+      "type": "boolean"
+    },
+    "browser.preferences.defaultPerformanceSettings.enabled": {
+      "type": "boolean"
+    },
+    "browser.privacySegmentation.preferences.show": {
+      "type": "boolean"
+    },
+    "browser.privatebrowsing.autostart": {
+      "type": "boolean"
+    },
+    "browser.privatebrowsing.lockOnScreenLock.enabled": {
+      "type": "boolean"
+    },
+    "browser.privatebrowsing.lockOnScreenLock.featureGate": {
+      "type": "boolean"
+    },
+    "browser.safebrowsing.downloads.enabled": {
+      "type": "boolean"
+    },
+    "browser.safebrowsing.downloads.remote.block_potentially_unwanted": {
+      "type": "boolean"
+    },
+    "browser.safebrowsing.downloads.remote.block_uncommon": {
+      "type": "boolean"
+    },
+    "browser.safebrowsing.malware.enabled": {
+      "type": "boolean"
+    },
+    "browser.safebrowsing.phishing.enabled": {
+      "type": "boolean"
+    },
+    "browser.search.separatePrivateDefault.enabled": {
+      "type": "boolean"
+    },
+    "browser.search.separatePrivateDefault.featureGate": {
+      "type": "boolean"
+    },
+    "browser.search.suggest.enabled": {
+      "type": "boolean"
+    },
+    "browser.search.suggest.enabled.private": {
+      "type": "boolean"
+    },
+    "browser.search.update": {
+      "type": "boolean"
+    },
+    "browser.sessionstore.newTabOnRestore": {
+      "type": "boolean"
+    },
+    "browser.settings-redesign.enabled": {
+      "type": "boolean"
+    },
+    "browser.shell.checkDefaultBrowser": {
+      "type": "boolean"
+    },
+    "browser.shell.customIcon.id": {
+      "type": "string"
+    },
+    "browser.smartwindow.apiKey": {
+      "type": "string"
+    },
+    "browser.smartwindow.customEndpoint": {
+      "type": "string"
+    },
+    "browser.smartwindow.enabled": {
+      "type": "boolean"
+    },
+    "browser.smartwindow.endpoint": {
+      "type": "string"
+    },
+    "browser.smartwindow.firstrun.modelChoice": {
+      "type": "string"
+    },
+    "browser.smartwindow.firstrun.singlePageWithAutoModel": {
+      "type": "boolean"
+    },
+    "browser.smartwindow.isDefaultWindow": {
+      "type": "boolean"
+    },
+    "browser.smartwindow.memories.generateFromConversation": {
+      "type": "boolean"
+    },
+    "browser.smartwindow.memories.generateFromHistory": {
+      "type": "boolean"
+    },
+    "browser.smartwindow.model": {
+      "type": "string"
+    },
+    "browser.smartwindow.sidebar.openByDefault": {
+      "type": "boolean"
+    },
+    "browser.smartwindow.tos.consentTime": {
+      "type": "integer"
+    },
+    "browser.startup.homepage": {
+      "type": "string"
+    },
+    "browser.startup.page": {
+      "names": {
+        "blank": 0,
+        "home": 1,
+        "last-session": 3
+      },
+      "type": "integer"
+    },
+    "browser.startup.windowsLaunchOnLogin.enabled": {
+      "type": "boolean"
+    },
+    "browser.tabs.dragDrop.createGroup.enabled": {
+      "type": "boolean"
+    },
+    "browser.tabs.groups.enabled": {
+      "type": "boolean"
+    },
+    "browser.tabs.groups.smart.enabled": {
+      "type": "boolean"
+    },
+    "browser.tabs.groups.smart.userEnabled": {
+      "type": "boolean"
+    },
+    "browser.tabs.hoverPreview.enabled": {
+      "type": "boolean"
+    },
+    "browser.tabs.hoverPreview.showThumbnails": {
+      "type": "boolean"
+    },
+    "browser.tabs.loadInBackground": {
+      "type": "boolean"
+    },
+    "browser.tabs.warnOnClose": {
+      "type": "boolean"
+    },
+    "browser.tabs.warnOnClose.pbmode": {
+      "type": "boolean"
+    },
+    "browser.tabs.warnOnOpen": {
+      "type": "boolean"
+    },
+    "browser.taskbar.previews.enable": {
+      "type": "boolean"
+    },
+    "browser.touchmode.auto": {
+      "type": "boolean"
+    },
+    "browser.translations.automaticallyPopup": {
+      "type": "boolean"
+    },
+    "browser.uidensity": {
+      "names": {
+        "compact": 1,
+        "default": 0,
+        "touch": 2
+      },
+      "type": "integer"
+    },
+    "browser.urlbar.clipboard.featureGate": {
+      "type": "boolean"
+    },
+    "browser.urlbar.quickactions.showPrefs": {
+      "type": "boolean"
+    },
+    "browser.urlbar.quicksuggest.enabled": {
+      "type": "boolean"
+    },
+    "browser.urlbar.quicksuggest.online.enabled": {
+      "type": "boolean"
+    },
+    "browser.urlbar.quicksuggest.settingsUi": {
+      "type": "integer"
+    },
+    "browser.urlbar.recentsearches.featureGate": {
+      "type": "boolean"
+    },
+    "browser.urlbar.resultMenu.keyboardAccessible": {
+      "type": "boolean"
+    },
+    "browser.urlbar.scotchBonnet.enableOverride": {
+      "type": "boolean"
+    },
+    "browser.urlbar.showSearchSuggestionsFirst": {
+      "type": "boolean"
+    },
+    "browser.urlbar.showSearchTerms.enabled": {
+      "type": "boolean"
+    },
+    "browser.urlbar.showSearchTerms.featureGate": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.bookmark": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.clipboard": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.engines": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.history": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.openpage": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.quickactions": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.quicksuggest.all": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.quicksuggest.sponsored": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.recentsearches": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.searches": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.temporal.seasonal": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.topsites": {
+      "type": "boolean"
+    },
+    "browser.urlbar.suggest.trending": {
+      "type": "boolean"
+    },
+    "browser.urlbar.temporal.featureGate": {
+      "type": "boolean"
+    },
+    "browser.urlbar.trackerCount.enabled": {
+      "type": "boolean"
+    },
+    "browser.urlbar.trending.featureGate": {
+      "type": "boolean"
+    },
+    "browser.urlbar.trustPanel.breachAlerts": {
+      "type": "boolean"
+    },
+    "browser.urlbar.trustPanel.breachAlerts.featureGate": {
+      "type": "boolean"
+    },
+    "browser.urlbar.trustPanel.featureGate": {
+      "type": "boolean"
+    },
+    "browser.visited_color": {
+      "type": "string"
+    },
+    "browser.warnOnQuitShortcut": {
+      "type": "boolean"
+    },
+    "browser.zoom.full": {
+      "type": "boolean"
+    },
+    "datareporting.healthreport.uploadEnabled": {
+      "type": "boolean"
+    },
+    "datareporting.usage.uploadEnabled": {
+      "type": "boolean"
+    },
+    "doh-rollout.disable-heuristics": {
+      "type": "boolean"
+    },
+    "dom.disable_open_during_load": {
+      "type": "boolean"
+    },
+    "dom.ipc.processCount": {
+      "type": "integer"
+    },
+    "dom.ipc.processCount.web": {
+      "type": "integer"
+    },
+    "dom.security.framebusting_intervention.enabled": {
+      "type": "boolean"
+    },
+    "dom.security.https_first": {
+      "type": "boolean"
+    },
+    "dom.security.https_first_pbm": {
+      "type": "boolean"
+    },
+    "dom.security.https_only_mode": {
+      "type": "boolean"
+    },
+    "dom.security.https_only_mode_pbm": {
+      "type": "boolean"
+    },
+    "extensions.formautofill.addresses.enabled": {
+      "type": "boolean"
+    },
+    "extensions.formautofill.creditCards.cvv.enabled": {
+      "type": "boolean"
+    },
+    "extensions.formautofill.creditCards.enabled": {
+      "type": "boolean"
+    },
+    "extensions.formautofill.creditCards.os-auth.locked.enabled": {
+      "type": "boolean"
+    },
+    "font.language.group": {
+      "type": "string"
+    },
+    "general.autoScroll": {
+      "type": "boolean"
+    },
+    "general.smoothScroll": {
+      "type": "boolean"
+    },
+    "intl.accept_languages": {
+      "type": "string"
+    },
+    "intl.multilingual.downloadEnabled": {
+      "type": "boolean"
+    },
+    "intl.multilingual.enabled": {
+      "type": "boolean"
+    },
+    "intl.regional_prefs.use_os_locales": {
+      "type": "boolean"
+    },
+    "layers.acceleration.disabled": {
+      "type": "boolean"
+    },
+    "layout.css.always_underline_links": {
+      "type": "boolean"
+    },
+    "layout.css.prefers-color-scheme.content-override": {
+      "type": "integer"
+    },
+    "layout.spellcheckDefault": {
+      "names": {
+        "off": 0,
+        "on": 1
+      },
+      "type": "integer"
+    },
+    "media.autoplay.default": {
+      "type": "integer"
+    },
+    "media.eme.enabled": {
+      "type": "boolean"
+    },
+    "media.hardwaremediakeys.enabled": {
+      "type": "boolean"
+    },
+    "media.setsinkid.enabled": {
+      "type": "boolean"
+    },
+    "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled": {
+      "type": "boolean"
+    },
+    "media.videocontrols.picture-in-picture.video-toggle.enabled": {
+      "type": "boolean"
+    },
+    "network.cookie.blockFutureCookies": {
+      "type": "boolean"
+    },
+    "network.cookie.cookieBehavior": {
+      "type": "integer"
+    },
+    "network.dns.echconfig.enabled": {
+      "type": "boolean"
+    },
+    "network.dns.http3_echconfig.enabled": {
+      "type": "boolean"
+    },
+    "network.http.windows-sso.enabled": {
+      "type": "boolean"
+    },
+    "network.lna.blocking": {
+      "type": "boolean"
+    },
+    "network.proxy.autoconfig_url": {
+      "type": "string"
+    },
+    "network.proxy.backup.ssl": {
+      "type": "string"
+    },
+    "network.proxy.backup.ssl_port": {
+      "type": "integer"
+    },
+    "network.proxy.http": {
+      "type": "string"
+    },
+    "network.proxy.http_port": {
+      "type": "integer"
+    },
+    "network.proxy.no_proxies_on": {
+      "type": "string"
+    },
+    "network.proxy.share_proxy_settings": {
+      "type": "boolean"
+    },
+    "network.proxy.socks": {
+      "type": "string"
+    },
+    "network.proxy.socks5_remote_dns": {
+      "type": "boolean"
+    },
+    "network.proxy.socks_port": {
+      "type": "integer"
+    },
+    "network.proxy.socks_remote_dns": {
+      "type": "boolean"
+    },
+    "network.proxy.socks_version": {
+      "type": "integer"
+    },
+    "network.proxy.ssl": {
+      "type": "string"
+    },
+    "network.proxy.ssl_port": {
+      "type": "integer"
+    },
+    "network.proxy.system_wpad": {
+      "type": "boolean"
+    },
+    "network.proxy.type": {
+      "type": "integer"
+    },
+    "network.trr.custom_uri": {
+      "type": "string"
+    },
+    "network.trr.default_provider_uri": {
+      "type": "string"
+    },
+    "network.trr.mode": {
+      "type": "integer"
+    },
+    "network.trr.uri": {
+      "type": "string"
+    },
+    "network.trr_ui.fallback_was_checked": {
+      "type": "boolean"
+    },
+    "nimbus.rollouts.enabled": {
+      "type": "boolean"
+    },
+    "permissions.default.register-protocol-handler": {
+      "type": "integer"
+    },
+    "places.history.enabled": {
+      "type": "boolean"
+    },
+    "pref.advanced.proxies.disable_button.reload": {
+      "type": "boolean"
+    },
+    "pref.browser.homepage.disable_button.bookmark_page": {
+      "type": "boolean"
+    },
+    "pref.browser.homepage.disable_button.current_page": {
+      "type": "boolean"
+    },
+    "pref.browser.homepage.disable_button.restore_default": {
+      "type": "boolean"
+    },
+    "pref.browser.language.disable_button.down": {
+      "type": "boolean"
+    },
+    "pref.browser.language.disable_button.remove": {
+      "type": "boolean"
+    },
+    "pref.browser.language.disable_button.up": {
+      "type": "boolean"
+    },
+    "pref.downloads.disable_button.edit_actions": {
+      "type": "boolean"
+    },
+    "pref.privacy.disable_button.cookie_exceptions": {
+      "type": "boolean"
+    },
+    "pref.privacy.disable_button.tracking_protection_exceptions": {
+      "type": "boolean"
+    },
+    "pref.privacy.disable_button.view_passwords": {
+      "type": "boolean"
+    },
+    "pref.privacy.disable_button.view_passwords_exceptions": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.cache": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.cookies": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.downloads": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.formdata": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.history": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.offlineApps": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.sessions": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown.siteSettings": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown_v2.browsingHistoryAndDownloads": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown_v2.cache": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown_v2.cookiesAndStorage": {
+      "type": "boolean"
+    },
+    "privacy.clearOnShutdown_v2.siteSettings": {
+      "type": "boolean"
+    },
+    "privacy.donottrackheader.enabled": {
+      "type": "boolean"
+    },
+    "privacy.fingerprintingProtection": {
+      "type": "boolean"
+    },
+    "privacy.fingerprintingProtection.pbmode": {
+      "type": "boolean"
+    },
+    "privacy.firstparty.isolate": {
+      "type": "boolean"
+    },
+    "privacy.globalprivacycontrol.enabled": {
+      "type": "boolean"
+    },
+    "privacy.history.custom": {
+      "type": "boolean"
+    },
+    "privacy.resistFingerprinting": {
+      "type": "boolean"
+    },
+    "privacy.resistFingerprinting.pbmode": {
+      "type": "boolean"
+    },
+    "privacy.sanitize.sanitizeOnShutdown": {
+      "type": "boolean"
+    },
+    "privacy.socialtracking.block_cookies.enabled": {
+      "type": "boolean"
+    },
+    "privacy.spoof_english": {
+      "type": "integer"
+    },
+    "privacy.trackingprotection.allow_list.baseline.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.allow_list.convenience.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.cryptomining.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.emailtracking.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.emailtracking.pbmode.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.fingerprinting.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.pbmode.enabled": {
+      "type": "boolean"
+    },
+    "privacy.trackingprotection.socialtracking.enabled": {
+      "type": "boolean"
+    },
+    "privacy.ui.status_card.testing.show_issue": {
+      "type": "boolean"
+    },
+    "privacy.userContext.enabled": {
+      "type": "boolean"
+    },
+    "privacy.userContext.newTabContainerOnLeftClick.enabled": {
+      "type": "boolean"
+    },
+    "privacy.userContext.ui.enabled": {
+      "type": "boolean"
+    },
+    "security.default_personal_cert": {
+      "type": "string"
+    },
+    "security.disable_button.openCertManager": {
+      "type": "boolean"
+    },
+    "security.disable_button.openDeviceManager": {
+      "type": "boolean"
+    },
+    "security.enterprise_roots.enabled": {
+      "type": "boolean"
+    },
+    "services.sync.cwtsMigrationNotification.dismissed": {
+      "type": "boolean"
+    },
+    "services.sync.engine.addons": {
+      "type": "boolean"
+    },
+    "services.sync.engine.addresses": {
+      "type": "boolean"
+    },
+    "services.sync.engine.bookmarks": {
+      "type": "boolean"
+    },
+    "services.sync.engine.creditcards": {
+      "type": "boolean"
+    },
+    "services.sync.engine.history": {
+      "type": "boolean"
+    },
+    "services.sync.engine.passwords": {
+      "type": "boolean"
+    },
+    "services.sync.engine.prefs": {
+      "type": "boolean"
+    },
+    "services.sync.engine.tabs": {
+      "type": "boolean"
+    },
+    "sidebar.verticalTabs": {
+      "type": "boolean"
+    },
+    "signon.autofillForms": {
+      "type": "boolean"
+    },
+    "signon.autologin.proxy": {
+      "type": "boolean"
+    },
+    "signon.firefoxRelay.feature": {
+      "type": "string"
+    },
+    "signon.generation.enabled": {
+      "type": "boolean"
+    },
+    "signon.management.page.breach-alerts.enabled": {
+      "type": "boolean"
+    },
+    "signon.rememberSignons": {
+      "type": "boolean"
+    },
+    "ui.osk.enabled": {
+      "type": "boolean"
+    },
+    "urlclassifier.malwareTable": {
+      "type": "string"
+    },
+    "urlclassifier.trackingTable": {
+      "type": "string"
+    },
+    "widget.gtk.overlay-scrollbars.enabled": {
+      "type": "boolean"
+    },
+    "xpinstall.whitelist.required": {
+      "type": "boolean"
+    }
+  }
+}

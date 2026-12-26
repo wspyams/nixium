@@ -42,6 +42,9 @@ jobs:
         run: |
           nix run .#generate -- "$RUNNER_TEMP/data"
           diff --recursive --unified data/browsers "$RUNNER_TEMP/data/browsers"
+          # Google and Microsoft change theirs at any time
+          diff --recursive --unified --exclude=chromium.json --exclude=edge.json \
+            data/policies "$RUNNER_TEMP/data/policies"
           diff --unified data/tracked.json "$RUNNER_TEMP/data/tracked.json"
 
   required:

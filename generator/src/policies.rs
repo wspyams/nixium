@@ -35,7 +35,7 @@ fn utf16(bytes: &[u8]) -> String {
     String::from_utf16(&units).unwrap()
 }
 
-fn schema_kind(schema: &Value) -> Kind {
+pub fn schema_kind(schema: &Value) -> Kind {
     match schema["type"].as_str() {
         Some("boolean") => Kind::Boolean,
         Some("integer") => Kind::Integer,
@@ -108,11 +108,10 @@ pub fn google() -> Result<Policies> {
             (
                 policy.name,
                 Spec {
-                    kind,
                     caption,
-                    default: None,
                     values,
                     names,
+                    ..Spec::from(kind)
                 },
             )
         })
@@ -283,10 +282,9 @@ pub fn edge(version: &str) -> Result<Policies> {
                 choice.caption.clear();
             }
             let spec = Spec {
-                kind: schema_kind(schema),
-                default: None,
                 values,
                 names,
+                ..Spec::from(schema_kind(schema))
             };
             Some((name.clone(), spec))
         })

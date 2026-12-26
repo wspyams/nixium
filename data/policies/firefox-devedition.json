@@ -1,0 +1,1854 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "policies": {
+    "3rdparty": {
+      "caption": "Provide configuration to WebExtensions, which they can read through the `storage.managed` API.",
+      "options": {
+        "Extensions": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "AIControls": {
+      "caption": "Controls access to AI features: Translations, PDF alt text generation, smart tab groups, display summaries in link previews, AI chatbot in the sidebar, smart windows, on-device speech recognition and custom widgets. The `Default` value applies to all AI features, unless overridden by a specific feature.",
+      "options": {
+        "CustomWidgets": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Default": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "LinkPreviewKeyPoints": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "PDFAltText": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "SidebarChatbot": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "SmartTabGroups": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "SmartWindow": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "SpeechRecognition": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "",
+                  "value": "available"
+                },
+                {
+                  "caption": "",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Translations": {
+          "options": {
+            "Locked": {
+              "type": "boolean"
+            },
+            "Value": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "The feature is on and available to users.",
+                  "value": "available"
+                },
+                {
+                  "caption": "The feature is off and unavailable to users.",
+                  "value": "blocked"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "AllowFileSelectionDialogs": {
+      "caption": "Enable or disable file selection dialogs.",
+      "type": "boolean"
+    },
+    "AllowedDomainsForApps": {
+      "caption": "Define domains allowed to access Google Workspace.",
+      "type": "string"
+    },
+    "AppAutoUpdate": {
+      "caption": "Enable or disable automatic application update.",
+      "type": "boolean"
+    },
+    "AppUpdatePin": {
+      "caption": "Prevent Firefox from being updated beyond the specified version.",
+      "type": "string"
+    },
+    "AppUpdateURL": {
+      "caption": "Change the URL for application update if you are providing Firefox updates from a custom update server.",
+      "type": "string"
+    },
+    "Authentication": {
+      "caption": "Configure sites that support integrated authentication, and which HTTP authentication schemes are disabled.",
+      "options": {
+        "AllowNonFQDN": {
+          "options": {
+            "NTLM": {
+              "type": "boolean"
+            },
+            "SPNEGO": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "AllowProxies": {
+          "options": {
+            "NTLM": {
+              "type": "boolean"
+            },
+            "SPNEGO": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "Delegated": {
+          "type": "strings"
+        },
+        "DisabledSchemes": {
+          "type": "strings",
+          "values": [
+            {
+              "caption": "",
+              "value": "basic"
+            },
+            {
+              "caption": "",
+              "value": "digest"
+            },
+            {
+              "caption": "",
+              "value": "ntlm"
+            },
+            {
+              "caption": "",
+              "value": "negotiate"
+            }
+          ]
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "NTLM": {
+          "type": "strings"
+        },
+        "PrivateBrowsing": {
+          "type": "boolean"
+        },
+        "SPNEGO": {
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "AutoLaunchProtocolsFromOrigins": {
+      "caption": "Define a list of external protocols that can be used from listed origins without prompting the user.",
+      "type": "list"
+    },
+    "AutofillAddressEnabled": {
+      "caption": "Enables or disables autofill for addresses.",
+      "type": "boolean"
+    },
+    "AutofillCreditCardEnabled": {
+      "caption": "Enables or disables autofill for payment methods.",
+      "type": "boolean"
+    },
+    "BackgroundAppUpdate": {
+      "caption": "Enable or disable automatic application update in the background, when the application is not running.",
+      "type": "boolean"
+    },
+    "BlockAboutAddons": {
+      "caption": "Block access to the Add-ons Manager (about:addons).",
+      "type": "boolean"
+    },
+    "BlockAboutConfig": {
+      "caption": "Block access to Advanced Preferences (about:config).",
+      "type": "boolean"
+    },
+    "BlockAboutProfiles": {
+      "caption": "Block access to About Profiles (about:profiles).",
+      "type": "boolean"
+    },
+    "BlockAboutSupport": {
+      "caption": "Block access to Troubleshooting Information (about:support).",
+      "type": "boolean"
+    },
+    "Bookmarks": {
+      "caption": "Add bookmarks in either the bookmarks toolbar or menu. Use 'ManagedBookmarks' instead.",
+      "type": "list"
+    },
+    "BrowserDataBackup": {
+      "caption": "Disable backup or restore of profile data.",
+      "either": [
+        {
+          "type": "boolean"
+        },
+        {
+          "options": {
+            "AllowBackup": {
+              "type": "boolean"
+            },
+            "AllowRestore": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "type": "any"
+    },
+    "CNSA2KeyAgreementEnabled": {
+      "caption": "Enable the CNSA 2.0 ML-KEM-1024 key agreement for TLS.",
+      "type": "boolean"
+    },
+    "CaptivePortal": {
+      "caption": "Enable or disable the detection of captive portals.",
+      "type": "boolean"
+    },
+    "Certificates": {
+      "caption": "Install and manage certificates.",
+      "options": {
+        "ImportEnterpriseRoots": {
+          "type": "boolean"
+        },
+        "Install": {
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "ClearOnShutdown": {
+      "caption": "Clear browsing data when the browser closes. Only the named categories are enforced.",
+      "either": [
+        {
+          "type": "boolean"
+        },
+        {
+          "options": {
+            "BrowsingHistoryAndDownloads": {
+              "type": "boolean"
+            },
+            "Cache": {
+              "type": "boolean"
+            },
+            "CookiesAndStorage": {
+              "type": "boolean"
+            },
+            "Exceptions": {
+              "type": "strings"
+            },
+            "FormData": {
+              "type": "boolean"
+            },
+            "SiteSettings": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "type": "any"
+    },
+    "Containers": {
+      "caption": "Set policies related to Multi-Account Containers.",
+      "options": {
+        "Default": {
+          "type": "list"
+        }
+      },
+      "type": "object"
+    },
+    "ContentAnalysis": {
+      "caption": "Configure Firefox to use an agent for Data Loss Prevention (DLP) that is compatible with the Google Chrome Content Analysis Connector Agent SDK.",
+      "options": {
+        "AgentName": {
+          "type": "string"
+        },
+        "AgentTimeout": {
+          "type": "number"
+        },
+        "AllowUrlRegexList": {
+          "type": "string"
+        },
+        "BypassForSameTabOperations": {
+          "type": "boolean"
+        },
+        "ClientSignature": {
+          "type": "string"
+        },
+        "DefaultResult": {
+          "type": "number"
+        },
+        "DenyUrlRegexList": {
+          "type": "string"
+        },
+        "Enabled": {
+          "type": "boolean"
+        },
+        "InterceptionPoints": {
+          "options": {
+            "Clipboard": {
+              "options": {
+                "Enabled": {
+                  "type": "boolean"
+                },
+                "PlainTextOnly": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "ClipboardCopy": {
+              "options": {
+                "Enabled": {
+                  "type": "boolean"
+                },
+                "PlainTextOnly": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "Download": {
+              "options": {
+                "Enabled": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "DragAndDrop": {
+              "options": {
+                "Enabled": {
+                  "type": "boolean"
+                },
+                "PlainTextOnly": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "FileUpload": {
+              "options": {
+                "Enabled": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "Print": {
+              "options": {
+                "Enabled": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "IsPerUser": {
+          "type": "boolean"
+        },
+        "MaxConnectionsCount": {
+          "type": "number"
+        },
+        "PipePathName": {
+          "type": "string"
+        },
+        "ShowBlockedResult": {
+          "type": "boolean"
+        },
+        "TimeoutResult": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "Cookies": {
+      "caption": "Configure cookie preferences.",
+      "options": {
+        "AcceptThirdParty": {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Accept all third-party cookies.",
+              "value": "always"
+            },
+            {
+              "caption": "Reject all third-party cookies.",
+              "value": "never"
+            },
+            {
+              "caption": "Accept third-party cookies only from sites the user has visited.",
+              "value": "from-visited"
+            }
+          ]
+        },
+        "Allow": {
+          "type": "strings"
+        },
+        "AllowSession": {
+          "type": "strings"
+        },
+        "Behavior": {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Accept cookies from every site, including third parties.",
+              "value": "accept"
+            },
+            {
+              "caption": "Reject every cookie set by a third party.",
+              "value": "reject-foreign"
+            },
+            {
+              "caption": "Reject cookies from every site.",
+              "value": "reject"
+            },
+            {
+              "caption": "Reject third-party cookies except from sites the user has visited.",
+              "value": "limit-foreign"
+            },
+            {
+              "caption": "Reject cookies set by sites identified as trackers.",
+              "value": "reject-tracker"
+            },
+            {
+              "caption": "Reject cookies from known trackers and confine the remaining third-party cookies to the site that set them. This is Total Cookie Protection.",
+              "value": "reject-tracker-and-partition-foreign"
+            },
+            {
+              "caption": "Confine third-party cookies to the site that set them.",
+              "value": "partition-foreign"
+            }
+          ]
+        },
+        "BehaviorPrivateBrowsing": {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Accept cookies from every site, including third parties.",
+              "value": "accept"
+            },
+            {
+              "caption": "Reject every cookie set by a third party.",
+              "value": "reject-foreign"
+            },
+            {
+              "caption": "Reject cookies from every site.",
+              "value": "reject"
+            },
+            {
+              "caption": "Reject third-party cookies except from sites the user has visited.",
+              "value": "limit-foreign"
+            },
+            {
+              "caption": "Reject cookies set by sites identified as trackers.",
+              "value": "reject-tracker"
+            },
+            {
+              "caption": "Reject cookies from known trackers and confine the remaining third-party cookies to the site that set them. This is Total Cookie Protection.",
+              "value": "reject-tracker-and-partition-foreign"
+            },
+            {
+              "caption": "Confine third-party cookies to the site that set them.",
+              "value": "partition-foreign"
+            }
+          ]
+        },
+        "Block": {
+          "type": "strings"
+        },
+        "Default": {
+          "type": "boolean"
+        },
+        "ExpireAtSessionEnd": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "RejectTracker": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "DNSOverHTTPS": {
+      "caption": "Configure DNS over HTTPS (DoH).",
+      "options": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "ExcludedDomains": {
+          "type": "strings"
+        },
+        "Fallback": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "ProviderURL": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DefaultBrowserSettingEnabled": {
+      "caption": "Control whether the user can set Firefox as the default browser. If set to false, the default browser check is disabled and the controls for setting Firefox as the default browser are removed from the preferences.",
+      "type": "boolean"
+    },
+    "DefaultDownloadDirectory": {
+      "caption": "Set the default download directory.",
+      "type": "string"
+    },
+    "DefaultSerialGuardSetting": {
+      "caption": "Set the default permission for websites requesting access to serial ports through the Web Serial API.",
+      "names": {
+        "ask": 3,
+        "block": 2
+      },
+      "type": "number",
+      "values": [
+        {
+          "caption": "No site may access serial ports, and users cannot allow it.",
+          "value": 2
+        },
+        {
+          "caption": "Sites may request access to a serial port and the user is prompted. Users can turn access off.",
+          "value": 3
+        }
+      ]
+    },
+    "DisableAccounts": {
+      "caption": "Disable account-based services, including sync.",
+      "type": "boolean"
+    },
+    "DisableAppUpdate": {
+      "caption": "Turn off application updates within Firefox.",
+      "type": "boolean"
+    },
+    "DisableBuiltinPDFViewer": {
+      "caption": "Disable the built in PDF viewer.",
+      "type": "boolean"
+    },
+    "DisableDefaultBrowserAgent": {
+      "caption": "Prevent the default browser agent from taking any actions.",
+      "type": "boolean"
+    },
+    "DisableDeveloperTools": {
+      "caption": "Remove access to all developer tools.",
+      "type": "boolean"
+    },
+    "DisableEncryptedClientHello": {
+      "caption": "Disable the TLS Feature for Encrypted Client Hello.",
+      "type": "boolean"
+    },
+    "DisableFeedbackCommands": {
+      "caption": "Disable the menus for reporting sites (Submit Feedback, Report Deceptive Site).",
+      "type": "boolean"
+    },
+    "DisableFirefoxAccounts": {
+      "caption": "Disable Firefox Accounts integration (Sync).",
+      "type": "boolean"
+    },
+    "DisableFirefoxScreenshots": {
+      "caption": "Remove access to Firefox Screenshots.",
+      "type": "boolean"
+    },
+    "DisableFirefoxStudies": {
+      "caption": "Disable Firefox studies (Shield).",
+      "type": "boolean"
+    },
+    "DisableForgetButton": {
+      "caption": "Disable the \"Forget\" button.",
+      "type": "boolean"
+    },
+    "DisableFormHistory": {
+      "caption": "Turn off saving information on web forms and the search bar.",
+      "type": "boolean"
+    },
+    "DisableLaunchOnLogin": {
+      "caption": "Prevent Firefox from launching automatically when the user logs in, and prevent the user from enabling this setting.",
+      "type": "boolean"
+    },
+    "DisableMacOSUserPolicies": {
+      "caption": "Ignore policies from the user's preferences and from user-scope configuration profiles on macOS.",
+      "type": "boolean"
+    },
+    "DisableMasterPasswordCreation": {
+      "caption": "Remove the master password functionality.",
+      "type": "boolean"
+    },
+    "DisablePasswordReveal": {
+      "caption": "Do not allow passwords to be shown in saved logins.",
+      "type": "boolean"
+    },
+    "DisablePocket": {
+      "caption": "Remove Pocket in the Firefox UI.",
+      "type": "boolean"
+    },
+    "DisablePrivateBrowsing": {
+      "caption": "Remove access to private browsing.",
+      "type": "boolean"
+    },
+    "DisableProfileImport": {
+      "caption": "Remove the ability to import data from other browsers.",
+      "type": "boolean"
+    },
+    "DisableProfileRefresh": {
+      "caption": "Disable the Refresh Firefox button in Troubleshooting Information (about:support) and on support.mozilla.org, as well as the prompt offering to refresh Firefox when it hasn't been used for a while.",
+      "type": "boolean"
+    },
+    "DisableRemoteImprovements": {
+      "caption": "Prevent Firefox from applying performance, stability, and feature changes between updates.",
+      "type": "boolean"
+    },
+    "DisableRemoteSettingsAndAcceptSecurityConsequences": {
+      "caption": "Disable Remote Settings updates, stopping Firefox from receiving updated data such as blocklists, and accept the resulting security consequences.",
+      "type": "boolean"
+    },
+    "DisableSafeMode": {
+      "caption": "Disable restarting in Troubleshoot Mode (Safe Mode).",
+      "type": "boolean"
+    },
+    "DisableSecurityBypass": {
+      "caption": "Prevent the user from bypassing security in certain cases.",
+      "options": {
+        "InvalidCertificate": {
+          "type": "boolean"
+        },
+        "SafeBrowsing": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "DisableSetDesktopBackground": {
+      "caption": "Remove the \"Set As Desktop Background...\" menuitem when right clicking on an image.",
+      "type": "boolean"
+    },
+    "DisableSystemAddonUpdate": {
+      "caption": "Prevent system add-ons from being installed or updated.",
+      "type": "boolean"
+    },
+    "DisableTelemetry": {
+      "caption": "Prevent the upload of telemetry data.",
+      "type": "boolean"
+    },
+    "DisableThirdPartyModuleBlocking": {
+      "caption": "Prevent the user from using Third-party Module Information (about:third-party) to block third-party modules injected into the Firefox process.",
+      "type": "boolean"
+    },
+    "DisabledCiphers": {
+      "caption": "Disable specific cryptographic ciphers, listed below.",
+      "options": {
+        "TLS_AES_128_GCM_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_AES_256_GCM_SHA384": {
+          "type": "boolean"
+        },
+        "TLS_CHACHA20_POLY1305_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_DHE_RSA_WITH_AES_128_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_DHE_RSA_WITH_AES_256_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384": {
+          "type": "boolean"
+        },
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_RSA_WITH_3DES_EDE_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_RSA_WITH_AES_128_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_RSA_WITH_AES_128_GCM_SHA256": {
+          "type": "boolean"
+        },
+        "TLS_RSA_WITH_AES_256_CBC_SHA": {
+          "type": "boolean"
+        },
+        "TLS_RSA_WITH_AES_256_GCM_SHA384": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "DisplayBookmarksToolbar": {
+      "caption": "Set the initial state of the bookmarks toolbar.",
+      "either": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Show the bookmarks toolbar on every page.",
+              "value": "always"
+            },
+            {
+              "caption": "Hide the bookmarks toolbar.",
+              "value": "never"
+            },
+            {
+              "caption": "Show the bookmarks toolbar only on the New Tab page.",
+              "value": "newtab"
+            }
+          ]
+        }
+      ],
+      "type": "any"
+    },
+    "DisplayMenuBar": {
+      "caption": "Set the state of the menubar.",
+      "either": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "values": [
+            {
+              "caption": "The menu bar is shown and the user cannot hide it.",
+              "value": "always"
+            },
+            {
+              "caption": "The menu bar is hidden and the user cannot show it, including by pressing Alt.",
+              "value": "never"
+            },
+            {
+              "caption": "The menu bar starts visible and the user can hide it.",
+              "value": "default-on"
+            },
+            {
+              "caption": "The menu bar starts hidden and the user can show it.",
+              "value": "default-off"
+            }
+          ]
+        }
+      ],
+      "type": "any"
+    },
+    "DontCheckDefaultBrowser": {
+      "caption": "Don't check if Firefox is the default browser at startup.",
+      "type": "boolean"
+    },
+    "DownloadDirectory": {
+      "caption": "Set and lock the download directory.",
+      "type": "string"
+    },
+    "EnableTrackingProtection": {
+      "caption": "Configure tracking protection.",
+      "options": {
+        "BaselineExceptions": {
+          "type": "boolean"
+        },
+        "Category": {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Apply the standard Enhanced Tracking Protection level, which balances protection against site breakage.",
+              "value": "standard"
+            },
+            {
+              "caption": "Apply the strict Enhanced Tracking Protection level, which blocks more trackers and may break some sites.",
+              "value": "strict"
+            }
+          ]
+        },
+        "ConvenienceExceptions": {
+          "type": "boolean"
+        },
+        "Cryptomining": {
+          "type": "boolean"
+        },
+        "EmailTracking": {
+          "type": "boolean"
+        },
+        "Exceptions": {
+          "type": "strings"
+        },
+        "Fingerprinting": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "SuspectedFingerprinting": {
+          "type": "boolean"
+        },
+        "Value": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "EncryptedMediaExtensions": {
+      "caption": "Enable or disable Encrypted Media Extensions and optionally lock it.",
+      "options": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ExemptDomainFileTypePairsFromFileTypeDownloadWarnings": {
+      "caption": "Disable warnings based on file extension for specific file types on domains.",
+      "type": "list"
+    },
+    "ExtensionSettings": {
+      "caption": "Manage all aspects of extensions.",
+      "type": "object"
+    },
+    "ExtensionUpdate": {
+      "caption": "Control extension updates.",
+      "type": "boolean"
+    },
+    "Extensions": {
+      "caption": "Control the installation, uninstallation and locking of extensions.",
+      "options": {
+        "Install": {
+          "type": "strings"
+        },
+        "Locked": {
+          "type": "strings"
+        },
+        "Uninstall": {
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "FirefoxHome": {
+      "caption": "Customize the Firefox Home page.",
+      "options": {
+        "Highlights": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "Pocket": {
+          "type": "boolean"
+        },
+        "Search": {
+          "type": "boolean"
+        },
+        "Snippets": {
+          "type": "boolean"
+        },
+        "SponsoredPocket": {
+          "type": "boolean"
+        },
+        "SponsoredStories": {
+          "type": "boolean"
+        },
+        "SponsoredTopSites": {
+          "type": "boolean"
+        },
+        "Stories": {
+          "type": "boolean"
+        },
+        "TopSites": {
+          "type": "boolean"
+        },
+        "Weather": {
+          "type": "boolean"
+        },
+        "Widgets": {
+          "options": {
+            "Blocked": {
+              "type": "strings"
+            },
+            "Enabled": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "FirefoxSuggest": {
+      "caption": "Configure Firefox Suggest.",
+      "options": {
+        "ImproveSuggest": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "OnlineEnabled": {
+          "type": "boolean"
+        },
+        "SponsoredSuggestions": {
+          "type": "boolean"
+        },
+        "WebSuggestions": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "GenerativeAI": {
+      "caption": "Configure generative AI features.",
+      "options": {
+        "Chatbot": {
+          "type": "boolean"
+        },
+        "Enabled": {
+          "type": "boolean"
+        },
+        "LinkPreviews": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "SmartWindow": {
+          "type": "boolean"
+        },
+        "TabGroups": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "GoToIntranetSiteForSingleWordEntryInAddressBar": {
+      "caption": "Whether to always go through the DNS server before sending a single word search string to a search engine.",
+      "type": "boolean"
+    },
+    "Handlers": {
+      "caption": "Configure default application handlers.",
+      "type": "object"
+    },
+    "HardwareAcceleration": {
+      "caption": "Control hardware acceleration.",
+      "type": "boolean"
+    },
+    "Homepage": {
+      "caption": "Configure the default homepage and how Firefox starts.",
+      "options": {
+        "Additional": {
+          "type": "strings"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "NewTabOnRestore": {
+          "type": "boolean"
+        },
+        "StartPage": {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Start on a blank page.",
+              "value": "none"
+            },
+            {
+              "caption": "Start on the homepage.",
+              "value": "homepage"
+            },
+            {
+              "caption": "Restore the windows and tabs open at the end of the previous session.",
+              "value": "previous-session"
+            },
+            {
+              "caption": "Start on the homepage and prevent the user from changing the startup page.",
+              "value": "homepage-locked"
+            }
+          ]
+        },
+        "URL": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "HttpAllowlist": {
+      "caption": "Configure sites that will not be upgraded to HTTPS.",
+      "type": "strings"
+    },
+    "HttpsOnlyMode": {
+      "caption": "Configure HTTPS-Only Mode.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "HTTPS-Only Mode is off by default and the user can turn it on.",
+          "value": "allowed"
+        },
+        {
+          "caption": "HTTPS-Only Mode is off and the user cannot turn it on.",
+          "value": "disallowed"
+        },
+        {
+          "caption": "HTTPS-Only Mode is on by default and the user can turn it off.",
+          "value": "enabled"
+        },
+        {
+          "caption": "HTTPS-Only Mode is on and the user cannot turn it off.",
+          "value": "force_enabled"
+        }
+      ]
+    },
+    "IPProtectionAvailable": {
+      "caption": "Control whether Firefox's built-in IP Protection (VPN) is available to users. When disabled, the feature is turned off and cannot be used.",
+      "type": "boolean"
+    },
+    "InstallAddonsPermission": {
+      "caption": "Configure the default extension install policy as well as origins for extension installs are allowed.",
+      "options": {
+        "Allow": {
+          "type": "strings"
+        },
+        "Default": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "LegacyProfiles": {
+      "caption": "Disable the feature enforcing a separate profile for each installation.",
+      "type": "boolean"
+    },
+    "LegacySameSiteCookieBehaviorEnabled": {
+      "caption": "Enable default legacy SameSite cookie behavior setting.",
+      "type": "boolean"
+    },
+    "LegacySameSiteCookieBehaviorEnabledForDomainList": {
+      "caption": "Revert to legacy SameSite behavior for cookies on specified sites.",
+      "type": "strings"
+    },
+    "LocalFileLinks": {
+      "caption": "Enable linking to local files by origin.",
+      "type": "strings"
+    },
+    "LocalNetworkAccess": {
+      "caption": "Configure local network access security features.",
+      "options": {
+        "BlockTrackers": {
+          "type": "boolean"
+        },
+        "EnablePrompting": {
+          "type": "boolean"
+        },
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "SkipDomains": {
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "ManagedBookmarks": {
+      "caption": "Configures a list of bookmarks managed by an administrator that cannot be changed by the user.",
+      "type": "list"
+    },
+    "ManualAppUpdateOnly": {
+      "caption": "Switch to manual updates only.",
+      "type": "boolean"
+    },
+    "MicrosoftEntraSSO": {
+      "caption": "Allow single sign-on for Microsoft Entra accounts.",
+      "type": "boolean"
+    },
+    "NetworkPrediction": {
+      "caption": "Enable or disable network prediction (DNS prefetching).",
+      "type": "boolean"
+    },
+    "NewTabPage": {
+      "caption": "Enable or disable the New Tab page.",
+      "type": "boolean"
+    },
+    "NoDefaultBookmarks": {
+      "caption": "Disable the creation of default bookmarks.",
+      "type": "boolean"
+    },
+    "OfferToSaveLogins": {
+      "caption": "Control whether or not Firefox offers to save passwords.",
+      "type": "boolean"
+    },
+    "OfferToSaveLoginsDefault": {
+      "caption": "Sets the default value of 'signon.rememberSignons' without locking it.",
+      "type": "boolean"
+    },
+    "OverrideFirstRunPage": {
+      "caption": "Override the first run page.",
+      "type": "string"
+    },
+    "OverridePostUpdatePage": {
+      "caption": "Override the upgrade page.",
+      "type": "string"
+    },
+    "PDFjs": {
+      "caption": "Disable or configure PDF.js, the built-in PDF viewer.",
+      "options": {
+        "EnablePermissions": {
+          "type": "boolean"
+        },
+        "Enabled": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "PasswordManagerEnabled": {
+      "caption": "Enable or disable saving passwords to the password manager. If disabled, Passwords (about:logins) is also blocked.",
+      "type": "boolean"
+    },
+    "PasswordManagerExceptions": {
+      "caption": "Prevent Firefox from saving passwords for specific sites.",
+      "type": "strings"
+    },
+    "Permissions": {
+      "caption": "Set permissions associated with camera, microphone, location, notifications, autoplay, and virtual reality.",
+      "options": {
+        "Autoplay": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "Default": {
+              "type": "string",
+              "values": [
+                {
+                  "caption": "Sites may autoplay both audio and video.",
+                  "value": "allow-audio-video"
+                },
+                {
+                  "caption": "Sites may autoplay video without sound, but not audio.",
+                  "value": "block-audio"
+                },
+                {
+                  "caption": "Sites may not autoplay anything.",
+                  "value": "block-audio-video"
+                }
+              ]
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "Camera": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "Clipboard": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "Location": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "Microphone": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "Notifications": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "ScreenShare": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "VirtualReality": {
+          "options": {
+            "Allow": {
+              "type": "strings"
+            },
+            "Block": {
+              "type": "strings"
+            },
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "PictureInPicture": {
+      "caption": "Enable or disable Picture-in-Picture as well as prevent the user from enabling or disabling it (Locked).",
+      "options": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "PopupBlocking": {
+      "caption": "Allow certain websites to display popups and be redirected by third-party frames.",
+      "options": {
+        "Allow": {
+          "type": "strings"
+        },
+        "Default": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "PostQuantumKeyAgreementEnabled": {
+      "caption": "Enable post-quantum key agreement for TLS.",
+      "type": "boolean"
+    },
+    "Preferences": {
+      "caption": "Set and lock preferences.",
+      "type": "object"
+    },
+    "PrimaryPassword": {
+      "caption": "Require or prevent using a primary (formerly master) password.",
+      "type": "boolean"
+    },
+    "PrintingEnabled": {
+      "caption": "Enable or disable printing.",
+      "type": "boolean"
+    },
+    "PrivateBrowsingModeAvailability": {
+      "caption": "Set availability of private browsing mode.",
+      "names": {
+        "available": 0,
+        "forced": 2,
+        "off": 1
+      },
+      "type": "number",
+      "values": [
+        {
+          "caption": "The user can open private windows.",
+          "value": 0
+        },
+        {
+          "caption": "Private windows and the Private Browsing page (about:privatebrowsing) are unavailable.",
+          "value": 1
+        },
+        {
+          "caption": "Every window is a private window.",
+          "value": 2
+        }
+      ]
+    },
+    "PromptForDownloadLocation": {
+      "caption": "Ask where to save each file before downloading.",
+      "type": "boolean"
+    },
+    "Proxy": {
+      "caption": "Configure proxy settings.",
+      "options": {
+        "AutoConfigURL": {
+          "type": "string"
+        },
+        "AutoLogin": {
+          "type": "boolean"
+        },
+        "FTPProxy": {
+          "type": "string"
+        },
+        "HTTPProxy": {
+          "type": "string"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "Mode": {
+          "type": "string",
+          "values": [
+            {
+              "caption": "Connect directly, without a proxy.",
+              "value": "none"
+            },
+            {
+              "caption": "Use the proxy configured in the operating system.",
+              "value": "system"
+            },
+            {
+              "caption": "Use the proxy hosts given in `HTTPProxy`, `SSLProxy`, `FTPProxy`, and `SOCKSProxy`.",
+              "value": "manual"
+            },
+            {
+              "caption": "Discover the proxy settings for this network automatically.",
+              "value": "autoDetect"
+            },
+            {
+              "caption": "Use the proxy auto-configuration file at `AutoConfigURL`.",
+              "value": "autoConfig"
+            }
+          ]
+        },
+        "Passthrough": {
+          "type": "string"
+        },
+        "SOCKSProxy": {
+          "type": "string"
+        },
+        "SOCKSVersion": {
+          "names": {
+            "v4": 4,
+            "v5": 5
+          },
+          "type": "number",
+          "values": [
+            {
+              "caption": "Use version 4 of the SOCKS protocol to reach `SOCKSProxy`.",
+              "value": 4
+            },
+            {
+              "caption": "Use version 5 of the SOCKS protocol to reach `SOCKSProxy`.",
+              "value": 5
+            }
+          ]
+        },
+        "SSLProxy": {
+          "type": "string"
+        },
+        "UseHTTPProxyForAllProtocols": {
+          "type": "boolean"
+        },
+        "UseProxyForDNS": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "RelaunchRequired": {
+      "caption": "Control relaunch behavior.",
+      "options": {
+        "NotificationPeriodHours": {
+          "type": "number"
+        },
+        "RestartTimeOfDay": {
+          "options": {
+            "Hour": {
+              "type": "number"
+            },
+            "Minute": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "RequestedLocales": {
+      "caption": "Set the list of requested locales for the application in order of preference.",
+      "either": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "strings"
+        }
+      ],
+      "type": "any"
+    },
+    "SSLVersionMax": {
+      "caption": "Set and lock the maximum version of TLS.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "TLS 1.0",
+          "value": "tls1"
+        },
+        {
+          "caption": "TLS 1.1",
+          "value": "tls1.1"
+        },
+        {
+          "caption": "TLS 1.2",
+          "value": "tls1.2"
+        },
+        {
+          "caption": "TLS 1.3",
+          "value": "tls1.3"
+        }
+      ]
+    },
+    "SSLVersionMin": {
+      "caption": "Set and lock the minimum version of TLS.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "TLS 1.0",
+          "value": "tls1"
+        },
+        {
+          "caption": "TLS 1.1",
+          "value": "tls1.1"
+        },
+        {
+          "caption": "TLS 1.2",
+          "value": "tls1.2"
+        },
+        {
+          "caption": "TLS 1.3",
+          "value": "tls1.3"
+        }
+      ]
+    },
+    "SanitizeOnShutdown": {
+      "caption": "Clear specified data on shutdown, such as History, Cookies, Logins, Cache, Form History, Site Preferences and Offline Website Data.",
+      "either": [
+        {
+          "type": "boolean"
+        },
+        {
+          "options": {
+            "Cache": {
+              "type": "boolean"
+            },
+            "Cookies": {
+              "type": "boolean"
+            },
+            "Downloads": {
+              "type": "boolean"
+            },
+            "Exceptions": {
+              "type": "strings"
+            },
+            "FormData": {
+              "type": "boolean"
+            },
+            "History": {
+              "type": "boolean"
+            },
+            "Locked": {
+              "type": "boolean"
+            },
+            "OfflineApps": {
+              "type": "boolean"
+            },
+            "Sessions": {
+              "type": "boolean"
+            },
+            "SiteSettings": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "type": "any"
+    },
+    "SearchBar": {
+      "caption": "Set whether or not search bar is displayed.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "Search from the address bar, with no separate search box.",
+          "value": "unified"
+        },
+        {
+          "caption": "Add a search box to the toolbar, next to the address bar.",
+          "value": "separate"
+        }
+      ]
+    },
+    "SearchEngines": {
+      "caption": "Configure search engine settings.",
+      "options": {
+        "Add": {
+          "type": "list"
+        },
+        "Default": {
+          "type": "string"
+        },
+        "DefaultPrivate": {
+          "type": "string"
+        },
+        "PreventInstalls": {
+          "type": "boolean"
+        },
+        "Remove": {
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "SearchSuggestEnabled": {
+      "caption": "Enable search suggestions.",
+      "type": "boolean"
+    },
+    "SecurityDevices": {
+      "caption": "Install PKCS #11 modules.",
+      "type": "object"
+    },
+    "ShowHomeButton": {
+      "caption": "Show the home button on the toolbar.",
+      "type": "boolean"
+    },
+    "SitePolicies": {
+      "caption": "Fine grained control over policies for specific sites.",
+      "type": "list"
+    },
+    "SkipTermsOfUse": {
+      "caption": "Configure display settings for the Firefox Terms of Use and Privacy Notice on startup. Reminder: Under the Enterprise Agreement and Data Processing Addendum, your organization is responsible for sharing any legally required notices with your Users and for their use of the Services.",
+      "type": "boolean"
+    },
+    "StartDownloadsInTempDirectory": {
+      "caption": "Force downloads to start off in a local, temporary location rather than the default download directory.",
+      "type": "boolean"
+    },
+    "SupportMenu": {
+      "caption": "Add a menuitem to the help menu for specifying support information.",
+      "options": {
+        "AccessKey": {
+          "type": "string"
+        },
+        "Title": {
+          "type": "string"
+        },
+        "URL": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TranslateEnabled": {
+      "caption": "Enable or disable webpage translation.",
+      "type": "boolean"
+    },
+    "UseSystemPrintDialog": {
+      "caption": "Use the system print dialog instead of the print preview window.",
+      "type": "boolean"
+    },
+    "UserMessaging": {
+      "caption": "Prevent Firefox from messaging the user in certain situations.",
+      "options": {
+        "ExtensionRecommendations": {
+          "type": "boolean"
+        },
+        "FeatureRecommendations": {
+          "type": "boolean"
+        },
+        "FirefoxLabs": {
+          "type": "boolean"
+        },
+        "Locked": {
+          "type": "boolean"
+        },
+        "MoreFromMozilla": {
+          "type": "boolean"
+        },
+        "SkipOnboarding": {
+          "type": "boolean"
+        },
+        "UrlbarInterventions": {
+          "type": "boolean"
+        },
+        "WhatsNew": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "VisualSearchEnabled": {
+      "caption": "Enable or disable visual search.",
+      "type": "boolean"
+    },
+    "WebsiteFilter": {
+      "caption": "Block websites from being visited.",
+      "options": {
+        "Block": {
+          "type": "strings"
+        },
+        "Exceptions": {
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "WindowsSSO": {
+      "caption": "Allow Windows single sign-on for Microsoft, work, and school accounts.",
+      "type": "boolean"
+    },
+    "XSLTEnabled": {
+      "caption": "Enable or disable support for the XSLTProcessor JavaScript API and the XSLT processing instruction.",
+      "type": "boolean"
+    }
+  }
+}
