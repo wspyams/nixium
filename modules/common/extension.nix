@@ -17,6 +17,12 @@ in
       default = false;
       description = "Whether to keep the extension's button in the toolbar.";
     };
+    crx = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      example = lib.literalExpression "./extension.crx";
+      description = "The signed package to install and stay at, instead of what `updateUrl` offers.";
+    };
     updateUrl = mkOption {
       type = types.str;
       default = "https://clients2.google.com/service/update2/crx";

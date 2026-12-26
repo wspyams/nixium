@@ -33,7 +33,7 @@ let
     '') (lib.attrValues (nixium.enabled browsers));
 in
 {
-  assertions = nixium.trackedAssertions cfg;
+  assertions = nixium.darwinAssertions cfg;
   environment.systemPackages = nixium.packages cfg;
   system.requiresPrimaryUser = lib.mkIf (nixium.enabled cfg != { }) [ "programs.nixium" ];
 

@@ -10,6 +10,7 @@ lib.mapAttrs' (
     {
       linuxOnly = false;
       userExtensions = true;
+      crx = true;
       flagsArgument = "commandLineArgs";
     }
     // import (./. + "/${file}")

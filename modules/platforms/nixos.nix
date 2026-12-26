@@ -15,6 +15,7 @@ let
   );
 in
 {
+  warnings = nixium.crxWarnings config.programs.nixium;
   environment.systemPackages = nixium.packages config.programs.nixium;
   environment.etc = lib.mapAttrs' (
     id: value:

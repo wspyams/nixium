@@ -76,6 +76,7 @@ let
 in
 {
   launcher = pkgs.callPackage ./launcher.nix { inherit (withoutFlakes) sources; };
+  extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
 
   modules =
     assert policies system == policies systemWithoutFlakes;

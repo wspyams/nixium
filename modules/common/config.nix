@@ -16,11 +16,42 @@ let
 
   extensionSettings =
     policies.ExtensionSettings or { }
-    // lib.mapAttrs (_: ext: {
-      installation_mode = ext.mode;
-      update_url = ext.updateUrl;
-      toolbar_pin = if ext.pinned then "force_pinned" else "default_unpinned";
-    }) config.extensions;
+    // lib.mapAttrs (
+      extension: ext:
+      {
+        installation_mode = ext.mode;
+        update_url = ext.updateUrl;
+        toolbar_pin = if ext.pinned then "force_pinned" else "default_unpinned";
+      }
+      // lib.optionalAttrs (ext.crx != null && browser.crx) {
+        update_url = "file://${pin extension ext.crx}/updates.xml";
+        # Without this, the package updates from the URL in its own manifest
+        override_update_url = true;
+      }
+    ) config.extensions;
+
+  pin =
+    extension: crx:
+    pkgs.runCommand "${extension}-pin"
+      {
+        nativeBuildInputs = [
+          pkgs.jq
+          pkgs.libarchive
+        ];
+      }
+      ''
+        mkdir "$out"
+        # A store path can have characters that mean something else in a URL
+        ln -s ${lib.escapeShellArg "${crx}"} "$out/extension.crx"
+        version=$(bsdtar -xOf "$out/extension.crx" manifest.json | jq -r .version)
+        cat > "$out/updates.xml" <<EOF
+        <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
+          <app appid="${extension}">
+            <updatecheck codebase="file://$out/extension.crx" version="$version"/>
+          </app>
+        </gupdate>
+        EOF
+      '';
 
   desired = (pkgs.formats.json { }).generate "nixium-${id}.json" (
     {

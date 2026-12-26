@@ -19,6 +19,6 @@ in
     lib.mapAttrs' (path: lib.nameValuePair "Library/Application Support/${path}") user.extensionFiles
   );
   xdg.config.files = lib.mkIf (!isDarwin) user.extensionFiles;
-  assertions = lib.mkIf isDarwin (nixium.trackedAssertions cfg);
+  assertions = lib.mkIf isDarwin (nixium.darwinAssertions cfg);
   inherit (user) warnings;
 }

@@ -29,6 +29,6 @@ in
       )
     ) (nixium.enabled cfg)
   );
-  assertions = lib.mkIf isDarwin (nixium.trackedAssertions cfg);
+  assertions = lib.mkIf isDarwin (nixium.darwinAssertions cfg);
   inherit (user) warnings;
 }
