@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "level": {
+      "caption": "Level.",
+      "type": "integer"
+    }
+  },
+  "version": "1"
+}

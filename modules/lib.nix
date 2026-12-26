@@ -111,7 +111,9 @@ in
 
   packages =
     cfg:
-    lib.filter (p: p != null) (lib.mapAttrsToList (_: browser: browser.finalPackage) (enabled cfg));
+    lib.filter (p: p != null) (
+      lib.mapAttrsToList (_: browser: browser.finalPackage) (enabled (lib.intersectAttrs browsers cfg))
+    );
 
   darwinAssertions =
     cfg:

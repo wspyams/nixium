@@ -1,0 +1,54 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "8e2ab7a53250b3543318fe5bf98c5017333296b5d24d6070add67142818d10fe",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5456990/ublock_origin-1.78.2.xpi"
+  },
+  "settings": {
+    "advancedSettings": {
+      "caption": "Advanced settings, each as `[ name value ]` with a string as value.",
+      "type": "list"
+    },
+    "disableDashboard": {
+      "caption": "Whether to keep people out of the dashboard.",
+      "type": "boolean"
+    },
+    "disabledPopupPanelParts": {
+      "caption": "Parts of the popup to remove, such as `\"globalStats\"`.",
+      "type": "strings"
+    },
+    "toAdd": {
+      "caption": "What is added at every start.",
+      "options": {
+        "trustedSiteDirectives": {
+          "caption": "Sites on which nothing is blocked.",
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "toOverwrite": {
+      "caption": "What replaces yours at every start.",
+      "options": {
+        "filterLists": {
+          "caption": "Filter lists by name or address, such as `\"easylist\"`. `\"user-filters\"` keeps your own filters on.",
+          "type": "strings"
+        },
+        "filters": {
+          "caption": "Your own filters, one in each string.",
+          "type": "strings"
+        },
+        "trustedSiteDirectives": {
+          "caption": "Sites on which nothing is blocked.",
+          "type": "strings"
+        }
+      },
+      "type": "object"
+    },
+    "userSettings": {
+      "caption": "Settings of the dashboard, each as `[ name value ]` with a string as value.",
+      "type": "list"
+    }
+  },
+  "version": "1.78.2"
+}

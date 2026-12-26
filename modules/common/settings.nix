@@ -42,9 +42,16 @@ let
 
   toOption =
     spec:
-    mkOption {
-      type = types.nullOr (toType spec);
-      default = null;
+    mkOption (
+      if spec.required or false then
+        { type = toType spec; }
+      else
+        {
+          type = types.nullOr (toType spec);
+          default = null;
+        }
+    )
+    // {
       description = lib.concatStringsSep "\n\n" (
         lib.optional (spec ? caption) spec.caption
         ++ lib.optional (spec ? default) "Default in the browser: `${builtins.toJSON spec.default}`"

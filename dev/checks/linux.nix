@@ -192,6 +192,7 @@ in
   storage = pkgs.callPackage ./storage.nix { };
   indexeddb = pkgs.callPackage ./indexeddb.nix { };
   localstorage = pkgs.callPackage ./localstorage.nix { };
+  extensions = pkgs.callPackage ./extensions.nix { inherit (withoutFlakes) sources; };
   firefox = pkgs.callPackage ./firefox.nix { inherit (withoutFlakes) sources; };
 
   modules =

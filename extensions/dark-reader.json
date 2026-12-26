@@ -1,0 +1,261 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "a0dc9c656e3de2bdc1a99353bf7c0c4108b4d1ad2bee63d82b3af801e8c24394",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5448875/darkreader-4.9.138.xpi"
+  },
+  "settings": {
+    "automation": {
+      "caption": "When to turn dark mode on and off by itself.",
+      "options": {
+        "behavior": {
+          "caption": "Whether to turn off, or to switch to the light scheme.",
+          "default": "OnOff",
+          "required": true,
+          "type": "string",
+          "values": [
+            {
+              "caption": "",
+              "value": "OnOff"
+            },
+            {
+              "caption": "",
+              "value": "Scheme"
+            }
+          ]
+        },
+        "enabled": {
+          "caption": "Whether `mode` has an effect.",
+          "required": true,
+          "type": "boolean"
+        },
+        "mode": {
+          "caption": "What decides: the hours in `time`, the system, or the sun at `location`.",
+          "required": true,
+          "type": "string",
+          "values": [
+            {
+              "caption": "",
+              "value": ""
+            },
+            {
+              "caption": "",
+              "value": "time"
+            },
+            {
+              "caption": "",
+              "value": "system"
+            },
+            {
+              "caption": "",
+              "value": "location"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "changeBrowserTheme": {
+      "caption": "Whether to also change the theme of the browser.",
+      "default": false,
+      "type": "boolean"
+    },
+    "customThemes": {
+      "caption": "Themes of single sites, each with `url`, a list, and a whole `theme`.",
+      "type": "list"
+    },
+    "detectDarkTheme": {
+      "caption": "Whether to leave sites alone that are already dark.",
+      "default": true,
+      "type": "boolean"
+    },
+    "enableContextMenus": {
+      "caption": "Whether to add entries to the context menu.",
+      "default": false,
+      "type": "boolean"
+    },
+    "enableForPDF": {
+      "caption": "Whether to darken PDF files.",
+      "default": true,
+      "type": "boolean"
+    },
+    "enableForProtectedPages": {
+      "caption": "Whether to run on pages that the browser protects.",
+      "default": false,
+      "type": "boolean"
+    },
+    "enabled": {
+      "caption": "Whether Dark Reader changes pages.",
+      "default": true,
+      "type": "boolean"
+    },
+    "fetchNews": {
+      "caption": "Whether to look for news of Dark Reader.",
+      "default": true,
+      "type": "boolean"
+    },
+    "location": {
+      "caption": "Where you are, for `automation.mode = \"location\"`.",
+      "options": {
+        "latitude": {
+          "default": null,
+          "required": true,
+          "type": "number"
+        },
+        "longitude": {
+          "default": null,
+          "required": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "presets": {
+      "caption": "Themes for lists of sites, each with `id`, `name`, `urls` and a whole `theme`.",
+      "default": [],
+      "type": "list"
+    },
+    "syncSitesFixes": {
+      "caption": "Whether to download new fixes for sites.",
+      "default": false,
+      "type": "boolean"
+    },
+    "theme": {
+      "caption": "How pages look.",
+      "options": {
+        "brightness": {
+          "caption": "Brightness in percent.",
+          "default": 100,
+          "type": "number"
+        },
+        "contrast": {
+          "caption": "Contrast in percent.",
+          "default": 100,
+          "type": "number"
+        },
+        "darkColorScheme": {
+          "default": "Default",
+          "type": "string"
+        },
+        "darkSchemeBackgroundColor": {
+          "default": "#181a1b",
+          "type": "string"
+        },
+        "darkSchemeTextColor": {
+          "default": "#e8e6e3",
+          "type": "string"
+        },
+        "engine": {
+          "caption": "How pages are changed. `dynamicTheme` looks best.",
+          "default": "dynamicTheme",
+          "type": "string",
+          "values": [
+            {
+              "caption": "",
+              "value": "cssFilter"
+            },
+            {
+              "caption": "",
+              "value": "svgFilter"
+            },
+            {
+              "caption": "",
+              "value": "staticTheme"
+            },
+            {
+              "caption": "",
+              "value": "dynamicTheme"
+            }
+          ]
+        },
+        "fontFamily": {
+          "caption": "The font, if `useFont` is on.",
+          "type": "string"
+        },
+        "grayscale": {
+          "caption": "Grayscale in percent.",
+          "default": 0,
+          "type": "number"
+        },
+        "lightColorScheme": {
+          "default": "Default",
+          "type": "string"
+        },
+        "lightSchemeBackgroundColor": {
+          "default": "#dcdad7",
+          "type": "string"
+        },
+        "lightSchemeTextColor": {
+          "default": "#181a1b",
+          "type": "string"
+        },
+        "mode": {
+          "default": 1,
+          "names": {
+            "dark": 1,
+            "light": 0
+          },
+          "type": "integer",
+          "values": [
+            {
+              "caption": "",
+              "value": 1
+            },
+            {
+              "caption": "",
+              "value": 0
+            }
+          ]
+        },
+        "scrollbarColor": {
+          "default": "",
+          "type": "string"
+        },
+        "selectionColor": {
+          "default": "auto",
+          "type": "string"
+        },
+        "sepia": {
+          "caption": "Sepia in percent.",
+          "default": 0,
+          "type": "number"
+        },
+        "styleSystemControls": {
+          "type": "boolean"
+        },
+        "stylesheet": {
+          "caption": "CSS to add, for `staticTheme`.",
+          "default": "",
+          "type": "string"
+        },
+        "textStroke": {
+          "caption": "How much bolder text is, from 0 to 1.",
+          "default": 0,
+          "type": "number"
+        },
+        "useFont": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "time": {
+      "caption": "The hours for `automation.mode = \"time\"`.",
+      "options": {
+        "activation": {
+          "caption": "When dark mode turns on, such as `\"18:00\"`.",
+          "default": "18:00",
+          "type": "string"
+        },
+        "deactivation": {
+          "caption": "When dark mode turns off, such as `\"9:00\"`.",
+          "default": "9:00",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "version": "4.9.138"
+}

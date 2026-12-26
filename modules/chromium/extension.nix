@@ -29,10 +29,5 @@ in
       default = updateUrl;
       description = "Where the extension is installed and updated from.";
     };
-    settings = mkOption {
-      type = types.attrsOf types.anything;
-      default = { };
-      description = "Managed storage: policies for the extension, if it supports them. Others need `storage`.";
-    };
   };
 }

@@ -1,6 +1,9 @@
 {
   browser,
+  catalog,
   defaultPackage,
+  extensionIndex,
+  indexedDB,
   lib,
   pkgs,
   specs,
@@ -16,8 +19,29 @@ let
     ;
 
   containers = import ./containers.nix { inherit lib specs; };
-  storage = lib.modules.importApply ../common/storage.nix {
-    note = "\nIn a profile that was copied without the times of its files, a secret stays.\n";
+  storage = [
+    (lib.modules.importApply ../common/storage.nix {
+      note = "\nIn a profile that was copied without the times of its files, a secret stays.\n";
+    })
+  ]
+  ++ lib.optional indexedDB ./storage/indexeddb.nix;
+
+  extensionOptions = import ../common/extensions.nix {
+    inherit
+      browser
+      catalog
+      extensionIndex
+      json
+      lib
+      ;
+    areas = [
+      "local"
+      "managed"
+      "sync"
+    ]
+    ++ lib.optional indexedDB "indexedDB";
+    extension = lib.modules.importApply ./extension.nix { inherit (browser) updateUrl; };
+    byId = storage;
   };
 
   preferenceOptions = {
@@ -43,14 +67,15 @@ let
     ]
     ++ containers.modules;
     options = preferenceOptions // {
-      extensions = mkOption {
-        type = types.attrsOf (types.submodule storage);
-        default = { };
-        description = ''
-          Storage of extensions in this profile, by ID. It goes before that of all profiles. An entry
-          does not install the extension, so this also works for those that the browser bundles.
-        '';
-      };
+      extensions = mkOption (
+        extensionOptions.profile
+        // {
+          description = ''
+            Storage of extensions in this profile, by name or ID. It goes before that of all profiles. An entry
+            does not install the extension, so this also works for those that the browser bundles.
+          '';
+        }
+      );
     };
     config._module.args = { inherit pkgs; };
   };
@@ -107,16 +132,12 @@ in
       for `chrome://flags`.
     '';
 
-    extensions = mkOption {
-      type = types.attrsOf (
-        types.submodule [
-          (lib.modules.importApply ./extension.nix { inherit (browser) updateUrl; })
-          storage
-        ]
-      );
-      default = { };
-      description = "Extensions to install in every profile, by ID.";
-    };
+    extensions = mkOption (
+      extensionOptions.all
+      // {
+        description = "Extensions to install in every profile, by name or ID.";
+      }
+    );
     extensionSettings = mkOption {
       type = types.attrsOf (types.attrsOf json.type);
       default = { };

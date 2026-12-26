@@ -1,0 +1,273 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "a75986b38f3872d237d88f49a12495226cdeccd1afe19211676d09857809ecbb",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5444121/keepassxc_browser-1.10.5.1.xpi"
+  },
+  "settings": {
+    "afterFillSorting": {
+      "caption": "Which entry comes first after one was filled in.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "sortByMatchingCredentials"
+        },
+        {
+          "caption": "",
+          "value": "sortByRelevantEntry"
+        }
+      ]
+    },
+    "afterFillSortingTotp": {
+      "caption": "The same for one-time codes.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "sortByMatchingCredentials"
+        },
+        {
+          "caption": "",
+          "value": "sortByRelevantEntry"
+        }
+      ]
+    },
+    "autoCompleteUsernames": {
+      "caption": "Whether username fields list the entries.",
+      "default": true,
+      "type": "boolean"
+    },
+    "autoFillAndSend": {
+      "caption": "Whether to answer login dialogs of the browser (HTTP Basic Auth).",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoFillRelevantCredential": {
+      "caption": "Whether to fill in the most relevant entry when the page loads.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoFillSingleEntry": {
+      "caption": "Whether to fill in the entry when there is only one.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoFillSingleTotp": {
+      "caption": "Whether to fill in the one-time code when there is only one.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoRetrieveCredentials": {
+      "caption": "Whether to ask KeePassXC as soon as the page loads.",
+      "default": true,
+      "type": "boolean"
+    },
+    "autoSubmit": {
+      "caption": "Whether to send the form after filling it in.",
+      "default": false,
+      "type": "boolean"
+    },
+    "bannerPosition": {
+      "caption": "Where to offer to save a new login.",
+      "names": {
+        "bottom": 0,
+        "top": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "checkUpdateKeePassXC": {
+      "caption": "How often to look for a new version of KeePassXC.",
+      "names": {
+        "month": 30,
+        "never": 0,
+        "three-days": 3,
+        "week": 7
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 30
+        },
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 7
+        }
+      ]
+    },
+    "clearCredentialsTimeout": {
+      "caption": "Seconds until a tab forgets the logins.",
+      "default": 10,
+      "type": "number"
+    },
+    "colorTheme": {
+      "default": "system",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "dark"
+        },
+        {
+          "caption": "",
+          "value": "light"
+        },
+        {
+          "caption": "",
+          "value": "system"
+        }
+      ]
+    },
+    "connectionMethod": {
+      "caption": "How to reach KeePassXC.",
+      "default": "nativemessaging",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "nativemessaging"
+        },
+        {
+          "caption": "",
+          "value": "websocket"
+        }
+      ]
+    },
+    "credentialSorting": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "sortByGroupAndTitle"
+        },
+        {
+          "caption": "",
+          "value": "sortByGroupAndUsername"
+        },
+        {
+          "caption": "",
+          "value": "sortByTitle"
+        },
+        {
+          "caption": "",
+          "value": "sortByUsername"
+        }
+      ]
+    },
+    "debugLogging": {
+      "default": false,
+      "type": "boolean"
+    },
+    "defaultGroup": {
+      "caption": "Group for new entries, `\"\"` for the one that KeePassXC uses.",
+      "default": "",
+      "type": "string"
+    },
+    "defaultGroupAlwaysAsk": {
+      "default": false,
+      "type": "boolean"
+    },
+    "defaultPasskeyGroup": {
+      "caption": "Group for new passkeys.",
+      "default": "",
+      "type": "string"
+    },
+    "downloadFaviconAfterSave": {
+      "caption": "Whether KeePassXC downloads the icon of the site for a new entry.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hideTOTPIconsWithoutCredentials": {
+      "default": true,
+      "type": "boolean"
+    },
+    "passkeys": {
+      "caption": "Whether to use KeePassXC for passkeys.",
+      "default": false,
+      "type": "boolean"
+    },
+    "passkeysFallback": {
+      "caption": "Whether the browser can answer when KeePassXC has no passkey.",
+      "default": true,
+      "type": "boolean"
+    },
+    "redirectAllowance": {
+      "caption": "Redirects after which a sent login is still offered for saving, 11 for any number.",
+      "default": 3,
+      "type": "number"
+    },
+    "saveDomainOnly": {
+      "caption": "Whether a new entry has the domain only, not the whole address.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showGroupNameInAutocomplete": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showLoginFormIcon": {
+      "caption": "Whether username fields have an icon.",
+      "default": true,
+      "type": "boolean"
+    },
+    "showLoginNotifications": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showNotifications": {
+      "default": true,
+      "type": "boolean"
+    },
+    "showOTPIcon": {
+      "caption": "Whether fields for one-time codes have an icon.",
+      "default": true,
+      "type": "boolean"
+    },
+    "useCompactMode": {
+      "default": false,
+      "type": "boolean"
+    },
+    "useMonochromeToolbarIcon": {
+      "default": false,
+      "type": "boolean"
+    },
+    "useObserver": {
+      "default": true,
+      "type": "boolean"
+    },
+    "usePasswordGeneratorIcons": {
+      "default": false,
+      "type": "boolean"
+    },
+    "usePredefinedSites": {
+      "caption": "Whether to use the rules for single sites that it comes with.",
+      "default": true,
+      "type": "boolean"
+    },
+    "webSocketPort": {
+      "caption": "Port of KeePassXC for `websocket`.",
+      "default": 7580,
+      "type": "number"
+    }
+  },
+  "version": "1.10.5.1"
+}

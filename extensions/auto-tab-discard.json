@@ -1,0 +1,119 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "cdd4d4467e7e091469f6edad0213461d90736f6e7fc8234666525cca763753c3",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5111461/auto_tab_discard-0.7.7.xpi"
+  },
+  "settings": {
+    "audio": {
+      "caption": "Whether to keep tabs that play audio.",
+      "type": "boolean"
+    },
+    "battery": {
+      "caption": "Whether to only unload tabs while the device runs on its battery.",
+      "type": "boolean"
+    },
+    "discard-protected-on-close": {
+      "type": "boolean"
+    },
+    "favicon": {
+      "caption": "Whether to mark the icons of unloaded tabs.",
+      "type": "boolean"
+    },
+    "form": {
+      "caption": "Whether to keep tabs with a form that was not sent.",
+      "type": "boolean"
+    },
+    "go-hidden": {
+      "type": "boolean"
+    },
+    "idle": {
+      "caption": "Whether to only unload tabs while the device is idle.",
+      "type": "boolean"
+    },
+    "idle-timeout": {
+      "caption": "Seconds until the device counts as idle.",
+      "type": "integer"
+    },
+    "link.context": {
+      "type": "boolean"
+    },
+    "max.single.discard": {
+      "type": "integer"
+    },
+    "memory-enabled": {
+      "caption": "Whether to keep tabs that use little memory, by `memory-value`.",
+      "type": "boolean"
+    },
+    "memory-value": {
+      "caption": "Megabytes of memory for `memory-enabled`.",
+      "type": "integer"
+    },
+    "mode": {
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "time-based"
+        },
+        {
+          "caption": "",
+          "value": "url-based"
+        }
+      ]
+    },
+    "notification.permission": {
+      "type": "boolean"
+    },
+    "number": {
+      "caption": "How many inactive tabs have to be open before any is unloaded.",
+      "type": "integer"
+    },
+    "online": {
+      "caption": "Whether to only unload tabs while the device is online.",
+      "type": "boolean"
+    },
+    "page.context": {
+      "type": "boolean"
+    },
+    "paused": {
+      "type": "boolean"
+    },
+    "period": {
+      "caption": "Seconds without use after which a tab is unloaded.",
+      "type": "integer"
+    },
+    "pinned": {
+      "caption": "Whether to keep pinned tabs.",
+      "type": "boolean"
+    },
+    "prepends": {
+      "caption": "Text before the title of unloaded tabs.",
+      "type": "string"
+    },
+    "simultaneous-jobs": {
+      "type": "integer"
+    },
+    "startup-pinned": {
+      "type": "boolean"
+    },
+    "startup-release-pinned": {
+      "type": "boolean"
+    },
+    "startup-unpinned": {
+      "type": "boolean"
+    },
+    "tab.context": {
+      "type": "boolean"
+    },
+    "whitelist": {
+      "caption": "Sites whose tabs are kept, such as `\"example.org\"`, or regular expressions that start with `re:`.",
+      "type": "strings"
+    },
+    "whitelist-url": {
+      "caption": "The only sites whose tabs are unloaded, for `mode = \"url-based\"`.",
+      "type": "strings"
+    }
+  },
+  "version": "0.7.7"
+}

@@ -1,0 +1,56 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "settings": {
+    "defaultFiltering": {
+      "caption": "How much to block on sites without a mode of their own.",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "none"
+        },
+        {
+          "caption": "",
+          "value": "basic"
+        },
+        {
+          "caption": "",
+          "value": "optimal"
+        },
+        {
+          "caption": "",
+          "value": "complete"
+        }
+      ]
+    },
+    "disableFirstRunPage": {
+      "caption": "Whether to skip the page that opens after the installation.",
+      "type": "boolean"
+    },
+    "disabledFeatures": {
+      "caption": "Parts of the interface to turn off, such as `\"dashboard\"`.",
+      "type": "strings"
+    },
+    "noFiltering": {
+      "caption": "Domains on which nothing is blocked.",
+      "type": "strings"
+    },
+    "popupBlockMode": {
+      "caption": "Whether to block pop-ups.",
+      "type": "boolean"
+    },
+    "rulesets": {
+      "caption": "Filter lists to change, by name: `+` in front turns one on, `-` turns it off and `-*` turns off\nall that are not on by default.\n",
+      "type": "strings"
+    },
+    "showBlockedCount": {
+      "caption": "Whether the toolbar button counts what was blocked.",
+      "type": "boolean"
+    },
+    "strictBlockMode": {
+      "caption": "Whether to also block whole pages.",
+      "type": "boolean"
+    }
+  },
+  "version": "2026.1223.54"
+}

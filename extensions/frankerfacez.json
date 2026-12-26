@@ -1,0 +1,70 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "e65fa18b9f5b30d105c5f649c3ba4a337deb0669dd45f99c8998e2878ca331eb",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4687253/frankerfacez-4.80.4.0.xpi"
+  },
+  "settings": {
+    "channel.auto-skip-trailer": {
+      "caption": "Whether to skip the trailer of a channel.",
+      "type": "boolean"
+    },
+    "channel.raids.no-autojoin": {
+      "caption": "Whether to stay when a channel starts a raid.",
+      "type": "boolean"
+    },
+    "chat.emotes.limit-size": {
+      "caption": "Whether very large emotes of Twitch are made smaller.",
+      "type": "boolean"
+    },
+    "chat.font-size": {
+      "caption": "Size of the text in chat in pixels.",
+      "type": "integer"
+    },
+    "chat.lines.alternate": {
+      "caption": "Whether every other line in chat has another background.",
+      "type": "boolean"
+    },
+    "chat.points.auto-rewards": {
+      "caption": "Whether to collect channel points by itself.",
+      "type": "boolean"
+    },
+    "chat.points.show-callouts": {
+      "caption": "Whether chat shows messages about channel points.",
+      "type": "boolean"
+    },
+    "chat.rich.enabled": {
+      "caption": "Whether chat shows a preview of linked clips and videos.",
+      "type": "boolean"
+    },
+    "chat.scrollback-length": {
+      "caption": "How many lines chat keeps.",
+      "type": "integer"
+    },
+    "directory.hide-promoted": {
+      "caption": "Whether to hide promoted streams.",
+      "type": "boolean"
+    },
+    "directory.hide-vodcasts": {
+      "caption": "Whether to hide reruns.",
+      "type": "boolean"
+    },
+    "layout.swap-sidebars": {
+      "caption": "Whether chat is on the left.",
+      "type": "boolean"
+    },
+    "layout.turbo-cta": {
+      "caption": "Whether to show the button for Twitch Turbo.",
+      "type": "boolean"
+    },
+    "player.compressor.default": {
+      "caption": "Whether the audio compressor is on at first.",
+      "type": "boolean"
+    },
+    "player.mute-click": {
+      "caption": "Whether a middle click mutes the player.",
+      "type": "boolean"
+    }
+  },
+  "version": "4.80.4.0"
+}

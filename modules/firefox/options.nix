@@ -1,7 +1,9 @@
 {
   browser,
+  catalog,
   config,
   defaultPackage,
+  extensionIndex,
   id,
   lib,
   pkgs,
@@ -54,6 +56,23 @@ let
     '';
   };
 
+  extensionOptions = import ../common/extensions.nix {
+    inherit
+      browser
+      catalog
+      extensionIndex
+      json
+      lib
+      ;
+    areas = [
+      "local"
+      "managed"
+      "sync"
+    ];
+    extension = ./extension.nix;
+    byId = [ storage ];
+  };
+
   preferenceOptions = {
     preferences = mkSettings specs.preferences ''
       Settings of a profile. They can be changed in the browser, until it starts again. A policy that
@@ -90,14 +109,15 @@ let
       })
     ];
     options = preferenceOptions // {
-      extensions = mkOption {
-        type = types.attrsOf (types.submodule storage);
-        default = { };
-        description = ''
-          Storage of extensions in this profile, by ID. It goes before that of all profiles. An entry
-          does not install the extension.
-        '';
-      };
+      extensions = mkOption (
+        extensionOptions.profile
+        // {
+          description = ''
+            Storage of extensions in this profile, by name or ID. It goes before that of all profiles. An entry
+            does not install the extension.
+          '';
+        }
+      );
     };
     config._module.args = { inherit pkgs; };
   };
@@ -151,16 +171,12 @@ in
       '';
     };
 
-    extensions = mkOption {
-      type = types.attrsOf (
-        types.submodule [
-          ./extension.nix
-          storage
-        ]
-      );
-      default = { };
-      description = "Extensions to install in every profile, by ID.";
-    };
+    extensions = mkOption (
+      extensionOptions.all
+      // {
+        description = "Extensions to install in every profile, by name or ID.";
+      }
+    );
 
     presetPolicies = mkOption {
       type = types.submodule { freeformType = json.type; };

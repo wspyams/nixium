@@ -35,10 +35,5 @@ in
       default = null;
       description = "Where the extension is installed and updated from, instead of addons.mozilla.org.";
     };
-    settings = mkOption {
-      type = types.attrsOf types.anything;
-      default = { };
-      description = "Managed storage, for extensions that support it. Others need `storage`.";
-    };
   };
 }

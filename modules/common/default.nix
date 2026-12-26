@@ -1,5 +1,11 @@
 sources:
-{ lib, pkgs, ... }:
+{
+  catalog,
+  extensionIndex,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 
@@ -19,6 +25,8 @@ let
     };
 in
 {
+  imports = [ ./catalog.nix ];
+
   options.programs.nixium = lib.mapAttrs (
     id: browser:
     let
@@ -33,10 +41,14 @@ in
         _module.args = {
           inherit
             browser
+            catalog
+            extensionIndex
             id
             pkgs
             specs
             ;
+          # Only the unsafe modules have this storage
+          indexedDB = lib.mkDefault false;
           defaultPackage =
             if browser.linuxOnly && !isLinux then null else browser.package { inherit pkgs sources; };
         };

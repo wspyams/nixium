@@ -1,0 +1,132 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "131e2a67580e7ae9125ab19781159e61409fac47b441fc2782aab76396ead196",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/4717567/vimium_ff-2.4.2.xpi"
+  },
+  "settings": {
+    "exclusionRules": {
+      "caption": "Sites with other keys. For example `{ pattern = \"https?://example.org/*\"; passKeys = \"jk\"; }`\nleaves `j` and `k` to the site, and `passKeys = \"\"` turns Vimium off there.\n",
+      "default": [
+        {
+          "passKeys": "",
+          "pattern": "https?://mail.google.com/*"
+        }
+      ],
+      "type": "list"
+    },
+    "filterLinkHints": {
+      "caption": "Whether to find links by their text.",
+      "default": false,
+      "type": "boolean"
+    },
+    "grabBackFocus": {
+      "caption": "Whether to stop pages from focusing a field when they load.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hideHud": {
+      "caption": "Whether to hide the messages at the bottom of the page.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hideUpdateNotifications": {
+      "default": false,
+      "type": "boolean"
+    },
+    "ignoreKeyboardLayout": {
+      "caption": "Whether keys work the same in every keyboard layout.",
+      "default": false,
+      "type": "boolean"
+    },
+    "keyMappings": {
+      "caption": "Your own shortcuts, one in each line, such as `map j scrollDown`.",
+      "default": "# Insert your preferred key mappings here.",
+      "type": "string"
+    },
+    "linkHintCharacters": {
+      "caption": "The letters that links get.",
+      "default": "sadfjklewcmpgh",
+      "type": "string"
+    },
+    "linkHintNumbers": {
+      "caption": "The digits that links get with `filterLinkHints`.",
+      "default": "0123456789",
+      "type": "string"
+    },
+    "newTabCustomUrl": {
+      "caption": "Address for `newTabDestination = \"customUrl\"`.",
+      "default": "",
+      "type": "string"
+    },
+    "newTabDestination": {
+      "caption": "What a new tab opens.",
+      "default": "vimiumNewTabPage",
+      "type": "string",
+      "values": [
+        {
+          "caption": "",
+          "value": "browserNewTabPage"
+        },
+        {
+          "caption": "",
+          "value": "customUrl"
+        },
+        {
+          "caption": "",
+          "value": "vimiumNewTabPage"
+        }
+      ]
+    },
+    "nextPatterns": {
+      "caption": "Texts of links to the next page, with commas between them.",
+      "default": "next,more,newer,>,›,→,»,≫,>>",
+      "type": "string"
+    },
+    "openVomnibarOnNewTabPage": {
+      "caption": "Whether the new tab page of Vimium starts with the search bar open.",
+      "default": true,
+      "type": "boolean"
+    },
+    "previousPatterns": {
+      "caption": "Texts of links to the previous page, with commas between them.",
+      "default": "prev,previous,back,older,<,‹,←,«,≪,<<",
+      "type": "string"
+    },
+    "regexFindMode": {
+      "caption": "Whether to search with regular expressions.",
+      "default": false,
+      "type": "boolean"
+    },
+    "scrollStepSize": {
+      "caption": "Pixels that `j` and `k` scroll.",
+      "default": 60,
+      "type": "number"
+    },
+    "searchEngines": {
+      "caption": "Search engines, one in each line, such as `w: https://www.wikipedia.org/w/index.php?search=%s Wikipedia`.",
+      "default": "w: https://www.wikipedia.org/w/index.php?title=Special:Search&search=%s Wikipedia\n\n# More examples.\n#\n# (Vimium supports search completion Wikipedia, as\n# above, and for these.)\n#\n# g: https://www.google.com/search?q=%s Google\n# l: https://www.google.com/search?q=%s&btnI I'm feeling lucky...\n# y: https://www.youtube.com/results?search_query=%s Youtube\n# gm: https://www.google.com/maps?q=%s Google maps\n# b: https://www.bing.com/search?q=%s Bing\n# d: https://duckduckgo.com/?q=%s DuckDuckGo\n# az: https://www.amazon.com/s/?field-keywords=%s\n# qw: https://www.qwant.com/?q=%s Qwant",
+      "type": "string"
+    },
+    "searchUrl": {
+      "caption": "Address of the default search engine.",
+      "default": "https://www.google.com/search?q=",
+      "type": "string"
+    },
+    "smoothScroll": {
+      "default": true,
+      "type": "boolean"
+    },
+    "userDefinedLinkHintCss": {
+      "caption": "CSS of the labels on links.",
+      "default": "div > .vimiumHintMarker {\n/* linkhint boxes */\nbackground: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF785),\n  color-stop(100%,#FFC542));\nborder: 1px solid #E3BE23;\n}\n\ndiv > .vimiumHintMarker span {\n/* linkhint text */\ncolor: black;\nfont-weight: bold;\nfont-size: 12px;\n}\n\ndiv > .vimiumHintMarker > .matchingCharacter {\n}",
+      "type": "string"
+    },
+    "waitForEnterForFilteredHints": {
+      "caption": "Whether to wait for Enter when only one link is left.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "2.4.2"
+}
