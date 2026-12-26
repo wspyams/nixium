@@ -24,6 +24,26 @@ Do not edit `data/` by hand. It is generated, on `x86_64-linux` only:
 nix run .#generate
 ```
 
+## Extensions
+
+An extension that is missing gets a name with one command. `<name>` is the last part of its address at addons.mozilla.org:
+
+```sh
+nix run ./dev#catalog -- add <name>
+```
+
+This adds a line to [`data/extensions.json`](data/extensions.json). If the name is a common word that others could mean too, change it to a longer one, such as `timer-by-karl`. If it has no `chromium`, add the ID of the Chrome Web Store when the website or repository of the extension links to it, and say in the pull request where. An ID decides what runs in a browser: names and IDs that are already there only change with the label `extension-ids`, which a maintainer sets after a look at both, and again after every push.
+
+To also give an extension settings, write a file for it in [`extensions`](extensions). [`definition.nix`](modules/common/definition.nix) explains what it can have.
+
+1. Run `nix run .#extension -- <name>` in `extensions`, with its name at addons.mozilla.org or its GitHub repository. Keep the IDs of its line in `data/extensions.json`, and remove that line.
+2. Look into its source for where the settings are and what fills in those that are missing. List what is a counter or a state in `omit`.
+3. Describe the settings that need it in `descriptions`, in your own words. Do not copy text from the extension, and never offer a password or token.
+4. Run the command again with your file, and add the `.json` file it writes.
+5. Run `git add` for both files, and then `nix build ./dev#extension-<name> --print-build-logs`. It gives every setting another value in Firefox, and fails if the extension resets one, never reads it or reports an error. List those in `omit`. If a setting needs a certain value, add it to [`settings.nix`](dev/extensions/settings.nix).
+
+`nix build ./dev#extensions --keep-going` tries all of them.
+
 ## Commits and pull requests
 
 - Keep each commit to one purpose, with a short message that starts with the part it changes, such as `modules: support nix-darwin`.
