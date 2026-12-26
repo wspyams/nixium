@@ -33,6 +33,7 @@ let
               ai.enable = false;
               telemetry = false;
               homeButton = true;
+              css.interface = "/* text */";
               search = {
                 engines.nix = {
                   name = "NixOS";
@@ -69,6 +70,7 @@ let
               websites."https://example.org".localStorage.a = 1;
               profileSettings.work = {
                 websites."https://example.org".localStorage.b.c = "d";
+                css.websites = writeText "websites.css" "";
                 bookmarksBar.show = false;
                 startup = "home";
                 preferences."browser.ai.control.smartWindow" = "enabled";
@@ -188,6 +190,7 @@ testers.testEqualContents {
           "browser.translations.automaticallyPopup" = true;
           "browser.urlbar.suggest.quicksuggest.all" = false;
           "datareporting.healthreport.uploadEnabled" = true;
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         }
       };"
       "const profiles = ${
@@ -196,9 +199,20 @@ testers.testEqualContents {
             "browser.ai.control.smartWindow" = "enabled";
             "browser.startup.page" = 1;
             "browser.toolbars.bookmarks.visibility" = "newtab";
+            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           };
         }
       };"
+      "const declared = JSON.parse(${
+        builtins.toJSON (
+          builtins.toJSON rec {
+            shared.interface = writeText "nixium.css" "/* text */";
+            profiles.work = shared // {
+              websites = writeText "websites.css" "";
+            };
+          }
+        )
+      });"
       "const declared = JSON.parse(${
         builtins.toJSON (
           builtins.toJSON {

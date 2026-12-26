@@ -57,7 +57,13 @@ let
     config.extraPolicies
   ];
 
-  preferencesOf = settings: declared settings.preferences // settings.extraPreferences;
+  preferencesOf =
+    settings:
+    lib.optionalAttrs (declared settings.css != { }) {
+      "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+    }
+    // declared settings.preferences
+    // settings.extraPreferences;
   preferences = preferencesOf config;
 
   # Firefox sets these for some countries after it has read the preferences, and before the policy
@@ -70,6 +76,18 @@ let
         WebSuggestions = "browser.urlbar.suggest.quicksuggest.all";
       };
   profiles = lib.mapAttrs (_: preferencesOf) config.profileSettings;
+
+  scripted =
+    settingsOf:
+    let
+      shared = settingsOf config;
+      profiles = lib.mapAttrs (_: profile: shared // settingsOf profile) config.profileSettings;
+    in
+    if lib.any (settings: settings != { }) ([ shared ] ++ lib.attrValues profiles) then
+      { inherit shared profiles; }
+    else
+      null;
+  css = scripted (settings: lib.mapAttrs (_: style: "${style}") (declared settings.css));
 
   storageOf = lib.mapAttrs (_: ext: declared ext.storage);
   storage = rec {
@@ -190,6 +208,7 @@ in
             ${lib.readFile ../scripts/firefox-preferences.js}}
           '')
         ]
+        ++ lib.optional (css != null) (script "nixium-css.js" css [ ../scripts/firefox-css.js ])
         ++ lib.optional hasStorage (
           script "nixium-storage.js" storage [
             ../scripts/firefox-merge.js
@@ -213,9 +232,8 @@ in
         ''
       ) old.extraPoliciesFiles;
     }
-    // lib.optionalAttrs (profiles != { } || hasStorage || hasWebsites) {
-      # The sandbox of these files hides which profile is running, and the storage of extensions
-      # and websites
+    // lib.optionalAttrs (profiles != { } || css != null || hasStorage || hasWebsites) {
+      # The sandbox of these files hides which profile is running, and all other code of the browser
       extraAutoConfig = old.extraAutoConfig or "" + ''
         pref("general.config.sandbox_enabled", false);
       '';

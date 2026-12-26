@@ -4,6 +4,7 @@
   imports = [
     ./options.nix
     ./config.nix
+    ./css.nix
     ./search.nix
     (lib.modules.importApply ../common/bookmarks.nix { inherit specs; })
     (lib.modules.importApply ../common/presets.nix {

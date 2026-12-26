@@ -78,6 +78,7 @@ let
   profile = {
     imports = [
       websites
+      ./css.nix
       (lib.modules.importApply ./shortcuts.nix {
         inherit id;
         specs = {
