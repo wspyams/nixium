@@ -6,7 +6,9 @@ let
     digit: lib.elemAt (lib.stringToCharacters "abcdefghijklmnop") (lib.fromHexString digit)
   ) (lib.substring 0 32 (builtins.hashString "sha256" "nixium"));
   extension = pkgs.linkFarm "extension" {
-    "storage.js" = ./storage.js;
+    "storage.js" = pkgs.runCommandLocal "storage.js" { nativeBuildInputs = [ pkgs.esbuild ]; } ''
+      esbuild ${./storage.ts} --bundle --outfile="$out"
+    '';
     "manifest.json" = pkgs.writeText "manifest.json" (
       builtins.toJSON {
         manifest_version = 3;

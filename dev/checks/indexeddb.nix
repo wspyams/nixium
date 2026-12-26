@@ -11,7 +11,7 @@ let
   json = formats.json { };
   tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { name = "indexeddb"; });
 
-  # Made by Chromium 159 with `create` of ../browsers/storage.js, all in hexadecimal
+  # Made by Chromium 159 with `create` of ../browsers/storage.ts, all in hexadecimal
   database = lib.importJSON ./indexeddb.json;
 
   counted = declared: { test.counted = declared; };

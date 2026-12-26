@@ -8,5 +8,5 @@
     "moduleDetection": "force",
     "types": ["node"]
   },
-  "include": ["*.ts", "../../modules/firefox/scripts/*.ts"]
+  "include": ["*.ts", "../browsers/*.ts", "../../modules/firefox/scripts/*.ts"]
 }

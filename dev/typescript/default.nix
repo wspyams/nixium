@@ -20,6 +20,7 @@ stdenv.mkDerivation {
     root = ../..;
     fileset = lib.fileset.unions [
       ../../modules/firefox/scripts
+      ../browsers/storage.ts
       ./localstorage.test.ts
       ./merge.test.ts
       ./package.json
