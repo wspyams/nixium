@@ -2,7 +2,12 @@
   specs,
   containers ? { },
 }:
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib) mkOption types;
 
@@ -80,40 +85,6 @@ let
       };
     };
 
-  mod =
-    { name, ... }:
-    {
-      options = {
-        name = mkOption {
-          type = types.str;
-          default = name;
-          defaultText = lib.literalMD "the name of the attribute";
-          description = ''
-            The name to show. A style sheet can depend on it, if the mod has preferences with a list of
-            choices.
-          '';
-        };
-        src = mkOption {
-          type = types.path;
-          example = lib.literalExpression "./my-mod";
-          description = ''
-            Directory with the `chrome.css` of the mod, and its `preferences.json` if it has one, as in
-            the store of Zen. Other files are not used.
-          '';
-        };
-        preferences = mkOption {
-          type = types.attrsOf (
-            types.oneOf [
-              types.bool
-              types.str
-            ]
-          );
-          default = { };
-          description = "Preferences of the mod, by the `property` in its `preferences.json`.";
-        };
-      };
-    };
-
   shortcut = {
     options = {
       key = mkOption {
@@ -161,18 +132,7 @@ in
       + access;
     };
 
-    mods = mkOption {
-      type = types.nullOr (types.attrsOf (types.submodule mod));
-      default = null;
-      description = ''
-        Mods, which change the interface with CSS. They stay as they are in the Nix store: Zen does not
-        update them. Such CSS runs in the browser's own interface, so look at what you add.
-
-        Those that you installed in the browser stay. One that you remove here is uninstalled, `{ }`
-        does that for the last one.
-      ''
-      + access;
-    };
+    mods = import ./mods.nix { inherit lib pkgs; };
 
     keyboardShortcuts = mkOption {
       type = types.nullOr (

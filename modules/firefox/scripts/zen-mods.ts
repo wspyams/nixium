@@ -16,10 +16,11 @@ const copy = (source: nsIFile, target: nsIFile) => {
 // Zen writes these to the profile where they are missing
 const setDefaults = (preferences: unknown) => {
   if (!Array.isArray(preferences)) throw new Error("preferences.json is not a list");
-  for (const { property, defaultValue } of preferences) {
-    const isSet = Services.prefs.getPrefType(property) !== Services.prefs.PREF_INVALID;
-    if (defaultValue === undefined || isSet) continue;
-    defaultPref(property, typeof defaultValue === "boolean" ? defaultValue : `${defaultValue}`);
+  for (const { type, property, defaultValue, disabledOn } of preferences) {
+    if (defaultValue === undefined || disabledOn?.includes("linux")) continue;
+    if (Services.prefs.getPrefType(property) !== Services.prefs.PREF_INVALID) continue;
+    // Zen takes every text for on, also "false"
+    defaultPref(property, type === "checkbox" ? Boolean(defaultValue) : `${defaultValue}`);
   }
 };
 

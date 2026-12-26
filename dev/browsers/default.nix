@@ -146,9 +146,21 @@ let
         tabs = { };
         closed = { };
       };
-      mods.test = {
-        src = mod "var(--test-width) solid";
-        preferences."test.width" = "7px";
+      mods = {
+        test = {
+          src = mod "var(--test-width) solid";
+          preferences."test.width" = "7px";
+        };
+        # From the store: without preferences, with some that have their default, and with one that is set
+        bleeding-corners-fix.enable = true;
+        customize-font-size.enable = true;
+        custom-uifont = {
+          enable = true;
+          preferences = {
+            "theme.custom_uifont.default" = "Custom";
+            "theme.custom_uifont.custom" = "made-up";
+          };
+        };
       };
       keyboardShortcuts = {
         zen-compact-mode-toggle = {
@@ -169,7 +181,10 @@ let
           icon = "🏠";
         };
       };
-      mods.test.src = mod "var(--test-width) solid"; # with the default of its preference
+      mods = {
+        test.src = mod "var(--test-width) solid"; # with the default of its preference
+        bleeding-corners-fix.enable = false;
+      };
       keyboardShortcuts.zen-compact-mode-toggle.key = "VK_F8";
     }
     {

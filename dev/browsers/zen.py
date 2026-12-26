@@ -79,6 +79,18 @@ def outline(call):
     return run(call, f"return window.getComputedStyle({bar}).outlineWidth")
 
 
+def store_mods(call):
+    script = """
+      const styleOf = (id) => window.getComputedStyle(document.getElementById(id));
+      const { fontSize } = styleOf("tabbrowser-tabs");
+      return [
+        window.getComputedStyle(gBrowser.selectedBrowser).clipPath !== "none",
+        styleOf("nav-bar").fontFamily === "made-up",
+        parseFloat(fontSize) / parseFloat(styleOf("nav-bar").fontSize),
+      ];
+    """
+    return run(call, script)
+
 def check_errors(call):
     script = """
       return Services.console.getMessageArray()
@@ -86,7 +98,6 @@ def check_errors(call):
         .filter((message) => message.includes("nixium: "));
     """
     compare("errors", run(call, script), [])
-
 
 profile.mkdir()
 (profile / "user.js").write_text(
@@ -161,6 +172,7 @@ with browser(first, profile, NO_PAGES) as call:
     compare("again", spaces(call), expected)
     compare("same IDs", [space(call, "Work"), space(call, "tabs")], [work, tabs])
     compare("mod again", outline(call), "7px")
+    compare("mods of the store", store_mods(call), [True, True, 1.3])
 
 with browser(changed, profile, NO_PAGES) as call:
     wait_for_keys(call, [None, None, "VK_F8"])
@@ -177,6 +189,7 @@ with browser(changed, profile, NO_PAGES) as call:
     compare("same ID", space(call, "Job")["uuid"], work["uuid"])
     compare("no color", space(call, "Job")["theme"]["gradientColors"], [])
     compare("mod with its default", outline(call), "6px")
+    compare("no mods of the store", store_mods(call), [False, False, 1])
 
 with browser(removed, profile, NO_PAGES) as call:
     wait_for_keys(call, ["accel", "J", None])

@@ -63,7 +63,9 @@ let
       "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
     }
     // declared settings.preferences
-    // lib.concatMapAttrs (_: mod: mod.preferences) (zenOf settings).mods or { }
+    // lib.concatMapAttrs (_: mod: declared mod.preferences) (
+      lib.filterAttrs (_: mod: mod.enable != false) (zenOf settings).mods or { }
+    )
     // settings.extraPreferences;
   preferences = preferencesOf config;
 
@@ -115,21 +117,27 @@ let
           name: values:
           {
             keyboardShortcuts = declared values;
-            mods = lib.mapAttrs (_: mod: {
-              inherit (mod) name;
-              src = "${mod.src}";
-            }) values;
+            mods = lib.mapAttrs (
+              _: mod:
+              if mod.enable then
+                {
+                  inherit (mod) name;
+                  src = "${mod.src}";
+                }
+              else
+                null
+            ) (lib.filterAttrs (_: mod: mod.enable != null) values);
             workspaces = lib.mapAttrs (key: workspace: declared workspace // { id = idOf key; }) values;
           }
           .${name}
         ) (zenOf settings);
-      shared = settingsOf config;
+      all = settingsOf config;
+      shared = lib.mapAttrs (_: declared) all;
       profiles = lib.mapAttrs (
         _: profile:
-        let
-          own = settingsOf profile;
-        in
-        shared // lib.mapAttrs (name: values: shared.${name} or { } // values) own
+        lib.mapAttrs (_: declared) (
+          all // lib.mapAttrs (name: values: all.${name} or { } // values) (settingsOf profile)
+        )
       ) config.profileSettings;
     in
     if lib.any (settings: settings != { }) ([ shared ] ++ lib.attrValues profiles) then

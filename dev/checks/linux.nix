@@ -26,20 +26,38 @@ let
     import ../../browsers { inherit lib; }
   );
   # Whether a browser takes these settings. Without a system around it, which takes longer
-  accepts =
+  accepts = acceptsWith {
+    inherit pkgs;
+    source = ../..;
+  };
+  acceptsWith =
+    { pkgs, source }:
     id: settings:
     let
       browser =
         (lib.evalModules {
           specialArgs = { inherit pkgs; };
           modules = [
-            (import ../../modules/common withoutFlakes.sources)
+            (import (source + "/modules/common") withoutFlakes.sources)
             { programs.nixium.${id} = settings; }
           ];
         }).config.programs.nixium.${id};
     in
     (builtins.tryEval (lib.deepSeq browser.allPolicies browser.finalPackage.drvPath)).success;
   fails = id: settings: !accepts id settings;
+  # Without what is in the store of Zen
+  acceptsWithoutStore = acceptsWith {
+    inherit pkgs;
+    source = builtins.path {
+      name = "without-mods";
+      path = ../..;
+      filter = path: _: baseNameOf path != "mods.json";
+    };
+  };
+  acceptsWithoutUnfree = acceptsWith {
+    pkgs = import inputs.nixpkgs { inherit (pkgs.stdenv.hostPlatform) system; };
+    source = ../..;
+  };
   # With an ID that exists, so that nothing else is wrong
   chromiumStorage = local: {
     extensions.oboonakemofpalcgghocfoadofidjkkk.storage = { inherit local; };
@@ -315,6 +333,19 @@ in
       profileSettings.work.workspaces.work.container = "container";
     };
     assert fails "zen" { workspaces.work.container = "missing"; };
+    assert accepts "zen" {
+      mods.remove-tab-x = {
+        enable = true;
+        preferences."mod.remove-tab-x.scope" = "pinned";
+      };
+      profileSettings.work.mods.remove-tab-x.enable = false;
+    };
+    assert fails "zen" { mods.remove-tab-y.enable = true; };
+    assert fails "zen" { mods.remove-tab-x.preferences.missing = true; };
+    assert fails "zen" { mods.remove-tab-x.preferences."mod.remove-tab-x.scope" = "missing"; };
+    assert acceptsWithoutStore "zen" { workspaces.work = { }; };
+    assert acceptsWithoutUnfree "zen" { mods.own.src = ../..; };
+    assert !acceptsWithoutUnfree "zen" { mods.remove-tab-x.enable = true; };
     assert fails "zen" { keyboardShortcuts.missing.key = "a"; };
     assert fails "zen" { keyboardShortcuts.key_find.key = "F2"; };
     assert accepts "zen" { keyboardShortcuts.key_find.key = "ü"; };
