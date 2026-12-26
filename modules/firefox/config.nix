@@ -160,6 +160,22 @@ in
             else
               toolbar;
         }
+        # The policies set these once, unless what they noted then is gone
+        // lib.optionalAttrs (config.search.default != null) {
+          "browser.policies.runOncePerModification.setDefaultSearchEngine" = "";
+        }
+        // lib.optionalAttrs (config.search.privateDefault != null) (
+          {
+            "browser.policies.runOncePerModification.setDefaultPrivateSearchEngine" = "";
+          }
+          # Without these, the policy sets the default of normal windows. ESR has the last two
+          // lib.genAttrs [
+            "browser.search.separatePrivateDefault.enabled"
+            "browser.search.separatePrivateDefault.featureGate"
+            "browser.search.separatePrivateDefault"
+            "browser.search.separatePrivateDefault.ui.enabled"
+          ] (_: true)
+        )
         // preferences;
     in
     {

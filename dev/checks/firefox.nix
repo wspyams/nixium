@@ -33,6 +33,15 @@ let
               ai.enable = false;
               telemetry = false;
               homeButton = true;
+              search = {
+                engines.nix = {
+                  name = "NixOS";
+                  url = "https://example.org/?q={searchTerms}";
+                };
+                default = "nix";
+                privateDefault = "DuckDuckGo";
+                hidden = [ "Bing" ];
+              };
               startup = "last-session";
               translate = true;
               preferences = {
@@ -149,6 +158,18 @@ testers.testEqualContents {
           Chatbot = true;
           TabGroups = false;
         };
+        SearchEngines = {
+          Add = [
+            {
+              Alias = "nix";
+              Name = "NixOS";
+              URLTemplate = "https://example.org/?q={searchTerms}";
+            }
+          ];
+          Default = "NixOS";
+          DefaultPrivate = "DuckDuckGo";
+          Remove = [ "Bing" ];
+        };
         ShowHomeButton = true;
       };
     }
@@ -156,6 +177,12 @@ testers.testEqualContents {
       "const shared = ${
         builtins.toJSON {
           "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
+          "browser.policies.runOncePerModification.setDefaultPrivateSearchEngine" = "";
+          "browser.policies.runOncePerModification.setDefaultSearchEngine" = "";
+          "browser.search.separatePrivateDefault" = true;
+          "browser.search.separatePrivateDefault.enabled" = true;
+          "browser.search.separatePrivateDefault.featureGate" = true;
+          "browser.search.separatePrivateDefault.ui.enabled" = true;
           "browser.startup.page" = 3;
           "browser.toolbars.bookmarks.visibility" = "always";
           "browser.translations.automaticallyPopup" = true;

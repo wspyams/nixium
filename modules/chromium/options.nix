@@ -122,5 +122,11 @@ in
     managedStorage = mkInternal (types.attrsOf json.type);
     trackedPreferences = mkInternal (types.listOf types.str);
     apply = mkInternal types.package;
+    resetsSearch = mkOption {
+      type = types.bool;
+      default = false;
+      internal = true;
+      description = "Whether the machine recommends a default search engine to this browser.";
+    };
   };
 }

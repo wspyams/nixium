@@ -32,16 +32,28 @@ let
       ) (enabled (lib.intersectAttrs (engine "firefox") cfg))
     );
 
-  # Later policies go before earlier ones, but bookmarks add up
+  vivaldiWarnings =
+    cfg:
+    lib.optional (cfg.vivaldi.enable && cfg.vivaldi.allPolicies ? SiteSearchSettings) ''
+      programs.nixium.vivaldi: Vivaldi 8.3 crashes at the start with the policy `SiteSearchSettings`.
+    '';
+
+  # Later policies go before earlier ones, but the entries of these lists add up
   mergePolicies =
     a: b:
-    lib.recursiveUpdate a b
-    // lib.mapAttrs (name: bookmarks: lib.unique (a.${name} ++ bookmarks)) (
-      lib.intersectAttrs {
-        ManagedBookmarks = null;
-        ManagedFavorites = null;
-      } (lib.intersectAttrs a b)
-    );
+    let
+      shortcuts = map (engine: engine.shortcut or null) b.SiteSearchSettings;
+      # The browser ignores all engines with the same shortcut
+      others = lib.filter (engine: !lib.elem (engine.shortcut or null) shortcuts) a.SiteSearchSettings;
+      merged = {
+        ManagedBookmarks = lib.unique (a.ManagedBookmarks ++ b.ManagedBookmarks);
+        ManagedFavorites = lib.unique (a.ManagedFavorites ++ b.ManagedFavorites);
+        SiteSearchSettings = others ++ b.SiteSearchSettings;
+      };
+      withoutDefault = lib.filterAttrs (name: _: !lib.hasPrefix "DefaultSearchProvider" name) a;
+    in
+    lib.recursiveUpdate (if b ? DefaultSearchProviderSearchURL then withoutDefault else a) b
+    // lib.intersectAttrs (lib.intersectAttrs a b) merged;
 
   userConfigs =
     config:
@@ -49,19 +61,6 @@ let
       lib.attrValues (config.home-manager.users or { })
       ++ lib.filter (user: user.enable) (lib.attrValues (config.hjem.users or { }))
     );
-in
-{
-  inherit
-    browsers
-    chromium
-    crxWarnings
-    enabled
-    policyFileWarnings
-    ;
-
-  packages =
-    cfg:
-    lib.filter (p: p != null) (lib.mapAttrsToList (_: browser: browser.finalPackage) (enabled cfg));
 
   machine =
     config: get:
@@ -75,6 +74,44 @@ in
         )
       ) (engine "chromium")
     );
+
+  # Browsers with the same directory read the policies of each other
+  readsFrom =
+    policies: id:
+    lib.any (other: browsers.${other}.policyDir == browsers.${id}.policyDir) (lib.attrNames policies);
+
+  # Its parts would mix with those of a default engine that `policies` sets
+  recommended =
+    config:
+    let
+      fixed = lib.filterAttrs (_: policies: policies ? DefaultSearchProviderSearchURL) (
+        machine config (browser: browser.allPolicies)
+      );
+    in
+    lib.filterAttrs (id: _: !readsFrom fixed id) (
+      machine config (browser: browser.recommendedPolicies or { })
+    );
+
+  searchResets =
+    config:
+    lib.mapAttrs (id: _: { resetsSearch = readsFrom (recommended config) id; }) (engine "chromium");
+in
+{
+  inherit
+    browsers
+    chromium
+    crxWarnings
+    enabled
+    machine
+    policyFileWarnings
+    recommended
+    searchResets
+    vivaldiWarnings
+    ;
+
+  packages =
+    cfg:
+    lib.filter (p: p != null) (lib.mapAttrsToList (_: browser: browser.finalPackage) (enabled cfg));
 
   darwinAssertions =
     cfg:
@@ -109,6 +146,7 @@ in
             lib.optional (hasFiles id && browser.policies.ExtensionSettings == null) "ExtensionSettings"
           )
         )
+        ++ lib.attrNames browser.recommendedPolicies or { }
         ++ lib.optional (browser.managedStorage != { }) "the settings of extensions"
         ++ lib.optional (hasCrx browser && browsers.${id}.crx) "the `crx` of extensions";
       dir = id: if isDarwin then browsers.${id}.darwinDir else browsers.${id}.linuxDir;
@@ -116,6 +154,7 @@ in
     {
       warnings =
         crxWarnings cfg
+        ++ vivaldiWarnings cfg
         ++ policyFileWarnings cfg osConfig
         ++ lib.optionals (!managed) (
           lib.concatLists (
@@ -128,6 +167,8 @@ in
             ) (chromium cfg)
           )
         );
+
+      searchResets = lib.mkIf (managed && !isDarwin) (searchResets osConfig);
 
       extensionFiles = lib.optionalAttrs (!managed) (
         lib.concatMapAttrs (

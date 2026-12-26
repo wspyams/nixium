@@ -33,6 +33,7 @@ let
 
   before = json.generate "before.json" {
     bookmark_bar.visibility_state = 0;
+    default_search_provider_data.template_url_data.keyword = "chosen";
     helium.browser.layout = 0;
     other = "kept";
   };
@@ -108,6 +109,11 @@ testers.testEqualContents {
           bookmarksBar.show = true;
           preferences.homepage = "https://example.org/";
           extensions = lib.recursiveUpdate (brightness 80) contrast;
+          resetsSearch = true;
+          search = {
+            engines.nix.url = "https://example.org/?q={searchTerms}";
+            default = "nix";
+          };
           profileSettings."Profile 1" = {
             layout = "dynamic";
             extensions = brightness 70;

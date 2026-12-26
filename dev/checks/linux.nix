@@ -44,6 +44,8 @@ let
     config:
     (import ../../modules/lib.nix { inherit lib; }).machine config (browser: browser.allPolicies);
 
+  recommended = config: config.environment.etc."brave/policies/recommended/nixium-brave.json".source;
+
   system = nixos [
     nixium.nixosModules.default
     ./example.nix
@@ -107,7 +109,6 @@ let
       hjem.users.alice.imports = [ ./example.nix ];
     }
   ];
-  # Both have bookmarks
   systemAndUser = nixos [
     home-manager.nixosModules.default
     nixium.nixosModules.default
@@ -120,12 +121,42 @@ let
             url = "https://example.org";
           }
         ];
+        search = {
+          default = "system";
+          engines = lib.genAttrs [ "system" "other" ] (_: {
+            url = "https://example.org/?q={searchTerms}";
+            suggestUrl = "https://example.org/suggest";
+          });
+        };
       };
       home-manager.users.alice.imports = [
         nixium.homeModules.default
         ./example.nix
         home
       ];
+    }
+  ];
+  twoDefaults = nixos [
+    home-manager.nixosModules.default
+    nixium.nixosModules.default
+    {
+      programs.nixium.brave = {
+        enable = true;
+        policies = {
+          DefaultSearchProviderSearchURL = "https://system.example.org/?q={searchTerms}";
+          DefaultSearchProviderSuggestURL = "https://system.example.org/suggest";
+        };
+      };
+      home-manager.users.alice = {
+        imports = [
+          nixium.homeModules.default
+          home
+        ];
+        programs.nixium.brave = {
+          enable = true;
+          policies.DefaultSearchProviderSearchURL = "https://user.example.org/?q={searchTerms}";
+        };
+      };
     }
   ];
   withFirefoxOfNixos = nixos [
@@ -170,6 +201,8 @@ in
     assert lib.filter isAccepted (origins ++ wrongOrigins) == origins;
     assert policies system == policies withHomeManager;
     assert policies system == policies withHjem;
+    assert recommended system == recommended withHomeManager;
+    assert recommended system == recommended withHjem;
 
     assert
       system.programs.nixium.microsoft-edge.allPolicies.ManagedFavorites
@@ -179,6 +212,21 @@ in
         "System"
         "Nix"
       ];
+    assert
+      map (engine: engine.shortcut) (enforced systemAndUser).brave.SiteSearchSettings == [
+        "other"
+        "wiki"
+      ];
+    # The whole engine of the user
+    assert !((enforced twoDefaults).brave ? DefaultSearchProviderSuggestURL);
+    assert lib.importJSON (recommended systemAndUser) == lib.importJSON (recommended system);
+    # Only where the machine sets the policy
+    assert systemAndUser.programs.nixium.brave.resetsSearch;
+    assert !homeManagerAlone.programs.nixium.brave.resetsSearch;
+    assert !(system.programs.nixium.vivaldi ? search);
+    assert lib.any (lib.hasInfix "DefaultSearchProviderSearchURL") homeManagerAlone.warnings;
+    assert fails "brave" { search.default = "missing"; };
+    assert fails "firefox" { search.engines.nix.url = "https://example.org"; };
     assert fails "firefox" { bookmarks = [ { name = "Nix"; } ]; };
 
     assert withHomeManager.home-manager.users.alice.warnings == [ ];

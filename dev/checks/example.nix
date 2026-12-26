@@ -43,6 +43,22 @@ in
       package = lib.mkDefault (stub id);
     }
     // settings.${browser.engine} id
+    //
+      lib.optionalAttrs
+        (
+          !lib.elem id [
+            "microsoft-edge"
+            "vivaldi"
+          ]
+        )
+        {
+          search = {
+            default = "nix";
+            engines = lib.genAttrs [ "nix" "wiki" ] (name: {
+              url = "https://${name}.example.org/?q={searchTerms}";
+            });
+          };
+        }
     // lib.optionalAttrs (id == "vivaldi") { addressBar.position = "bottom"; }
     // lib.optionalAttrs (id == "zen") { layout = "collapsed"; }
   ) (import ../../browsers { inherit lib; });

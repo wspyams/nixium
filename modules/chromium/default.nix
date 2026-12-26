@@ -18,5 +18,7 @@
       inherit specs;
       shortcuts = import ./shortcuts.nix;
     })
-  ];
+  ]
+  # Edge does not have this policy, and Vivaldi 8.3 crashes with it
+  ++ lib.optional (specs.policies ? SiteSearchSettings && id != "vivaldi") ./search.nix;
 }

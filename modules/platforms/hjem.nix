@@ -20,5 +20,6 @@ in
   );
   xdg.config.files = lib.mkIf (!isDarwin) user.extensionFiles;
   assertions = lib.mkIf isDarwin (nixium.darwinAssertions cfg);
+  programs.nixium = user.searchResets;
   inherit (user) warnings;
 }

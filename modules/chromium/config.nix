@@ -167,6 +167,7 @@ in
     ''
     + lib.optionalString isDarwin (lib.readFile ../scripts/darwin-running.sh)
     + lib.readFile ../scripts/apply.sh
+    + lib.optionalString config.resetsSearch (lib.readFile ../scripts/search.sh)
     + lib.optionalString (databases != { }) (applyWith "storage" databases)
     + lib.optionalString hasIndexedDB (applyWith "indexeddb" indexedDB)
     + lib.optionalString (config ? websites) (applyWith "localstorage" localStorage);
