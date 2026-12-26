@@ -4,14 +4,26 @@ import os
 import select
 import subprocess
 import sys
+import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 LIMIT = 120
+WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
+
+class Page(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.end_headers()
+
+    def log_message(self, *_):
+        pass
 
 @contextlib.contextmanager
 def browser(program, directory, extension, identifier):
-    """Runs the browser and gives a function that evaluates JavaScript in the extension"""
+    """Runs the browser and gives a function for JavaScript in the extension or on a website"""
     commands, answers = os.pipe(), os.pipe()
     # The browser expects its DevTools pipe at the descriptors 3 and 4
     process = subprocess.Popen(
@@ -27,33 +39,59 @@ def browser(program, directory, extension, identifier):
     os.close(answers[1])
     messages, last = b"", 0
 
-    def call(method, session=None, **params):
+    def call(method, session=None, limit=LIMIT, **params):
         nonlocal messages, last
         last += 1
         message = {"id": last, "method": method, "params": params}
         if session:
             message["sessionId"] = session
         os.write(commands[1], json.dumps(message).encode() + b"\0")
-        end = time.monotonic() + LIMIT
+        end = time.monotonic() + limit
         while True:
             while b"\0" in messages:
                 message, messages = messages.split(b"\0", 1)
                 answer = json.loads(message)
                 if answer.get("id") == last:
                     if "error" in answer:
-                        sys.exit(f"{method}: {answer['error']['message']}")
+                        raise RuntimeError(f"{method}: {answer['error']['message']}")
                     return answer["result"]
             if not select.select([answers[0]], [], [], max(0, end - time.monotonic()))[0]:
-                sys.exit(f"{method}: no answer")
+                raise RuntimeError(f"{method}: no answer")
             part = os.read(answers[0], 1 << 16)
             if not part:
                 sys.exit(f"{method}: the browser ended")
             messages += part
 
-    def evaluate(expression):
+    def wait_for(find, failure):
+        end = time.monotonic() + LIMIT
+        while not (result := find()):
+            assert time.monotonic() < end, failure
+            time.sleep(0.05)
+        return result
+
+    def attach(matches):
+        for target in filter(matches, call("Target.getTargets")["targetInfos"]):
+            target_id = target["targetId"]
+            return call("Target.attachToTarget", targetId=target_id, flatten=True)["sessionId"]
+
+    def evaluate_on(website, expression):
+        # In the first tab, because Vivaldi does not load others before it shows them. It also
+        # replaces that one while it starts, and then nothing answers
+        def attempt():
+            page = attach(lambda target: target["type"] == "page" and target["url"])
+            if page:
+                with contextlib.suppress(RuntimeError):
+                    call("Page.navigate", page, 5, url=website)
+                    if evaluate("origin", page, 5) == website:
+                        return [evaluate(expression, page, 5)]
+
+        return wait_for(attempt, "the website does not load")[0]
+
+    def evaluate(expression, session=None, limit=LIMIT):
         result = call(
             "Runtime.evaluate",
-            session,
+            session or worker,
+            limit,
             expression=expression,
             awaitPromise=True,
             returnByValue=True,
@@ -65,21 +103,14 @@ def browser(program, directory, extension, identifier):
     try:
         loaded = call("Extensions.loadUnpacked", path=extension)["id"]
         assert loaded == identifier, loaded
-        end = time.monotonic() + LIMIT
-        while not (
-            workers := [
-                target["targetId"]
-                for target in call("Target.getTargets")["targetInfos"]
-                if target["url"] == f"chrome-extension://{identifier}/storage.js"
-            ]
-        ):
-            assert time.monotonic() < end, "the extension does not start"
-            time.sleep(0.05)
-        session = call("Target.attachToTarget", targetId=workers[0], flatten=True)["sessionId"]
-        while not evaluate("typeof count === 'function'"):
-            assert time.monotonic() < end, "the extension does not start"
-            time.sleep(0.05)
-        yield evaluate
+        script = f"chrome-extension://{identifier}/storage.js"
+        worker = wait_for(
+            lambda: attach(lambda target: target["url"] == script), "the extension does not start"
+        )
+        wait_for(lambda: evaluate("typeof count === 'function'"), "the extension does not start")
+        yield lambda expression, website=None: (
+            evaluate_on(website, expression) if website else evaluate(expression)
+        )
         call("Browser.close")
         assert process.wait(LIMIT) == 0, "The browser did not exit cleanly"
     finally:
@@ -93,14 +124,34 @@ def compare(name, step, actual, expected):
             failures.append(f"{name}, {area}, {step}:\n  {actual[area]}\ninstead of\n  {values}")
 
 
-name, program, directory, extension, identifier, declared, removed = sys.argv[1:]
+def read_websites(evaluate):
+    # As a text, because the answer could not have half a character
+    entries = "JSON.stringify(Object.fromEntries(Object.entries(localStorage)))"
+    return {website: json.loads(evaluate(entries, website)) for website in (WEBSITE, OTHER)}
+
+
+threading.Thread(target=ThreadingHTTPServer(("", 8000), Page).serve_forever, daemon=True).start()
+name, program, directory, extension, identifier, first, declared, removed = sys.argv[1:]
 run = (program, directory, extension, identifier)
 failures = []
-declared, removed = Path(declared), Path(removed)
 
+subprocess.run([first], check=True)
 with browser(*run) as evaluate:
     evaluate("create()")
     before = evaluate("read()")
+    websites = {WEBSITE: {"theme": "first", "options": '{"declared":1}'}, OTHER: {}}
+    compare(name, "first", read_websites(evaluate), websites)
+    own = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żółć"},"declared":1}'}
+    websites[WEBSITE] |= own
+    websites[OTHER] = own | {"theme": "light", "half \ud83d": "é\0\ud83d", "large": "x" * 1000000}
+
+is_stored = False
+while not is_stored:
+    with browser(*run) as evaluate:
+        is_stored = read_websites(evaluate) == websites
+        if not is_stored:
+            for website, values in websites.items():
+                evaluate(f"void Object.assign(localStorage, {json.dumps(values)})", website)
 
 subprocess.run([declared], check=True)
 expected = json.loads(json.dumps(before))
@@ -110,8 +161,11 @@ for area in "local", "sync":
 record = {"text": "日本", "list": [True, None, 1.5, -7], "long": "100000 characters"}
 expected["indexedDB"]["counted"].insert(0, [-1, record | {"id": -1}])
 expected["indexedDB"]["named"].insert(1, ["new", record])
+websites[WEBSITE]["theme"] = "日本"
+websites[WEBSITE]["options"] = '{"mine":{"b":1,"a":"żółć"},"declared":2,"list":[true,null,1.5]}'
 with browser(*run) as evaluate:
     compare(name, "set", evaluate("read()"), expected)
+    compare(name, "set", read_websites(evaluate), websites)
     number = evaluate("count()")
     if number != 3:
         failures.append(f"{name}, indexedDB: the store counts on with {number} instead of 3")
@@ -121,8 +175,11 @@ subprocess.run([removed], check=True)
 for area in "local", "sync":
     del before[area]["options"]["declared"]
     before[area]["new"] = {}  # nixium removes values, not the objects around them
+del websites[WEBSITE]["theme"]
+websites[WEBSITE]["options"] = '{"mine":{"b":1,"a":"żółć"}}'
 with browser(*run) as evaluate:
     compare(name, "removed", evaluate("read()"), before)
+    compare(name, "removed", read_websites(evaluate), websites)
 
 for file in Path(directory).rglob("corruption_info.json"):
     failures.append(f"{name}: the browser reports corruption in {file}")

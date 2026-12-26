@@ -1,4 +1,3 @@
-# What nixium writes into the storage of extensions, read by each browser itself
 { pkgs, sources }:
 let
   inherit (pkgs) lib;
@@ -39,14 +38,28 @@ let
     long = lib.strings.replicate 100000 "x";
   };
   declared = {
-    local = values;
-    sync = values;
-    indexedDB.test = {
-      counted."-1" = record;
-      named.new = record;
+    storage = {
+      local = values;
+      sync = values;
+      indexedDB.test = {
+        counted."-1" = record;
+        named.new = record;
+      };
+    };
+    localStorage = {
+      theme = text;
+      options = {
+        declared = 2;
+        inherit list;
+      };
     };
   };
-  removed = lib.mapAttrs (_: _: { }) declared;
+  removed.storage = lib.mapAttrs (_: _: { }) declared.storage;
+  # For a profile that the browser has not made yet
+  first.localStorage = {
+    theme = "first";
+    options.declared = 1;
+  };
 
   chromium = lib.filterAttrs (_: browser: browser.engine == "chromium") (
     import ../../browsers { inherit lib; }
@@ -56,13 +69,21 @@ lib.mapAttrs (
   name: browser:
   let
     evaluate =
-      storage:
+      {
+        storage ? { },
+        localStorage ? { },
+      }:
       (lib.evalModules {
         specialArgs = { inherit pkgs; };
         modules = [
           (import ../../modules/common sources)
           ../../modules/chromium/unsafe.nix
-          { programs.nixium.${name}.extensions.${id} = { inherit storage; }; }
+          {
+            programs.nixium.${name} = {
+              extensions.${id} = { inherit storage; };
+              websites."http://localhost:8000" = { inherit localStorage; };
+            };
+          }
         ];
       }).config.programs.nixium.${name};
     inherit (evaluate { }) package;
@@ -79,7 +100,8 @@ lib.mapAttrs (
       mkdir -p "$HOME" "$directory"
       python ${./test.py} ${name} ${lib.getExe' package (package.meta.mainProgram or name)} \
         "$directory" ${extension} ${id} \
-        ${lib.getExe (evaluate declared).apply} ${lib.getExe (evaluate removed).apply} \
+        ${lib.getExe (evaluate first).apply} ${lib.getExe (evaluate declared).apply} \
+        ${lib.getExe (evaluate removed).apply} \
         || { grep -v dbus browser.log | tail -n 20; exit 1; }
       touch "$out"
     ''
