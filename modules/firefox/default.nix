@@ -13,6 +13,6 @@
       ];
       vendors = [ "firefox" ];
     })
-    (lib.modules.importApply ./shortcuts.nix { inherit specs; })
+    (lib.modules.importApply ./shortcuts.nix { inherit id specs; })
   ];
 }

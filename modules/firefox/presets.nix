@@ -15,8 +15,11 @@ in
 
     telemetry = {
       description = "Whether to send usage data and crash reports, and to take part in studies.";
-      # It is built without telemetry
-      except = [ "librewolf" ];
+      # They are built without telemetry
+      except = [
+        "librewolf"
+        "zen"
+      ];
       firefox = {
         presetPolicies = {
           DisableFirefoxStudies = true;

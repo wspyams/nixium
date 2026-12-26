@@ -33,5 +33,6 @@ in
     }
     // settings.${browser.engine} id
     // lib.optionalAttrs (id == "vivaldi") { addressBar.position = "bottom"; }
+    // lib.optionalAttrs (id == "zen") { layout = "collapsed"; }
   ) (import ../../browsers { inherit lib; });
 }

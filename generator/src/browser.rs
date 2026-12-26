@@ -84,7 +84,14 @@ pub fn read(name: &str, source: &Source, overrides: &Overrides) -> Result<Browse
     };
     let mut allowlists = vec![ALLOWLIST];
     let tree = match source {
-        Source::Firefox(directory) => return firefox::read(directory, &overrides.names),
+        Source::Firefox(directory) => {
+            let mut browser = firefox::read(directory, &overrides.names)?;
+            let extra = overrides.extra.get(name).into_iter().flatten();
+            browser
+                .preferences
+                .extend(extra.map(|(name, kind)| (name.clone(), Spec::from(*kind))));
+            return Ok(browser);
+        }
         Source::Vivaldi(definitions) => return vivaldi::read(definitions),
         Source::Chromium(version) | Source::Edge(version) => plain(version.clone()),
         Source::Brave(version) => {

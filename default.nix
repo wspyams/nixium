@@ -12,6 +12,7 @@ let
   sources = {
     helium = fetch "helium";
     browser-previews = fetch "browser-previews";
+    zen-browser = fetch "zen-browser";
   };
 in
 import ./modules sources // { inherit sources; }

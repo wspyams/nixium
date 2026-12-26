@@ -83,7 +83,8 @@
       "inputs": {
         "browser-previews": "browser-previews",
         "helium": "helium",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "zen-browser": "zen-browser"
       }
     },
     "systems": {
@@ -98,6 +99,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "x86_64-linux",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798261095,
+        "narHash": "sha256-ODE9PQIaE2KmUnwSHdSBvgU0Ow+b4/1gejTG3JyFlqM=",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "rev": "72a8b125a9551521244c01efec3221317a69d547",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     }

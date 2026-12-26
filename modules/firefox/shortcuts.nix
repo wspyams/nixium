@@ -1,4 +1,4 @@
-{ specs }:
+{ id, specs }:
 { config, lib, ... }:
 let
   inherit (lib) mkIf mkOption types;
@@ -56,13 +56,25 @@ in
             "browser.startup.page"
             "What the browser opens when it starts. `home` opens `preferences.\"browser.startup.homepage\"`. It can be changed in the browser, until it starts again."
           ];
-          "tabs.vertical" = [
-            "sidebar.verticalTabs"
-            "Whether to show the tabs in a column."
-          ];
           translate = [
             "browser.translations.automaticallyPopup"
             "Whether to offer to translate pages."
+          ];
+
+          # Zen
+          compactMode = [
+            "zen.view.compact.enable-at-startup"
+            "Whether to hide the sidebar until you point at it."
+          ];
+          "tabs.onRight" = [
+            "zen.tabs.vertical.right-side"
+            "Whether the tabs are on the right side of the window."
+          ];
+        }
+        // lib.optionalAttrs (id != "zen") {
+          "tabs.vertical" = [
+            "sidebar.verticalTabs"
+            "Whether to show the tabs in a column."
           ];
         };
       };
@@ -96,26 +108,47 @@ in
           default = null;
           description = "When to show the bookmarks bar.";
         };
-        config = lib.mkMerge [
-          (mkIf (config.bookmarksBar.show != null) {
-            "browser.toolbars.bookmarks.visibility" = if config.bookmarksBar.show then "always" else "newtab";
-          })
-          (mkIf (config.downloads.askWhereToSave != null) {
-            "browser.download.useDownloadDir" = !config.downloads.askWhereToSave;
-          })
-          (mkIf (config.downloads.directory != null) {
-            "browser.download.dir" = config.downloads.directory;
-            "browser.download.folderList" = 2;
-          })
-          (mkIf (config.hardwareAcceleration != null) {
-            "layers.acceleration.disabled" = !config.hardwareAcceleration;
-          })
-          (mkIf (config.searchSuggestions != null) {
-            "browser.search.suggest.enabled" = config.searchSuggestions;
-            "browser.urlbar.suggest.searches" = config.searchSuggestions;
-          })
-        ];
+        config = lib.mkMerge (
+          [
+            (mkIf (config.bookmarksBar.show != null) {
+              "browser.toolbars.bookmarks.visibility" = if config.bookmarksBar.show then "always" else "newtab";
+            })
+            (mkIf (config.downloads.askWhereToSave != null) {
+              "browser.download.useDownloadDir" = !config.downloads.askWhereToSave;
+            })
+            (mkIf (config.downloads.directory != null) {
+              "browser.download.dir" = config.downloads.directory;
+              "browser.download.folderList" = 2;
+            })
+            (mkIf (config.hardwareAcceleration != null) {
+              "layers.acceleration.disabled" = !config.hardwareAcceleration;
+            })
+            (mkIf (config.searchSuggestions != null) {
+              "browser.search.suggest.enabled" = config.searchSuggestions;
+              "browser.urlbar.suggest.searches" = config.searchSuggestions;
+            })
+          ]
+          ++ lib.optional (id == "zen") (
+            mkIf (config.layout != null) {
+              "zen.view.sidebar-expanded" = config.layout != "collapsed";
+              "zen.view.use-single-toolbar" = config.layout == "single";
+            }
+          )
+        );
       };
+    };
+  }
+  // lib.optionalAttrs (id == "zen") {
+    layout = mkOption {
+      type = types.nullOr (
+        types.enum [
+          "single"
+          "multiple"
+          "collapsed"
+        ]
+      );
+      default = null;
+      description = "The layout of the toolbar: a `single` one in the sidebar, `multiple` ones, or a `collapsed` sidebar.";
     };
   };
 }

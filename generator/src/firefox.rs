@@ -15,6 +15,7 @@ use crate::spec::{Choice, Kind, Spec, one_line};
 
 const SCHEMA: &str = "modules/policies/policies-schema.json";
 const SETTINGS: &str = "chrome/browser/content/browser/preferences/";
+const ZEN_SETTINGS: &str = "zen-settings-window.xhtml";
 
 fn open(directory: &Path) -> Result<ZipArchive<File>> {
     Ok(ZipArchive::new(File::open(
@@ -157,7 +158,7 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
             .captures_iter(&page)
             .map(|found| (found[1].to_owned(), found[2].to_owned())),
     );
-    let preferences = entry
+    let mut preferences: BTreeMap<_, _> = entry
         .captures_iter(&page)
         .map(|found| {
             let kind = match &found[3] {
@@ -172,6 +173,19 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
             (name, Spec::from(kind))
         })
         .collect();
+
+    // A switch of this page has other attributes too, unless it is for a boolean
+    let switch = Regex::new(r#"data-pref="([^"]+)"/>"#).unwrap();
+    let mut page = String::new();
+    for file in files.iter().filter(|file| file.ends_with(ZEN_SETTINGS)) {
+        archive.by_name(file)?.read_to_string(&mut page)?;
+    }
+    for found in switch.captures_iter(&page) {
+        preferences
+            .entry(found[1].to_owned())
+            .or_insert(Spec::from(Kind::Boolean));
+    }
+
     Ok(Browser {
         preferences,
         local_state: BTreeMap::new(),

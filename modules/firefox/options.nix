@@ -2,6 +2,7 @@
   browser,
   config,
   defaultPackage,
+  id,
   lib,
   pkgs,
   specs,
@@ -43,6 +44,7 @@ let
   profile = {
     imports = [
       (lib.modules.importApply ./shortcuts.nix {
+        inherit id;
         specs = {
           inherit (specs) preferences;
           policies = { };

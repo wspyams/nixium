@@ -51,6 +51,11 @@
       "helium.browser.default_browser_infobar_rejected": "boolean",
       "helium.crash_reporting.mode": "number",
       "helium.widevine_consent": "boolean"
+    },
+    "zen": {
+      "zen.view.compact.enable-at-startup": "boolean",
+      "zen.view.sidebar-expanded": "boolean",
+      "zen.view.use-single-toolbar": "boolean"
     }
   },
   "disabledFlags": {

@@ -11,13 +11,17 @@
       url = "github:nix-community/browser-previews";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      flake = false;
+    };
   };
 
   outputs =
     { nixpkgs, ... }@inputs:
     let
       inherit (nixpkgs) lib;
-      sources = { inherit (inputs) helium browser-previews; };
+      sources = { inherit (inputs) helium browser-previews zen-browser; };
       forSystems = systems: f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     import ./modules sources
