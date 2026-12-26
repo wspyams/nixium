@@ -53,11 +53,17 @@
             inherit pkgs;
             inherit (withoutFlakes) sources;
           };
+          browsers = import ../browsers { inherit lib; };
         in
         lib.mapAttrs' (name: lib.nameValuePair "storage-in-${name}") tests
-        // {
-          storage-in-browsers = pkgs.linkFarm "storage-in-browsers" tests;
-        }
+        // lib.genAttrs' [ "chromium" "firefox" ] (
+          engine:
+          lib.nameValuePair "storage-in-${engine}-browsers" (
+            pkgs.linkFarm "storage-in-${engine}-browsers" (
+              lib.filterAttrs (name: _: browsers.${name}.engine == engine) tests
+            )
+          )
+        )
       );
     };
 }

@@ -61,32 +61,77 @@ let
     options.declared = 1;
   };
 
-  chromium = lib.filterAttrs (_: browser: browser.engine == "chromium") (
-    import ../../browsers { inherit lib; }
-  );
-in
-lib.mapAttrs (
-  name: browser:
-  let
-    evaluate =
-      {
-        storage ? { },
-        localStorage ? { },
-      }:
-      (lib.evalModules {
-        specialArgs = { inherit pkgs; };
-        modules = [
-          (import ../../modules/common sources)
-          ../../modules/chromium/unsafe.nix
-          {
-            programs.nixium.${name} = {
-              extensions.${id} = { inherit storage; };
-              websites."http://localhost:8000" = { inherit localStorage; };
-            };
-          }
+  byEngine = lib.groupBy (name: browsers.${name}.engine) (lib.attrNames browsers);
+  browsers = import ../../browsers { inherit lib; };
+
+  evaluate =
+    name: id:
+    {
+      storage ? { },
+      localStorage ? { },
+    }:
+    (lib.evalModules {
+      specialArgs = { inherit pkgs; };
+      modules = [
+        (import ../../modules/common sources)
+        ../../modules/chromium/unsafe.nix
+        {
+          programs.nixium.${name} = {
+            extensions = lib.optionalAttrs (storage != { }) { ${id} = { inherit storage; }; };
+            websites."http://localhost:8000" = { inherit localStorage; };
+          };
+        }
+      ];
+    }).config.programs.nixium.${name};
+
+  # Firefox does not follow the links of a farm
+  firefoxExtension = pkgs.runCommand "extension" { } "cp -rL ${firefoxFiles} $out";
+  firefoxFiles = pkgs.linkFarm "extension" {
+    "storage.js" = pkgs.writeText "storage.js" ''
+      Promise.all([browser.storage.local.get(), browser.storage.sync.get()]).then(([local, sync]) =>
+        fetch("http://localhost:8000", { method: "POST", body: JSON.stringify({ local, sync }) }),
+      );
+    '';
+    "manifest.json" = pkgs.writeText "manifest.json" (
+      builtins.toJSON {
+        manifest_version = 2;
+        name = "nixium";
+        version = "1";
+        browser_specific_settings.gecko.id = "nixium@example.org";
+        background.scripts = [ "storage.js" ];
+        permissions = [
+          "storage"
+          "http://localhost/*"
         ];
-      }).config.programs.nixium.${name};
-    inherit (evaluate { }) package;
+      }
+    );
+  };
+in
+lib.genAttrs byEngine.firefox (
+  name:
+  let
+    programOf = settings: lib.getExe (evaluate name "nixium@example.org" settings).finalPackage;
+  in
+  pkgs.runCommand "storage-in-${name}"
+    {
+      nativeBuildInputs = [ pkgs.python3 ];
+      env.FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ ]; };
+    }
+    ''
+      export HOME=$PWD
+      python ${./firefox.py} ${firefoxExtension} ${programOf first} \
+        ${programOf (declared // { storage = removeAttrs declared.storage [ "indexedDB" ]; })} \
+        ${programOf { }} \
+        || { grep -v -e RSLoader -e Remote browser.log | tail -n 20; exit 1; }
+      touch "$out"
+    ''
+)
+// lib.genAttrs byEngine.chromium (
+  name:
+  let
+    browser = browsers.${name};
+    applyOf = settings: lib.getExe (evaluate name id settings).apply;
+    inherit (evaluate name id { }) package;
   in
   pkgs.runCommand "storage-in-${name}"
     {
@@ -100,9 +145,8 @@ lib.mapAttrs (
       mkdir -p "$HOME" "$directory"
       python ${./test.py} ${name} ${lib.getExe' package (package.meta.mainProgram or name)} \
         "$directory" ${extension} ${id} \
-        ${lib.getExe (evaluate first).apply} ${lib.getExe (evaluate declared).apply} \
-        ${lib.getExe (evaluate removed).apply} \
+        ${applyOf first} ${applyOf declared} ${applyOf removed} \
         || { grep -v dbus browser.log | tail -n 20; exit 1; }
       touch "$out"
     ''
-) chromium
+)
