@@ -38,6 +38,22 @@
         "type": "github"
       }
     },
+    "firefox-nightly": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798300903,
+        "narHash": "sha256-f8t0AJGlHYC+fFi1KWwcxLdbN8apQwgDU6q4kQ2ztHQ=",
+        "owner": "nix-community",
+        "repo": "flake-firefox-nightly",
+        "rev": "01b19b5d0bd4221da2d78bd49ce0d2dcbf21dd13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "flake-firefox-nightly",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": [
@@ -115,6 +131,7 @@
       "inputs": {
         "browser-previews": "browser-previews",
         "chromium-web-store": "chromium-web-store",
+        "firefox-nightly": "firefox-nightly",
         "floorp": "floorp",
         "helium": "helium",
         "nixpkgs": "nixpkgs",

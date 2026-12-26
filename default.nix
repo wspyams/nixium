@@ -12,6 +12,7 @@ let
   sources = {
     helium = fetch "helium";
     browser-previews = fetch "browser-previews";
+    firefox-nightly = fetch "firefox-nightly";
     zen-browser = fetch "zen-browser";
     floorp = fetch "floorp";
     chromium-web-store = fetch "chromium-web-store";

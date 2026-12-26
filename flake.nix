@@ -11,6 +11,10 @@
       url = "github:nix-community/browser-previews";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    firefox-nightly = {
+      url = "github:nix-community/flake-firefox-nightly";
+      flake = false;
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       flake = false;
@@ -33,6 +37,7 @@
         inherit (inputs)
           helium
           browser-previews
+          firefox-nightly
           zen-browser
           floorp
           chromium-web-store

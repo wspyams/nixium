@@ -214,6 +214,10 @@ with browser(first, profile) as call:
     before = containers(call)
     compare("same names", {name: len(ids) for name, ids in before.items()}, {"Work": 1, "Vault": 2})
     compare("style", outline(call), "7px")
+    # An older version does not start with their profiles
+    if (name := Path(first).name) in ("firefox-beta", "firefox-nightly"):
+        script = "return Services.dirsvc.get('UAppData', Ci.nsIFile).leafName"
+        compare("profiles", privileged(call, script), name)
     if is_floorp:
         shortcuts = ["floorp-toggle-command-palette", "floorp-toggle-zen-mode"]
         set_first = {
