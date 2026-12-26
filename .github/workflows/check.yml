@@ -124,6 +124,14 @@ jobs:
           if [ ! -e "$before/data/extensions.json" ]; then checker=./dev; fi
           nix run "$checker#catalog" -- check "$before" ${ALLOW_CHANGES:+--allow-changes} |
             tee --append "$GITHUB_STEP_SUMMARY"
+      - name: Compare the mods with the store of Zen
+        run: |
+          before="$RUNNER_TEMP/before"
+          checker="$before/dev"
+          if [ ! -e "$before/data/mods.json" ]; then checker=./dev; fi
+          if ! diff --brief "$before/data/mods.json" data/mods.json; then
+            nix run "$checker#catalog" -- mods --check "$before"
+          fi
 
   settings:
     name: Settings of extensions
