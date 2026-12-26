@@ -5,7 +5,7 @@ use std::sync::LazyLock;
 use std::thread;
 use std::time::Duration;
 
-use anyhow::Result;
+use anyhow::{Result, ensure};
 use ureq::Body;
 use ureq::http::Response;
 
@@ -59,4 +59,11 @@ pub fn clone(repository: &str, tag: &str, directory: &Path) -> Result<()> {
         .status()?;
     assert!(status.success());
     Ok(())
+}
+
+pub fn output(command: &mut Command) -> Result<Vec<u8>> {
+    let output = command.output()?;
+    let error = String::from_utf8_lossy(&output.stderr);
+    ensure!(output.status.success(), "{error}");
+    Ok(output.stdout)
 }

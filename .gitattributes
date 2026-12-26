@@ -1,4 +1,5 @@
 data/** linguist-generated=true
 # Its IDs decide what is installed, so a review has to see them.
 data/extensions.json linguist-generated=false
+data/mods.json linguist-generated=false
 extensions/*.json linguist-generated=true

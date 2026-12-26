@@ -1,0 +1,1938 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "mods": {
+    "add-new-tab-urlbar-icon": {
+      "commit": "e4376283cdf29a7b2a3a7764c4b10256b76e3d55",
+      "files": {
+        "chrome.css": "sha256-z4KbolYVvf4AlgQFCg6mXSyJvFxjApW3fnDu5ob/pEU="
+      },
+      "id": "378ba8b9-cd36-45f5-88df-595df5288795",
+      "name": "Add new tab urlbar icon",
+      "version": "1.0.0"
+    },
+    "animations-plus": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-pJcU9nU3C4G43BeZIRAVacfJkxhegZstqtt3fzoZW48="
+      },
+      "id": "f4866f39-cfd6-4498-ab92-54213b8279dc",
+      "name": "Animations Plus",
+      "version": "1.0.0"
+    },
+    "audio-indicator-enhanced": {
+      "commit": "9c0661be4690d74e4f3d00e5fd40f45d6791e159",
+      "files": {
+        "chrome.css": "sha256-Ibj1m+tFbOxD4kNX8jvzdEky4HiZbjyKEPk0pwp5DJw=",
+        "preferences.json": "sha256-gWekwin1L+GyZCEoImkXveWsXbD5x0r6W3AddSRnzj0="
+      },
+      "id": "2317fd93-c3ed-4f37-b55a-304c1816819e",
+      "name": "Audio Indicator Enhanced",
+      "preferences": {
+        "zen.mods.AudioIndicatorEnhanced.audioWave.colorMuted": {
+          "default": "color-mix(in srgb, -moz-dialogtext 50%, rgb(129, 0, 0) 50%)",
+          "type": "string"
+        },
+        "zen.mods.AudioIndicatorEnhanced.audioWave.colorPlaying": {
+          "default": "-moz-dialogtext",
+          "type": "string"
+        },
+        "zen.mods.AudioIndicatorEnhanced.audioWave.enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "zen.mods.AudioIndicatorEnhanced.audioWave.opacity": {
+          "default": "0.2",
+          "type": "string"
+        },
+        "zen.mods.AudioIndicatorEnhanced.bigEssentialIcons.enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "zen.mods.AudioIndicatorEnhanced.hoverScaleAnimationEnabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "zen.mods.AudioIndicatorEnhanced.returnOldIcons": {
+          "default": true,
+          "type": "boolean"
+        },
+        "zen.mods.AudioIndicatorEnhanced.reverseAudioIcons": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "version": "1.3.1"
+    },
+    "audio-tabicon-plus": {
+      "commit": "a6986964d59d54176f496be7470a6f33327d74e2",
+      "files": {
+        "chrome.css": "sha256-qpsXDfsLM06tGiYLp2F1ozexk6eh7rTTZ0m7kCCFWQI=",
+        "preferences.json": "sha256-DcXowetY9KQJ/j9Y0Wg5gMlKD0/0IBKQyglgt8Lc1sA="
+      },
+      "id": "c5f7fb68-cc75-4df0-8b02-dc9ee13aa773",
+      "name": "Audio TabIcon Plus",
+      "preferences": {
+        "uc.audio-tabicon.left-side": {
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.1"
+    },
+    "back-fwd-always-hidden": {
+      "commit": "15afb86e1627799b9d45bab8fd5662bb50768fcb",
+      "files": {
+        "chrome.css": "sha256-/zL84yu7ejydBgqjPV2OSsWD+pzTMvMk05Bn/HbQUoI="
+      },
+      "id": "4a222d82-2803-4ed2-a390-90abfce4f195",
+      "name": "Back Fwd Always Hidden",
+      "version": "1.0.1"
+    },
+    "better-active-tab": {
+      "commit": "3e0c9b93f0cbf5d36a85f7c275bb744f18103b88",
+      "files": {
+        "chrome.css": "sha256-PxB3ex5AJlPKfFNttomjJI39NkeAcaOkPqT40ak4/U8=",
+        "preferences.json": "sha256-keXEJOWZbPrc4T5I177/90iBIpC6oVeDS3tQL2ACzsI="
+      },
+      "id": "d8b79d4a-6cba-4495-9ff6-d6d30b0e94fe",
+      "name": "Better Active Tab",
+      "preferences": {
+        "theme.better-active-tab.on-right": {
+          "type": "boolean"
+        }
+      },
+      "version": "1.1.0"
+    },
+    "better-ctrltab-panel": {
+      "commit": "db13a9f42aeb0de5980a375fa9f5320c502e3671",
+      "files": {
+        "chrome.css": "sha256-DGPW2dEm/6SYQuht/eGY4lpLESZXOD1/zHFgHrqOGhE=",
+        "preferences.json": "sha256-Z51L2rwXP04I9HFHy4LG5mDcstD+ihBIsWV//eXVF5A="
+      },
+      "id": "72f8f48d-86b9-4487-acea-eb4977b18f21",
+      "name": "Better CtrlTab Panel",
+      "preferences": {
+        "psu.better_ctrltab.background": {
+          "default": "light-dark(rgba(144, 144, 144, 0.94), rgba(22, 22, 22, 0.92))",
+          "type": "string"
+        },
+        "psu.better_ctrltab.padding": {
+          "default": "16px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_border_color": {
+          "default": "light-dark(rgba(255, 255, 255, 0.1), rgba(1, 1, 1, 0.1))",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_border_width": {
+          "default": "1px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_favicon_outdent": {
+          "default": "12px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_favicon_size": {
+          "default": "36px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_focus_background": {
+          "default": "light-dark(rgba(77, 77, 77, 0.8), rgba(204, 204, 204, 0.33))",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_font_size": {
+          "default": "13px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.preview_letter_spacing": {
+          "default": "0px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.roundness": {
+          "default": "28px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.shadow_size": {
+          "default": "18px",
+          "type": "string"
+        },
+        "psu.better_ctrltab.zoom": {
+          "default": "0.8",
+          "type": "string"
+        }
+      },
+      "version": "1.0.1"
+    },
+    "better-find-bar": {
+      "commit": "9def6ff8f28e31321f798edea1b3fe50df89c167",
+      "files": {
+        "chrome.css": "sha256-ic+Xo4gIloSpJUgPXqLOIFtdgvClAAX+Rzx0LtbwrvI=",
+        "preferences.json": "sha256-vDynXIAHH8xG9/zs9SFXMFZom0irIlB2ty5r4bbpyXA="
+      },
+      "id": "a6335949-4465-4b71-926c-4a52d34bc9c0",
+      "name": "Better Find Bar",
+      "preferences": {
+        "theme-better_find_bar-enable_custom_background": {
+          "default": false,
+          "type": "boolean"
+        },
+        "theme.better_find_bar.custom_background": {
+          "default": "#112233",
+          "type": "string"
+        },
+        "theme.better_find_bar.hide_find_status": {
+          "default": false,
+          "type": "boolean"
+        },
+        "theme.better_find_bar.hide_found_matches": {
+          "default": false,
+          "type": "boolean"
+        },
+        "theme.better_find_bar.hide_highlight": {
+          "default": "not_hide",
+          "type": "string",
+          "values": [
+            "hide_immediately",
+            "hide_on_disable"
+          ]
+        },
+        "theme.better_find_bar.hide_match_case": {
+          "default": "not_hide",
+          "type": "string",
+          "values": [
+            "hide_immediately",
+            "hide_on_disable"
+          ]
+        },
+        "theme.better_find_bar.hide_match_diacritics": {
+          "default": "not_hide",
+          "type": "string",
+          "values": [
+            "hide_immediately",
+            "hide_on_disable"
+          ]
+        },
+        "theme.better_find_bar.hide_whole_words": {
+          "default": "not_hide",
+          "type": "string",
+          "values": [
+            "hide_immediately",
+            "hide_on_disable"
+          ]
+        },
+        "theme.better_find_bar.horizontal_position": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "left",
+            "default",
+            "right"
+          ]
+        },
+        "theme.better_find_bar.instant_animations": {
+          "default": false,
+          "type": "boolean"
+        },
+        "theme.better_find_bar.textbox_width": {
+          "default": "800",
+          "type": "string"
+        },
+        "theme.better_find_bar.transparent_background": {
+          "default": true,
+          "type": "boolean"
+        },
+        "theme.better_find_bar.vertical_position": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "top",
+            "default"
+          ]
+        }
+      },
+      "version": "1.5.1"
+    },
+    "better-letterboxing": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-pSBhpyFWKgKzkLxL5n9yFSVr3bNSA48+F9s32Imrhg4="
+      },
+      "id": "1e9f3101-210b-4ff5-8830-434e4919100d",
+      "name": "Better Letterboxing",
+      "version": "1.0.0"
+    },
+    "better-tab-indicators": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-rF4DBvpS4slvb9aQdfDxRhxTOo2elx0WbqBwZSxkN0U=",
+        "preferences.json": "sha256-YboFtnIe3M0g9WaOyWmaeVlsE7yQtEo6uLxPVGD7myI="
+      },
+      "id": "664c54f9-d97d-410b-a479-23dd8a08a628",
+      "name": "Better Tab Indicators",
+      "preferences": {
+        "uc.tabs.custom_color_hex": {
+          "default": "#ffffff",
+          "type": "string"
+        },
+        "uc.tabs.dim_unloaded": {
+          "default": false,
+          "type": "boolean"
+        },
+        "uc.tabs.preferred_color": {
+          "type": "string",
+          "values": [
+            "primary",
+            "secondary",
+            "tertiary",
+            "border",
+            "custom"
+          ]
+        }
+      },
+      "version": "1.0.0"
+    },
+    "better-uniextbtn": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-TRLrfZU0r7HqESzF7pEJfiYAnlb98hr1cwHQh1uzoSA=",
+        "preferences.json": "sha256-PWLsDpXPtFqWqraYLnQ8BSOEHMOIuzgLM+hogesN9dw="
+      },
+      "id": "74c755b3-41a5-4f78-83cb-cd1e1e076bb6",
+      "name": "Better UniExtBtn",
+      "preferences": {
+        "theme.better_uniextbtn.custom": {
+          "default": "url(chrome://branding/content/icon32.png)",
+          "type": "string"
+        },
+        "theme.better_uniextbtn.default": {
+          "default": "Default",
+          "type": "string",
+          "values": [
+            "Default",
+            "Firefox",
+            "Custom"
+          ]
+        }
+      },
+      "version": "1.0.1"
+    },
+    "better-unloaded-tabs": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-IJAzvQHgBhiMNXeX31E5H+srAZGwUyY+y0aLhMakT/Y="
+      },
+      "id": "f7c71d9a-bce2-420f-ae44-a64bd92975ab",
+      "name": "Better Unloaded Tabs",
+      "version": "1.0.1"
+    },
+    "big-essentials": {
+      "commit": "c9c172ea458627345e5230708161ede5ad9f7f98",
+      "files": {
+        "chrome.css": "sha256-IF24x5ntrWiJdZJB7ZJn8naOdoXEDjvx5hbJJMSftCY="
+      },
+      "id": "9bbaab67-a2c8-4d79-837f-90cd72a8932a",
+      "name": "Big Essentials",
+      "version": "1.0.2"
+    },
+    "bigger-mute-button": {
+      "commit": "c6e63df5957f204fa9c89a83de936128be451da8",
+      "files": {
+        "chrome.css": "sha256-wrzPH81WtUL2XyLmueQWAg43yMhFAwGTR/nvzTtnxQ8="
+      },
+      "id": "5c4d7772-d963-4672-ab03-e9d541438881",
+      "name": "Bigger Mute Button",
+      "version": "1.0.3"
+    },
+    "bleeding-corners-fix": {
+      "commit": "fc583013607d3d765ee73a67e858af6ce455b89a",
+      "files": {
+        "chrome.css": "sha256-2532Vaf7XlHrVXoFIimQU+1du0yFuVPILfZO/4TF7qo="
+      },
+      "id": "7d577b21-4685-4db2-bb17-d39d08eec199",
+      "name": "Bleeding Corners Fix",
+      "version": "1.0.6"
+    },
+    "bookmark-toolbar-tweaks": {
+      "commit": "9e154bce63bc0e74a2e0baeafae5386a3f968615",
+      "files": {
+        "chrome.css": "sha256-eit3rZtCygv0oZCTKjTdzw2x4UigH0+d5axO0SMLHOA=",
+        "preferences.json": "sha256-1AKiZxIJjyezGLOh6+V+7F3SXK+1r42+usO5nR9XKvA="
+      },
+      "id": "ea1a5ace-f698-4b45-ab88-6e8bd3a563f0",
+      "name": "Bookmark Toolbar Tweaks",
+      "preferences": {
+        "uc.bookmarks.center-toolbar": {
+          "type": "boolean"
+        },
+        "uc.bookmarks.expand-on-hover": {
+          "type": "boolean"
+        },
+        "uc.bookmarks.expand-on-search": {
+          "type": "boolean"
+        },
+        "uc.bookmarks.hide-favicons": {
+          "type": "boolean"
+        },
+        "uc.bookmarks.hide-folder-icons": {
+          "type": "boolean"
+        },
+        "uc.bookmarks.hide-name": {
+          "type": "boolean"
+        },
+        "uc.bookmarks.position-toolbar": {
+          "type": "string",
+          "values": [
+            "left",
+            "right"
+          ]
+        },
+        "uc.bookmarks.transparent": {
+          "type": "boolean"
+        }
+      },
+      "version": "1.2.3"
+    },
+    "cleaned-url-bar": {
+      "commit": "40158113ea9d1a6b47d17c272743c7ed2b0b8c70",
+      "files": {
+        "chrome.css": "sha256-HVg0bZHOhVjkV+T+op2s5a342o88zvzG4X/qXfVkz4A=",
+        "preferences.json": "sha256-vfrgmfDMhKQ0xtDOoslic1dn89+3tRCNsFsxZIdi8v8="
+      },
+      "id": "a5f6a231-e3c8-4ce8-8a8e-3e93efd6adec",
+      "name": "Cleaned URL bar",
+      "preferences": {
+        "mod.cleanedurlbar.customcolor": {
+          "default": "hsl(0 0 10)",
+          "type": "string"
+        },
+        "mod.cleanedurlbar.customselectcolor": {
+          "default": "rgba(80, 80, 250, 0.75)",
+          "type": "string"
+        },
+        "mod.cleanedurlbar.customselectfontcolor": {
+          "default": "rgba(255,255,255,1)",
+          "type": "string"
+        },
+        "mod.cleanedurlbar.customtransparency": {
+          "default": "40%",
+          "type": "string"
+        }
+      },
+      "version": "1.0.4"
+    },
+    "cleaner-bookmark-menu": {
+      "commit": "4a2d3445106ea435094616578669162e9f216279",
+      "files": {
+        "chrome.css": "sha256-fUfJStLdnvVAsjmuqEmwKJjPKWclLP36RpoqMPbG/fs="
+      },
+      "id": "b0f635d7-c3bf-4709-af68-4712f0e5b2e5",
+      "name": "Cleaner Bookmark Menu",
+      "version": "1.0.0"
+    },
+    "clickable-scrollbar": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-S0uLKO9x73Ibp4DZn1itKEdUKHKMpd798hMbsMShapk="
+      },
+      "id": "1207efa9-fce4-439f-a673-9d3c0e4e8820",
+      "name": "Clickable Scrollbar",
+      "version": "1.0.0"
+    },
+    "colored-container-tab": {
+      "commit": "05f53813491b6054f85fbdb054845f657941a2ce",
+      "files": {
+        "chrome.css": "sha256-y0X7jEcfecSPEdbVgPUvfzEbuUdDHyiSAEuJrp7sW/0="
+      },
+      "id": "3ff55ba7-4690-4f74-96a8-9e4416685e4e",
+      "name": "Colored container tab",
+      "version": "2.0.0"
+    },
+    "compact-tabs-title": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-36mmC5DzDcZyRHb6Q0ULtTiox6f89ZJWHYERKIXsp1M=",
+        "preferences.json": "sha256-05KML0wj8yk6dj8uw04WcFs6+lpyDmTDnFYdqvMFyY8="
+      },
+      "id": "35f24f2c-b211-43e2-9fe4-2c3bc217d9f7",
+      "name": "Compact tabs title",
+      "preferences": {
+        "uc.theme.comptitle-default-text.enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.comptitle-enable-pinned.enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.comptitle-one-char-title.enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.comptitle-three-char-title.enabled": {
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "container-halo": {
+      "commit": "fdc310043f05b804d5b3e15a9fbc726c5870704a",
+      "files": {
+        "chrome.css": "sha256-ioPsCznj9UqMHfAUEpa67fy2VPbgUcbswzbNqhDFrUY="
+      },
+      "id": "cb5efa80-f1e1-43ce-8c0b-fece8462d225",
+      "name": "Container Halo",
+      "version": "1.0.0"
+    },
+    "custom-menubutton": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-IwBRGCDsspps/Ck2nBoRwErEeIjoknWm3t47Qw/tGXk=",
+        "preferences.json": "sha256-Ci3y4HjqPmBTzpwVKOcTktZew8YTjPpk57DuwPkLyUM="
+      },
+      "id": "5bb07b6e-c89f-4f4a-a0ed-e483cc535594",
+      "name": "Custom MenuButton",
+      "preferences": {
+        "theme.custom_menubutton.custom": {
+          "default": "url(chrome://branding/content/icon32.png)",
+          "type": "string"
+        },
+        "theme.custom_menubutton.default": {
+          "default": "Default",
+          "type": "string",
+          "values": [
+            "Default",
+            "Firefox",
+            "Custom"
+          ]
+        }
+      },
+      "version": "1.0.0"
+    },
+    "custom-statusbar": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-rCusrQwzuXQS4VgzZqPpQFvUad5gUtOAEllNULE3pv0=",
+        "preferences.json": "sha256-4j1NPpzctTnoRY4Jdh78WiO6szC2XD5mr2C2tdd5CcY="
+      },
+      "id": "32aca67a-ffdd-49e7-95c7-1821793610ca",
+      "name": "Custom Statusbar",
+      "preferences": {
+        "theme.customstatusbar.border_thickness": {
+          "default": "2px",
+          "type": "string"
+        },
+        "theme.customstatusbar.color_background": {
+          "default": "var(--zen-colors-tertiary)",
+          "type": "string"
+        },
+        "theme.customstatusbar.color_border": {
+          "default": "var(--zen-colors-border)",
+          "type": "string"
+        },
+        "theme.customstatusbar.margin": {
+          "default": "8px",
+          "type": "string"
+        },
+        "theme.customstatusbar.radius": {
+          "default": "1000px",
+          "type": "string"
+        },
+        "theme.customstatusbar.text_color": {
+          "default": "var(--lwt-text-color)",
+          "type": "string"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "custom-uifont": {
+      "commit": "048d15f036cc55be35107693fb9f9466ee2256b8",
+      "files": {
+        "chrome.css": "sha256-o+f032PrmBfsiSmdk8SlhkD0z4iMBNlSgkDZT76CIxI=",
+        "preferences.json": "sha256-RuN2JtfHDxfIX4TnXFisAMa/hNdzdhdv0SGqLn1NL4I="
+      },
+      "id": "e74cb40a-f3b8-445a-9826-1b1b6e41b846",
+      "name": "Custom uiFont",
+      "preferences": {
+        "theme.custom_uifont.custom": {
+          "default": "sans-serif",
+          "type": "string"
+        },
+        "theme.custom_uifont.default": {
+          "default": "Serif",
+          "type": "string",
+          "values": [
+            "Serif",
+            "Custom"
+          ]
+        },
+        "theme.custom_uifont.shadow": {
+          "default": "none",
+          "type": "string"
+        }
+      },
+      "version": "1.0.1"
+    },
+    "customcursor": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-0J50Z+/KaN8P46AvYjcI7ShIQHt3MjrJxSh1upaX+O4=",
+        "preferences.json": "sha256-MqcFIAsryqVKYBX3WflV8tg9ATFU58F3npktwCNb8Gc="
+      },
+      "id": "a7125691-139e-4a62-aad9-06c6e9f2e5ba",
+      "name": "CustomCursor",
+      "preferences": {
+        "theme.customcursor.preset": {
+          "default": "Silver",
+          "type": "string",
+          "values": [
+            "Silver",
+            "Anime",
+            "AmongUs",
+            "Diamond",
+            "Minecraft",
+            "Cat",
+            "CustomCursor"
+          ]
+        },
+        "uc.customcursor.cursor": {
+          "default": "url()",
+          "type": "string"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "customize-font-size": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-JuyH1po1cRq5wqBpkXUWEoZBEEBeOwFC2JSDxjWXgfU=",
+        "preferences.json": "sha256-4K+xcp6Zgzh0/jyO+ecJGvoKN4NM48oWMItZiaMNlpU="
+      },
+      "id": "d23733fa-983e-4680-8869-bf5b292d4fe6",
+      "name": "Customize Font Size",
+      "preferences": {
+        "cfs.font.size.footer": {
+          "default": "1.5em",
+          "type": "string"
+        },
+        "cfs.font.size.searchbar": {
+          "default": "1.4em",
+          "type": "string"
+        },
+        "cfs.font.size.tabbar.tabs": {
+          "default": "1.3em",
+          "type": "string"
+        },
+        "cfs.font.size.workspace.title": {
+          "default": "1.5em",
+          "type": "string"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "disable-rounded-corners": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-sJ3ahPqQ7+IfUd7F/WskhO8GlQucHuVuySi3+/pmmJQ="
+      },
+      "id": "c6813222-6571-4ba6-8faf-58f3343324f6",
+      "name": "Disable Rounded Corners",
+      "version": "3.0.0"
+    },
+    "disable-status-bar": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-pn1tkYYjQD98Ds8ydbp7uFWx3TNlTgT8uYN5EGIyjcI="
+      },
+      "id": "b51ff956-6aea-47ab-80c7-d6c047c0d510",
+      "name": "Disable Status Bar",
+      "version": "1.0.0"
+    },
+    "doubleclickless": {
+      "commit": "f67b7023a504f43aadc83fed6d80024cb9013945",
+      "files": {
+        "chrome.css": "sha256-CWY2QtVVC2NwM+Nr7iNvOVKMCBm5Dm34lcMFE9+9f3E="
+      },
+      "id": "272850c0-36b4-4867-be8f-7c4b5942069f",
+      "name": "DoubleClickless",
+      "version": "1.0.0"
+    },
+    "extensions-list": {
+      "commit": "535df2585562890262c15d6709b9ea7b5f245dc2",
+      "files": {
+        "chrome.css": "sha256-x/AZwokNZ/T5cmLKGVfIZDV9ALiiXoR7yseGhErWb0M="
+      },
+      "id": "181e41d4-dfd3-410d-9a73-561381a2f77d",
+      "name": "Extensions List",
+      "version": "1.0.1"
+    },
+    "floating-history": {
+      "commit": "6d9437edf56de0b76c78884e2b3ad4abe57ff6b6",
+      "files": {
+        "chrome.css": "sha256-Yk9qDFzRhzmsb8jAsIe/oCFnewg0zKpHfyIREcI2Gwc=",
+        "preferences.json": "sha256-BvEEdMX16mg8zEHB2un7QjmeEFmbEi75tIDhMHvS5LY="
+      },
+      "id": "253a3a74-0cc4-47b7-8b82-996a64f030d5",
+      "name": "Floating History",
+      "preferences": {
+        "theme.floating_history.position": {
+          "default": "right",
+          "type": "string",
+          "values": [
+            "right",
+            "left"
+          ]
+        }
+      },
+      "version": "2.2.0"
+    },
+    "floating-status-bar": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-Gmtz54czKXENET6VAb87ydTZaHpGwnkGK+M4bALeEgE="
+      },
+      "id": "906c6915-5677-48ff-9bfc-096a02a72379",
+      "name": "Floating Status Bar",
+      "version": "1.0.0"
+    },
+    "ghost-tabs": {
+      "commit": "7efd9752435c486684732cf987b75bd6b318baa3",
+      "files": {
+        "chrome.css": "sha256-brjaxiZognh9yU5aSbJcvv40mZRzVsxCy+8z7ZVR89k=",
+        "preferences.json": "sha256-KoqJcVLeKnIZOiVPqHsh2YhYXBGWm0kxtLYkE58ITmo="
+      },
+      "id": "c01d3e22-1cee-45c1-a25e-53c0f180eea8",
+      "name": "Ghost Tabs",
+      "preferences": {
+        "mod.ghost_tabs.bw_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.ghost_tabs.opacity": {
+          "default": "50",
+          "type": "string"
+        },
+        "mod.ghost_tabs.saturation": {
+          "default": "0",
+          "type": "string"
+        }
+      },
+      "version": "1.1.0"
+    },
+    "hidden-reset-button": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-mqjUdaMdk/5Xz7US9DQl7VPyVGxkPRoxpnqLyxPY49Y="
+      },
+      "id": "0c3d77bf-44fc-47a6-a183-39205dfa5f7e",
+      "name": "Hidden Reset Button",
+      "version": "1.0.0"
+    },
+    "hide-extension-name": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-3NRYrckldCizct2spNSz0+USVTdJPKpvGQhMJWJyMtY="
+      },
+      "id": "cb15abdb-0514-4e09-8ce5-722cf1f4a20f",
+      "name": "Hide Extension Name",
+      "version": "1.0.0"
+    },
+    "hide-inactive-workspaces": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-jFBP/iECwHANxX8CKWMWCr7yNg0C2T4zDe+sJh6tOnk="
+      },
+      "id": "803c7895-b39b-458e-84f8-a521f4d7a064",
+      "name": "Hide Inactive Workspaces",
+      "version": "1.0.0"
+    },
+    "hide-toolbar": {
+      "commit": "9c0661be4690d74e4f3d00e5fd40f45d6791e159",
+      "files": {
+        "chrome.css": "sha256-TbdunPLRRikcQq1j/tqOpzJ94EZ3YKFQlsnwP++Ah/Y=",
+        "preferences.json": "sha256-cH6o757nQNq/g+FWofZHjF+ubNFQHU+ZMmVGfhO+Gz8="
+      },
+      "id": "e34745fd-2b7f-4c16-b03a-6e29e5c3f20a",
+      "name": "Hide Toolbar",
+      "preferences": {
+        "mod.devdinc.hide-navbar.animation.enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.devdinc.hide-navbar.element-seperation": {
+          "default": "var(--zen-element-separation)",
+          "type": "string"
+        },
+        "zen.view.compact.hide-toolbar": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.1"
+    },
+    "hideplugins": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-++DnPSFS7OtWcAUuwYI9BL+PhTweqSXIrQWqr44xG2s="
+      },
+      "id": "b430a958-cd66-4edd-b451-c6c7cfb7e160",
+      "name": "HidePlugins",
+      "version": "1.0.0"
+    },
+    "improved-collapsed-tabs": {
+      "commit": "15e8e65dfeaf274924f07169923810137ee77829",
+      "files": {
+        "chrome.css": "sha256-/W6h1bNdflTUx2/qf8gm1FznEztRnSFoFm0jTlipoeo=",
+        "preferences.json": "sha256-hLZABx0e/IE8iW8sWG0dkK5sHIT5qtOiabFiowZXdcU="
+      },
+      "id": "6437fd0d-07a4-479c-86ae-3053e3c3d3f6",
+      "name": "Improved Collapsed Tabs",
+      "preferences": {
+        "uc.theme.comptitle-default-text.enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.comptitle-enable-pinned.enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.tab_indicator.color": {
+          "default": "var(--tab-indicator-color)",
+          "type": "string"
+        },
+        "uc.theme.tab_indicator.width": {
+          "default": "4px",
+          "type": "string"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "lean": {
+      "commit": "53389136ca45d4bb0ae7aaefc76b381d9d6df5ad",
+      "files": {
+        "chrome.css": "sha256-lE9I83HF4fbS7c2t4d+kXxHLrBUTajUyF555RU7HJDA=",
+        "preferences.json": "sha256-GvxogoypoTZHb7MuQ+yU0WRjDdaHb9o4L4cMSX/Olnk="
+      },
+      "id": "1e86cf37-a127-4f24-b919-d265b5ce29a0",
+      "name": "Lean",
+      "preferences": {
+        "mod.lean.bookmarks": {
+          "type": "boolean"
+        },
+        "mod.lean.bottom-buttons": {
+          "type": "boolean"
+        },
+        "mod.lean.hide-zoom": {
+          "type": "boolean"
+        },
+        "mod.lean.ninja-top-buttons": {
+          "type": "boolean"
+        },
+        "mod.lean.pinned-ext": {
+          "type": "boolean"
+        },
+        "mod.lean.pinned-ext.workspaces": {
+          "type": "boolean"
+        },
+        "mod.lean.show-pageactions": {
+          "type": "boolean"
+        },
+        "mod.lean.show-translation": {
+          "type": "boolean"
+        },
+        "mod.lean.top-workspace": {
+          "type": "boolean"
+        }
+      },
+      "version": "3.1"
+    },
+    "left-close-button": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-6u5Aibf0wQIhtk416SdFTc++PYUPXki3sLR139zeOK8="
+      },
+      "id": "6f11c932-b992-433e-8c80-56a613cc511e",
+      "name": "Left close button",
+      "version": "1.0.0"
+    },
+    "left-side-glance-buttons": {
+      "commit": "95799351b6f7684bd586cea2ff6103d03189feb5",
+      "files": {
+        "chrome.css": "sha256-1DcVEcu7ApxZw+QZv34UpZBp9848bl+TwkgtoM+scls="
+      },
+      "id": "20e8cc78-3dac-4db0-81a4-814672fb50af",
+      "name": "Left Side Glance Buttons",
+      "version": "1.0.2"
+    },
+    "load-bar": {
+      "commit": "3a95ef2b26b73d4cf7655c92fc4d6a8e2afc9505",
+      "files": {
+        "chrome.css": "sha256-w8WQou8EObAaDX7CaY10dHxUK5yXBR2k/BmrjknGWjg="
+      },
+      "id": "ae7868dc-1fa1-469e-8b89-a5edf7ab1f24",
+      "name": "Load Bar",
+      "version": "1.0.0"
+    },
+    "navbar-margin": {
+      "commit": "8651b7173870521f16d4fee134161465af5cc657",
+      "files": {
+        "chrome.css": "sha256-RcFI+5ojFyFWZre9bYtcStEFCUMSZdCBhLZeyzv6ye8="
+      },
+      "id": "6c122084-c4ec-4c9e-8cc5-3d87c3a089cb",
+      "name": "NavBar Margin",
+      "version": "1.0.1"
+    },
+    "no-pinned-tab-reset-btn": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-PVN/p9Qjf+yf3A8ixABJGoYwujd4AprOEFFGrHqlsn8="
+      },
+      "id": "c45c4894-d6bd-47fc-997a-0c4d015334f1",
+      "name": "No pinned tab reset btn",
+      "version": "1.0.0"
+    },
+    "no-sidebar-scrollbar": {
+      "commit": "db13a9f42aeb0de5980a375fa9f5320c502e3671",
+      "files": {
+        "chrome.css": "sha256-JYEazpDB9v6tUrMGLoGLal8lBI1nz1KmsQEJrZ/k8Xc=",
+        "preferences.json": "sha256-ByL05nF3lkQZB2eugkJ8X1iS7C/NSaJRN7blz4iCrvg="
+      },
+      "id": "4ab93b88-151c-451b-a1b7-a1e0e28fa7f8",
+      "name": "No Sidebar Scrollbar",
+      "preferences": {
+        "theme.nosidebarscrollbar.before125b": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.8"
+    },
+    "no-top-sites": {
+      "commit": "1afe09404a3b9af66ca17d1fc4dce24b736ee8da",
+      "files": {
+        "chrome.css": "sha256-0jUHpWNkOqD0thTbJ7JdU7xJSZXr+ybrfLiDqsqBq9A=",
+        "preferences.json": "sha256-JH4WXrlbbaES8E599JAYTU8yoapNFh+AHq0srNxIp0c="
+      },
+      "id": "e122b5d9-d385-4bf8-9971-e137809097d0",
+      "name": "No Top Sites",
+      "preferences": {
+        "mod.ivaon.urlbar.hide_results": {
+          "default": "0",
+          "type": "string",
+          "values": [
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      },
+      "version": "1.1.0"
+    },
+    "nohighlightsplit": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-KpYIZkAITbEyTXF1SSHArfQ/FcN2Xx5MfTRS/tEucWY="
+      },
+      "id": "f50841b2-5e4a-4534-985d-b7f7b96088c2",
+      "name": "NoHighlightSplit",
+      "version": "1.1.0"
+    },
+    "old-navigation-buttons": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-EGwuI+eC0jtMfIPkBFPWjccX8zb8ngU38LAaqv9DWWc="
+      },
+      "id": "dbe05f83-b471-4278-a3f9-e5ed244b0d6c",
+      "name": "Old navigation buttons",
+      "version": "1.0.0"
+    },
+    "only-close-on-hover": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-EgV0XiFGUPfQrWh7zMtcYpjbO+NAXdfM6l+doJqzBI4="
+      },
+      "id": "4596d8f9-f0b7-4aeb-aa92-851222dc1888",
+      "name": "Only Close On Hover",
+      "version": "1.0.0"
+    },
+    "only-reset-on-hover": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-IronQtTxdn46h/+kHBV5n/Q02NN3ZYzSCkZVM2B7k+Q="
+      },
+      "id": "ae051a40-3e3a-429a-a6f4-199a28b18a75",
+      "name": "Only Reset On Hover",
+      "version": "1.0.0"
+    },
+    "pimp-your-pip": {
+      "commit": "8e9c7491e4c431b90b611ebf12388e3bd40df25b",
+      "files": {
+        "chrome.css": "sha256-e6kg5dghq1UFTGpR2VE0Meyd9gYzpHRM7bNH6GXhFu0="
+      },
+      "id": "599a1599-e6ab-4749-ab22-de533860de2c",
+      "name": "Pimp your PiP",
+      "version": "1.0.0"
+    },
+    "private-mode-highlighting": {
+      "commit": "28d39fca60ec45db6a54cef9c9ba56d08ebf13c4",
+      "files": {
+        "chrome.css": "sha256-ISYL4r4hk0FwR8sxNdCb3oJFZfOkVe8+n7ZUc+NA6VQ=",
+        "preferences.json": "sha256-VOW5txr+UGk2rYa7WruLw6E1mDLC3LtQPlLjQXl+Lz0="
+      },
+      "id": "58649066-2b6f-4a5b-af6d-c3d21d16fc00",
+      "name": "Private Mode Highlighting",
+      "preferences": {
+        "uc.private-browsing-top-bar.border-style": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "default",
+            "thin"
+          ]
+        },
+        "uc.private-browsing-top-bar.color": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "default",
+            "match-zen",
+            "blue",
+            "teal",
+            "green",
+            "yellow",
+            "orange",
+            "brown",
+            "red",
+            "pink"
+          ]
+        },
+        "uc.private-browsing-top-bar.hide-icon": {
+          "type": "boolean"
+        },
+        "uc.private-browsing-top-bar.highlighting-style": {
+          "default": "gradient",
+          "type": "string",
+          "values": [
+            "gradient",
+            "solid"
+          ]
+        }
+      },
+      "version": "1.0.5"
+    },
+    "quietify": {
+      "commit": "084e22b9adf3c68295407f75e4054199ac349f76",
+      "files": {
+        "chrome.css": "sha256-ujkiKo8LV+z7408/rEeyWaOYkn4QBwRR9uLjjgNnM4Y="
+      },
+      "id": "fd24f832-a2e6-4ce9-8b19-7aa888eb7f8e",
+      "name": "Quietify",
+      "version": "1.1.0"
+    },
+    "remove-tab-x": {
+      "commit": "8375239f7e1e9ce5d761826e8e0ef86222aa6a82",
+      "files": {
+        "chrome.css": "sha256-XezxtsJ2mM8zJ1hDMina0qRoOkmwzrK6fBrtEDUfVAc=",
+        "preferences.json": "sha256-+rbIKHQPIShkOXHEriJH7h6H1Raxpv/6g4PZP4NH/9g="
+      },
+      "id": "1b88a6d1-d931-45e8-b6c3-bfdca2c7e9d6",
+      "name": "Remove Tab X",
+      "preferences": {
+        "mod.remove-tab-x.scope": {
+          "default": "all",
+          "type": "string",
+          "values": [
+            "all",
+            "pinned"
+          ]
+        }
+      },
+      "version": "1.1.1"
+    },
+    "secret-theme": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-Ir768z1wmKHViqGm4vaetuf3tuCRsOifhyQaBiUf4iU="
+      },
+      "id": "daf345ec-9a89-4b5d-9d41-47df562e29c9",
+      "name": "Secret Theme",
+      "version": "1.0.1"
+    },
+    "sidebar-expand-on-hover": {
+      "commit": "923308db79327ddd41dafd2b013f71d23e2fdc81",
+      "files": {
+        "chrome.css": "sha256-iB011xCp35Rs2cE7vK/dMkMQ6JdvRiDeSIger04f1uU=",
+        "preferences.json": "sha256-j0p6SP+CLKc41AgKLBszkMzRSEHPtWeQ4PaDMP6u1lw="
+      },
+      "id": "bd92a9a0-1c00-4187-a66e-94c389fa5a59",
+      "name": "Sidebar Expand on Hover",
+      "preferences": {
+        "mod.autoexpand.animation_delay": {
+          "default": "0ms",
+          "type": "string"
+        },
+        "mod.autoexpand.animation_duration": {
+          "default": "200ms",
+          "type": "string"
+        },
+        "mod.autoexpand.collapse_delay": {
+          "default": "100ms",
+          "type": "string"
+        },
+        "mod.autoexpand.collapsed_width": {
+          "default": "45px",
+          "type": "string"
+        },
+        "mod.autoexpand.essentials_vertical": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.autoexpand.expanded_width": {
+          "default": "250px",
+          "type": "string"
+        },
+        "mod.autoexpand.fade_sleeping_tabs": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.autoexpand.hide_workspace_indicator": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.autoexpand.performance_mode": {
+          "default": "balanced",
+          "type": "string",
+          "values": [
+            "fancy",
+            "balanced",
+            "potato"
+          ]
+        },
+        "mod.autoexpand.remove_line_separator": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "sleek-border": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-i9EHN7oKbJYVZiiTr9Krm56ih40cV7nhaZOrchJs0Eg="
+      },
+      "id": "bc25808c-a012-4c0d-ad9a-aa86be616019",
+      "name": "sleek border",
+      "version": "1.0.0"
+    },
+    "smaller-compact-mode": {
+      "commit": "01535761d528b55de7743c567574ad0694be43f8",
+      "files": {
+        "chrome.css": "sha256-Sve4X/3njU6V8HX3m5Zl9Ptm2NTjJv033VBKZZeGWJE=",
+        "preferences.json": "sha256-2ugn0Lgo4TMsgdgPidsFgUwejOMLcR6QPJ3yWKLze1w="
+      },
+      "id": "5941aefd-67b0-453d-9b62-9071a31cbb0d",
+      "name": "Smaller Compact Mode",
+      "preferences": {
+        "theme.smaller_compact_mode.sidebar_height": {
+          "default": "70",
+          "type": "string"
+        }
+      },
+      "version": "1.0.5"
+    },
+    "smaller-zen-toast-popup": {
+      "commit": "fa0057188b5dca6dc5baece2c65ac6266ddc73ca",
+      "files": {
+        "chrome.css": "sha256-MTfwklr5npd76KlO6/BZWOwUZ94p0EB0P45iZuzeW6s=",
+        "preferences.json": "sha256-61z6MOCBAzto6G3XPET7KzQ67GKJPCO9/zlQMV+cQC8="
+      },
+      "id": "e51b85e6-cef5-45d4-9fff-6986637974e1",
+      "name": "smaller zen toast popup",
+      "preferences": {
+        "mod.zentoast.background_opacity": {
+          "default": "0.3",
+          "type": "string",
+          "values": [
+            "0.1",
+            "0.2",
+            "0.3",
+            "0.4",
+            "0.5",
+            "0.6"
+          ]
+        },
+        "mod.zentoast.border_opacity": {
+          "default": "0.3",
+          "type": "string",
+          "values": [
+            "0.1",
+            "0.2",
+            "0.3",
+            "0.4",
+            "0.5",
+            "0.6"
+          ]
+        },
+        "mod.zentoast.text_opacity": {
+          "default": "0.3",
+          "type": "string",
+          "values": [
+            "0.1",
+            "0.2",
+            "0.3",
+            "0.4",
+            "0.5",
+            "0.6"
+          ]
+        }
+      },
+      "version": "1.1.1"
+    },
+    "super-sleek-ui": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-8vFtdikT0tQCqgA91SPSCQTjInkhyWwDSB1ngG1AOeM="
+      },
+      "id": "570afd9d-96fa-48b5-bad3-0c106757cce9",
+      "name": "Super Sleek UI",
+      "version": "1.0.1"
+    },
+    "superpins": {
+      "commit": "458fdf27f45a77b3896218be9bd65e4c4c6da793",
+      "files": {
+        "chrome.css": "sha256-aujZwUs282+//Wfon3w90V/ll79PfKJPt21XTajPJDc=",
+        "preferences.json": "sha256-VEQgMCjUJA4GUl4zg8xxvkhxo4vGz1PUk0XbidfJF6w="
+      },
+      "id": "ad97bb70-0066-4e42-9b5f-173a5e42c6fc",
+      "name": "SuperPins",
+      "preferences": {
+        "browser.sessionstore.restore_pinned_tabs_on_demand": {
+          "type": "boolean"
+        },
+        "mod.superpins.essentials.grid-count": {
+          "default": "1",
+          "type": "string"
+        },
+        "mod.superpins.pins.active-bg": {
+          "type": "string"
+        },
+        "mod.superpins.pins.grid-count": {
+          "default": "1",
+          "type": "string"
+        },
+        "uc.essentials.auto-grow": {
+          "type": "boolean"
+        },
+        "uc.essentials.box-like-corners": {
+          "type": "boolean"
+        },
+        "uc.essentials.color-scheme": {
+          "type": "string",
+          "values": [
+            "transparent"
+          ]
+        },
+        "uc.essentials.gap": {
+          "default": "Normal",
+          "type": "string",
+          "values": [
+            "Small",
+            "Normal",
+            "Big"
+          ]
+        },
+        "uc.essentials.grid-count": {
+          "type": "boolean"
+        },
+        "uc.essentials.position": {
+          "type": "string",
+          "values": [
+            "bottom"
+          ]
+        },
+        "uc.essentials.same-height": {
+          "type": "boolean"
+        },
+        "uc.essentials.transition-bg": {
+          "type": "boolean"
+        },
+        "uc.essentials.transition-speed": {
+          "default": "100ms",
+          "type": "string"
+        },
+        "uc.essentials.width": {
+          "default": "Normal",
+          "type": "string",
+          "values": [
+            "Thin",
+            "Normal",
+            "Wide"
+          ]
+        },
+        "uc.favicon.size": {
+          "type": "string",
+          "values": [
+            "small",
+            "normal",
+            "large"
+          ]
+        },
+        "uc.pinned.height": {
+          "type": "string",
+          "values": [
+            "small",
+            "normal",
+            "large"
+          ]
+        },
+        "uc.pins.active-bg": {
+          "type": "boolean"
+        },
+        "uc.pins.auto-grow": {
+          "type": "boolean"
+        },
+        "uc.pins.bg": {
+          "type": "boolean"
+        },
+        "uc.pins.essentials-layout": {
+          "type": "boolean"
+        },
+        "uc.pins.grid-count": {
+          "type": "boolean"
+        },
+        "uc.pins.legacy-layout": {
+          "type": "boolean"
+        },
+        "uc.pins.separator-at-bottom": {
+          "type": "boolean"
+        },
+        "uc.pins.stay-at-top": {
+          "type": "boolean"
+        },
+        "uc.pins.transition-bg": {
+          "type": "boolean"
+        },
+        "uc.pins.transition-speed": {
+          "default": "100ms",
+          "type": "string"
+        },
+        "uc.remove-sidebar-scrollbar": {
+          "type": "boolean"
+        },
+        "uc.superpins.border": {
+          "type": "string",
+          "values": [
+            "pins",
+            "essentials",
+            "both"
+          ]
+        },
+        "uc.tabs.dim-type": {
+          "type": "string",
+          "values": [
+            "both",
+            "icons",
+            "text"
+          ]
+        },
+        "uc.tabs.show-separator": {
+          "type": "string",
+          "values": [
+            "never",
+            "pinned-shown",
+            "essentials-shown"
+          ]
+        },
+        "uc.tabs.strikethrough-on-pending": {
+          "type": "boolean"
+        },
+        "uc.workspace.current.icon.size": {
+          "type": "string",
+          "values": [
+            "small",
+            "normal",
+            "large"
+          ]
+        },
+        "uc.workspace.icon.size": {
+          "type": "string",
+          "values": [
+            "x-small",
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "zen.workspaces.indicator-name-center": {
+          "type": "boolean"
+        },
+        "zen.workspaces.indicator-position": {
+          "type": "string",
+          "values": [
+            "top",
+            "bottom"
+          ]
+        },
+        "zen.workspaces.show-workspace-indicator": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "version": "1.7.0"
+    },
+    "tab-numbers": {
+      "commit": "de0b36a48d5378e7cd328221b9f41bf408453ebb",
+      "files": {
+        "chrome.css": "sha256-3PDpDoy/iJ/4zcjKSpih2gRPv6hbD2a3BR4FeSS0Uw4=",
+        "preferences.json": "sha256-DiqQvNhFfz7tPzRCafsK76vdAPXWYVYf9U6sqm3UPQg="
+      },
+      "id": "22c9ec3b-7c62-46ae-991f-c8fff5046829",
+      "name": "Tab Numbers",
+      "preferences": {
+        "uc.theme.background_shape": {
+          "default": "ModeratelyRounded",
+          "type": "string",
+          "values": [
+            "Square",
+            "SlightlyRounded",
+            "ModeratelyRounded",
+            "FullyRounded",
+            "Circle"
+          ]
+        },
+        "uc.theme.bold-text-enable.enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.compact_side": {
+          "default": "Right",
+          "type": "string",
+          "values": [
+            "Right",
+            "Left"
+          ]
+        },
+        "uc.theme.custom_color_enabled": {
+          "type": "boolean"
+        },
+        "uc.theme.expanded_side": {
+          "default": "Right",
+          "type": "string",
+          "values": [
+            "Right",
+            "Left"
+          ]
+        },
+        "uc.theme.font_size": {
+          "default": "Medium",
+          "type": "string",
+          "values": [
+            "XSmall",
+            "Small",
+            "Medium",
+            "Large",
+            "XLarge"
+          ]
+        },
+        "uc.theme.number_background_color": {
+          "type": "string"
+        },
+        "uc.theme.number_color": {
+          "type": "string"
+        }
+      },
+      "version": "1.0.8"
+    },
+    "tab-preview-enhanced": {
+      "commit": "9f17315c7d7d7fadb4acbf367682cd9d5e79a370",
+      "files": {
+        "chrome.css": "sha256-zFPn5R/Yln26r+5EK1lLQ5n1Wy0Q2kdgXffIQNMOE2k=",
+        "preferences.json": "sha256-Y2yMDDYXLGWjEYU+6kFeA1IE5Xm8D5XwwmamjbI6Jss="
+      },
+      "id": "87196c08-8ca1-4848-b13b-7ea41ee830e7",
+      "name": "Tab Preview Enhanced",
+      "preferences": {
+        "zen.mods.TabPreviewEnhanced.borderRadiusAmount": {
+          "default": "10px",
+          "type": "string"
+        },
+        "zen.mods.TabPreviewEnhanced.enabledBackgroundNative": {
+          "default": true,
+          "type": "boolean"
+        },
+        "zen.mods.TabPreviewEnhanced.enabledCustomBorderRadius": {
+          "default": true,
+          "type": "boolean"
+        },
+        "zen.mods.TabPreviewEnhanced.enabledMargins": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "version": "1.1.0"
+    },
+    "tab-text-size": {
+      "commit": "539e8ff77b5d8e485f85900c0d22d940eea38560",
+      "files": {
+        "chrome.css": "sha256-0jpCLnsZWVCmjIVMghysIqDyAXE+0KsHrFHh+LgKxx4=",
+        "preferences.json": "sha256-mFAXe5cNUAGFIRQ0pPHYQ08+tu/QprMjQF2gj8DemEU="
+      },
+      "id": "d868eaf4-cefc-4f41-8f1c-1f603726d2fa",
+      "name": "Tab Text Size",
+      "preferences": {
+        "uc.tabtextsize.tabgroup": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "6",
+            "8",
+            "10",
+            "default",
+            "14",
+            "16",
+            "18",
+            "20",
+            "22"
+          ]
+        },
+        "uc.tabtextsize.textsize": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "8",
+            "10",
+            "default",
+            "14",
+            "16",
+            "18",
+            "20",
+            "22"
+          ]
+        },
+        "uc.tabtextsize.workspaceheader": {
+          "default": "default",
+          "type": "string",
+          "values": [
+            "6",
+            "8",
+            "default",
+            "12",
+            "14",
+            "16",
+            "18",
+            "20",
+            "22"
+          ]
+        }
+      },
+      "version": "1.1.0"
+    },
+    "tab-title-fixes": {
+      "commit": "5df71894414592709fc3e0f797347c8ba1abc5b8",
+      "files": {
+        "chrome.css": "sha256-MQXAINoUm+bUIcMnbD3LEAIA6e+wnDeAbPkHq7J+Eik=",
+        "preferences.json": "sha256-HzM/Q95/eR5jIuno4ci9suzl+0KqDjigbLVsiLroeqY="
+      },
+      "id": "7190e4e9-bead-4b40-8f57-95d852ddc941",
+      "name": "Tab title fixes",
+      "preferences": {
+        "psu.tab_title_fixes.font_size": {
+          "default": "13px",
+          "type": "string"
+        },
+        "psu.tab_title_fixes.pending_opacity": {
+          "default": "0.55",
+          "type": "string"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "tidy-popup": {
+      "commit": "b51937cb1ea4f51ebc47dad447959d173700a923",
+      "files": {
+        "chrome.css": "sha256-Up0LLufaavMkBqX/s+qBqvrT/zLxNOXDAp2aHQhMq2Q=",
+        "preferences.json": "sha256-GcnHM4mkX4dFRfStlS7HDn16wU7xdLLEVyCWbd+FIF4="
+      },
+      "id": "79dde383-4fe7-404a-a8e6-9be440022542",
+      "name": "Tidy Popup",
+      "preferences": {
+        "mod.tidypopup.hovercolor": {
+          "default": "rgba(80, 80, 250, 1)",
+          "type": "string"
+        },
+        "mod.tidypopup.usecustomhovercolor": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "titlebarbutton-ui-tweaks": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-Sp8VNKwk1l3LuROsremFZMzZLcHIZUiHThcOdunr3zc="
+      },
+      "id": "180d9426-a020-4bd7-98ec-63f957291119",
+      "name": "TitleBarButton UI Tweaks",
+      "version": "1.0.1"
+    },
+    "trackpad-animation": {
+      "commit": "fa0057188b5dca6dc5baece2c65ac6266ddc73ca",
+      "files": {
+        "chrome.css": "sha256-BYDCayR61Iwo3weHi38vXEpjKCDVmIhr6FUJxyHiWws=",
+        "preferences.json": "sha256-hoh3JjEKXZAKeaTDHR+LWuUW2Exna6DbAuOQ4XqaBfE="
+      },
+      "id": "8039de3b-72e1-41ea-83b3-5077cf0f98d1",
+      "name": "Trackpad Animation",
+      "preferences": {
+        "border-shadow-disabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "tab-shadow-enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "user-browser-ease-reset": {
+          "default": "0.2, 1.4, 0.3, 1",
+          "type": "string"
+        },
+        "user-browser-ease-swipe": {
+          "default": "0.3, 1.2, 0.5, 1",
+          "type": "string"
+        },
+        "user-browser-scale": {
+          "default": "0.98",
+          "type": "string"
+        },
+        "user-tab-movement": {
+          "default": "2%",
+          "type": "string"
+        },
+        "user-tab-radius": {
+          "default": "8px",
+          "type": "string"
+        }
+      },
+      "version": "1.2.1"
+    },
+    "transparent-zen": {
+      "commit": "4590521558709d1aabf8c1c430b1df1ac58d0921",
+      "files": {
+        "chrome.css": "sha256-QVHS6ypIBv6KYKW06A3JIGgH/FQJjnoW1mTtQOfWJ4Y=",
+        "preferences.json": "sha256-qNlYG4/LXklx1oz3IiImMOzI+gaJrF1gdyVc1ZEGcD8="
+      },
+      "id": "642854b5-88b4-4c40-b256-e035532109df",
+      "name": "Transparent Zen",
+      "preferences": {
+        "browser.tabs.allow_transparent_browser": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_bg_blur": {
+          "default": "3px",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_bg_color_enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_bg_img": {
+          "default": "url('https://github.com/sameerasw/my-internet/blob/main/wallpapers/zen-coral-01.jpeg?raw=true')",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_bg_img_enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_bg_img_not_fullscreen": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_bg_opacity": {
+          "default": "0.8",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_compact_sidebar_width": {
+          "default": "165px",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_no_shadow": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_notab_img": {
+          "default": "url('https://github.com/sameerasw/my-internet/blob/main/wave-light.png?raw=true')",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_notab_img_opacity": {
+          "default": "1",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_notab_img_size": {
+          "default": "150px",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_tab_switch_anim": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_trackpad_anim": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_transparency_color": {
+          "default": "#00000000",
+          "type": "string"
+        },
+        "mod.sameerasw.zen_transparent_glance_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_transparent_sidebar_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mod.sameerasw.zen_urlbar_zoom_anim": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mod.sameerasw_zen_animations": {
+          "default": "1",
+          "type": "string",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "mod.sameerasw_zen_compact_sidebar_type": {
+          "default": "0",
+          "type": "string",
+          "values": [
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        "mod.sameerasw_zen_empty_tab_logo": {
+          "default": "0",
+          "type": "string",
+          "values": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "mod.sameerasw_zen_light_tint": {
+          "default": "2",
+          "type": "string",
+          "values": [
+            "1",
+            "2"
+          ]
+        },
+        "zen.view.grey-out-inactive-windows": {
+          "default": false,
+          "type": "boolean"
+        },
+        "zen.widget.linux.transparency": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "version": "1.17.16"
+    },
+    "vertical-split-tab-groups": {
+      "commit": "43ef4157bf4a64516ac02500f3d50297c9b76592",
+      "files": {
+        "chrome.css": "sha256-SLevyoapSheLMvK9UHARlW112kmCcWBwKDiF/PQgFQs="
+      },
+      "id": "4c2bec61-7f6c-4e5c-bdc6-c9ad1aba1827",
+      "name": "Vertical Split Tab Groups",
+      "version": "1.1.1"
+    },
+    "winter-spirit": {
+      "commit": "253ec90e42bb381c53c926bdadd0a879487b39d9",
+      "files": {
+        "chrome.css": "sha256-3qPUU0sd9aKptjN+Ih9GxOXvGaFCOWGMxMelMRhCGD0=",
+        "preferences.json": "sha256-Z6XmGK1eeX/uwFGXCyqCmR3UpsqI4v2X+Oz2t/b8BXc="
+      },
+      "id": "5f12d02a-c692-4f9c-b1f3-cd92782bab02",
+      "name": "Winter Spirit",
+      "preferences": {
+        "zen.mods.WinterSpirit.duration": {
+          "default": "30s",
+          "type": "string"
+        },
+        "zen.mods.WinterSpirit.snowflakeSize": {
+          "default": "350px",
+          "type": "string"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "zen-back-forward": {
+      "commit": "2b52886c65a42485cb570c49c6fffec8a148f892",
+      "files": {
+        "chrome.css": "sha256-hvVOFYDFaElhZFpHmSOXX6jl1Z8jYjzqvTpqS6B2ahM="
+      },
+      "id": "c8d9e6e6-e702-4e15-8972-3596e57cf398",
+      "name": "Zen Back Forward",
+      "version": "1.0.0"
+    },
+    "zen-colored-picker": {
+      "commit": "cbce033d156bc60110086efa0b99563a86b1d321",
+      "files": {
+        "chrome.css": "sha256-bwMpiqbJ/qIoKXINxKs1pSZX8ZmVEvoGAOb0Gx6CC7g=",
+        "preferences.json": "sha256-SDMHuk7o9xU19vGJk194GwSDCIGfO5ErVApX0jd7jdw="
+      },
+      "id": "03a8e7ef-cf00-4f41-bf24-a90deeafc9db",
+      "name": "Zen Colored Picker",
+      "preferences": {
+        "nova.color.picker-frame": {
+          "type": "boolean"
+        },
+        "nova.color.picker-gradient-new": {
+          "default": true,
+          "type": "boolean"
+        },
+        "nova.color.picker-gradient-old": {
+          "type": "boolean"
+        },
+        "nova.color.picker-grid": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "version": "2.0.1"
+    },
+    "zen-context-menu": {
+      "commit": "65a35f2fe25ce175f8fab0d21934f52916419a97",
+      "files": {
+        "chrome.css": "sha256-l1LLGTplabcbCwB552BK0h4nOHEVTBAlsjHbivQSAss=",
+        "preferences.json": "sha256-XQUXzUYt3/QLRzZXnZTKB3HbRnvVQWXWh+LokmM0jZI="
+      },
+      "id": "81fcd6b3-f014-4796-988f-6c3cb3874db8",
+      "name": "Zen Context Menu",
+      "preferences": {
+        "uc.fixcontext.applyzenaccent": {
+          "type": "boolean"
+        },
+        "uc.fixcontext.applyzengradient": {
+          "type": "boolean"
+        },
+        "uc.fixcontext.ergonomicsfortabs": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.fixcontext.restoreicons": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.askchatbot": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.audiovideo": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.bookmark": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.checkspelling": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.closetab": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.copylink": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.duplicatetab": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.frame": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.icons": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.image": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.inspect": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.mutetab": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.navigation": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.newcontainer": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.pin": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.printselection": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.reloadtab": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.savelink": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.screenshot": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.search": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.searchinpriv": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.selectalltabs": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.selectalltext": {
+          "default": true,
+          "type": "boolean"
+        },
+        "uc.hidecontext.sendtodevice": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.separators": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.translate": {
+          "type": "boolean"
+        },
+        "uc.hidecontext.unloadactions": {
+          "type": "boolean"
+        }
+      },
+      "version": "3.1"
+    },
+    "zen-minimal-exit-menu": {
+      "commit": "680929f836c9d95eac1cdd278835b404ca683737",
+      "files": {
+        "chrome.css": "sha256-wzqpJoJtAacmntz+hBIcmhUk2/4QPTzDOdrNIS3YA8U=",
+        "preferences.json": "sha256-hb2tSK1P8aR48f+ptrKc0khYcKiHB61gfxvGn5u8qf4="
+      },
+      "id": "6cd4bca9-f17d-4461-b554-844d69a4887c",
+      "name": "Zen Minimal Exit Menu",
+      "preferences": {
+        "theme.zen-minimal-exit-menu.enable-icon-visibility": {
+          "default": true,
+          "type": "boolean"
+        },
+        "theme.zen-minimal-exit-menu.enable-macos-identic": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "version": "1.0.5"
+    }
+  }
+}

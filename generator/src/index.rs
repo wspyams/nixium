@@ -237,7 +237,7 @@ fn compare(before: &Path, after: &Path, allow_changes: bool) -> Result<Index> {
 }
 
 /// A text of somebody else, without what Markdown or a log could take for something else
-fn plain(text: &str) -> String {
+pub fn plain(text: &str) -> String {
     let is_plain =
         |character: &char| character.is_alphanumeric() || " .,:;!?'&+-".contains(*character);
     text.chars().filter(is_plain).collect()

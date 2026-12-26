@@ -6,6 +6,7 @@ mod extensions;
 mod features;
 mod firefox;
 mod index;
+mod mods;
 mod names;
 mod net;
 mod policies;
@@ -45,6 +46,14 @@ enum Args {
     Waterfox {
         /// File to write
         #[arg(default_value = "data/waterfox.json")]
+        file: PathBuf,
+    },
+    /// Writes what the mods in the store of Zen are
+    Mods {
+        /// Only check them, against this repository before the change
+        #[arg(long)]
+        check: Option<PathBuf>,
+        #[arg(default_value = "data/mods.json")]
         file: PathBuf,
     },
     /// Writes the settings of extensions
@@ -119,6 +128,10 @@ fn main() -> Result<()> {
     match Args::parse() {
         Args::Browsers { sources, out } => browsers(&sources, &out),
         Args::Waterfox { file } => write(&file, waterfox::newest()?),
+        Args::Mods { check, file } => match check {
+            Some(before) => mods::check(&before, &file),
+            None => write(&file, json!({ "mods": mods::update(&mods::read(&file)?)? })),
+        },
         Args::Extensions {
             update,
             definitions,
