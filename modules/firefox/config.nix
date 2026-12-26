@@ -212,16 +212,21 @@ let
         const declared = JSON.parse(${builtins.toJSON (builtins.toJSON declared)});
       '';
     in
-    pkgs.runCommandLocal "nixium-${name}.js" { nativeBuildInputs = [ pkgs.esbuild ]; } ''
-      cd ${./scripts}
+    pkgs.runCommandLocal "nixium-${name}.js"
       {
-        echo "{"
-        cat ${json}
-        # Firefox ESR, the oldest version in nixpkgs
-        esbuild ${name}.ts --bundle --format=iife --target=firefox153
-        echo "}"
-      } > "$out"
-    '';
+        nativeBuildInputs = [ pkgs.esbuild ];
+        passthru = { inherit name declared; };
+      }
+      ''
+        cd ${./scripts}
+        {
+          echo "{"
+          cat ${json}
+          # Firefox ESR, the oldest version in nixpkgs
+          esbuild ${name}.ts --bundle --format=iife --target=firefox153
+          echo "}"
+        } > "$out"
+      '';
 in
 {
   allPolicies = mergePolicies false ([ presetPolicies ] ++ policies);
