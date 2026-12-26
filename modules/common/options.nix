@@ -23,9 +23,33 @@ let
       internal = true;
       readOnly = true;
     };
+
+  preferenceOptions = {
+    preferences = mkSettings specs.preferences ''
+      Settings of a profile. They can be changed in the browser, until they are applied again.
+    '';
+    extraPreferences = mkExtra ''
+      Preferences without an option in `preferences`. `chrome://prefs-internals` lists them all.
+    '';
+  };
+
+  profile = {
+    imports = [
+      (lib.modules.importApply ./shortcuts.nix {
+        specs = {
+          inherit (specs) preferences;
+          policies = { };
+          localState = { };
+          aliases = { };
+        };
+      })
+    ];
+    options = preferenceOptions;
+    config._module.args = { inherit pkgs; };
+  };
 in
 {
-  options = {
+  options = preferenceOptions // {
     enable = lib.mkEnableOption browser.name;
 
     package = mkOption {
@@ -57,6 +81,17 @@ in
       ];
       description = "Profile directories that get the preferences.";
     };
+    profileSettings = mkOption {
+      type = types.attrsOf (types.submodule profile);
+      default = { };
+      example = {
+        "Profile 1".doNotTrack = true;
+      };
+      description = ''
+        Preferences of single profile directories. They go before those of all profiles. Turning on
+        something that a preset turns off lifts its policy for every profile.
+      '';
+    };
 
     policies =
       mkSettings specs.policies "Policies. They apply to every profile and cannot be changed in the browser."
@@ -66,17 +101,11 @@ in
           (mkAliases specs)
         ];
       };
-    preferences = mkSettings specs.preferences ''
-      Settings of a profile. They can be changed in the browser, until they are applied again.
-    '';
     localState = mkSettings specs.localState ''
       Settings that all profiles share. They can be changed in the browser, until they are applied again.
     '';
 
     extraPolicies = mkExtra "Policies without an option in `policies`.";
-    extraPreferences = mkExtra ''
-      Preferences without an option in `preferences`. `chrome://prefs-internals` lists them all.
-    '';
     extraLocalState = mkExtra ''
       Shared settings without an option in `localState`, such as `browser.enabled_labs_experiments`
       for `chrome://flags`.

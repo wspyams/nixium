@@ -137,14 +137,18 @@ let
           off
         ]
       )
-      [
-        config.policies
-        config.preferences
-        config.localState
-        config.extraPolicies
-        config.extraPreferences
-        config.extraLocalState
-      ];
+      (
+        [
+          config.policies
+          config.localState
+          config.extraPolicies
+          config.extraLocalState
+        ]
+        ++ lib.concatMap (settings: [
+          settings.preferences
+          settings.extraPreferences
+        ]) ([ config ] ++ lib.attrValues config.profileSettings)
+      );
 
   # Weaker than `mkDefault`, stronger than the default of an option
   turnOff = lib.mapAttrs (

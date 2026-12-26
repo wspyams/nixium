@@ -12,7 +12,21 @@ let
 
   declared = lib.filterAttrs (_: value: value != null);
   policies = removeAttrs (declared config.policies) (lib.attrNames specs.aliases);
-  preferences = declared config.preferences // config.extraPreferences;
+
+  preferencesOf =
+    settings:
+    let
+      preferences = declared settings.preferences // settings.extraPreferences;
+      show = preferences."bookmark_bar.show_on_all_tabs" or null;
+    in
+    # When `show` is on, Chromium copies it here once and then only follows this
+    lib.optionalAttrs (show != null && specs.preferences ? "bookmark_bar.visibility_state") {
+      "bookmark_bar.visibility_state" = if show then 0 else 1;
+    }
+    // preferences;
+  preferences =
+    lib.genAttrs config.profiles (_: preferencesOf config)
+    // lib.mapAttrs (_: profile: preferencesOf config // preferencesOf profile) config.profileSettings;
 
   extensionSettings =
     policies.ExtensionSettings or { }
@@ -57,7 +71,7 @@ let
     {
       "Local State" = declared config.localState // config.extraLocalState;
     }
-    // lib.genAttrs' config.profiles (profile: lib.nameValuePair "${profile}/Preferences" preferences)
+    // lib.mapAttrs' (profile: lib.nameValuePair "${profile}/Preferences") preferences
   );
 
   package =
@@ -81,7 +95,7 @@ in
   );
 
   trackedPreferences = lib.intersectLists (lib.importJSON ../../data/tracked.json).preferences (
-    lib.attrNames preferences
+    lib.attrNames (lib.mergeAttrsList (lib.attrValues preferences))
   );
 
   apply = pkgs.writeShellApplication {

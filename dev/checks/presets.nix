@@ -65,7 +65,6 @@ testers.testEqualContents {
     google-chrome.HelpMeWriteSettings = 2;
     helium = {
       MetricsReportingEnabled = false;
-      UrlKeyedAnonymizedDataCollectionEnabled = false;
       "helium.crash_reporting.mode" = -1;
     };
     microsoft-edge = {
@@ -96,6 +95,7 @@ testers.testEqualContents {
       helium = {
         telemetry = false;
         crashReports = "off";
+        profileSettings."Profile 1".preferences."url_keyed_anonymized_data_collection.enabled" = true;
       };
       microsoft-edge = {
         telemetry = false;
