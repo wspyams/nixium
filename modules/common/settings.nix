@@ -96,4 +96,12 @@ in
       default = { };
       inherit description;
     };
+
+  mkInternal =
+    type:
+    mkOption {
+      inherit type;
+      internal = true;
+      readOnly = true;
+    };
 }

@@ -8,6 +8,7 @@ lib.mapAttrs' (
   file: _:
   lib.nameValuePair (lib.removeSuffix ".nix" file) (
     {
+      engine = "chromium";
       linuxOnly = false;
       userExtensions = true;
       crx = true;

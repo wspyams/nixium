@@ -28,12 +28,7 @@ in
       type = lib.types.submodule {
         imports = [
           ./options.nix
-          ./config.nix
-          (lib.modules.importApply ./presets.nix {
-            inherit id;
-            inherit (specs) vendors;
-          })
-          (lib.modules.importApply ./shortcuts.nix { inherit specs; })
+          (lib.modules.importApply (../. + "/${browser.engine}") { inherit id specs; })
         ];
         _module.args = {
           inherit
