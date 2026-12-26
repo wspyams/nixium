@@ -19,7 +19,7 @@ let
           missing = those (ext: ext.crx == null);
           forced = those (ext: ext.mode == "force_installed");
         in
-        lib.optional (missing != "") (
+        lib.optional (missing != "" && !browser.webStore.enable) (
           if isDarwin then
             ''
               programs.nixium.${id}: this browser does not install extensions on macOS, so not these:
@@ -28,7 +28,7 @@ let
           else
             ''
               programs.nixium.${id}: this browser only installs extensions that have `crx`, so not these:
-              ${missing}
+              ${missing}. With `webStore.enable`, you can add them from the Chrome Web Store.
             ''
         )
         ++ lib.optional (forced != "") ''

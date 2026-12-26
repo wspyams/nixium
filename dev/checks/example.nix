@@ -25,9 +25,7 @@ let
       policies.PasswordManagerEnabled = false;
       startup = "last-session";
       preferences = lib.optionalAttrs (id != "vivaldi") { "bookmark_bar.show_on_all_tabs" = true; };
-      extensions = lib.optionalAttrs (id != "ungoogled-chromium") {
-        oboonakemofpalcgghocfoadofidjkkk = { }; # KeePassXC-Browser
-      };
+      extensions.oboonakemofpalcgghocfoadofidjkkk = { }; # KeePassXC-Browser
     };
     firefox = _: {
       policies.HttpsOnlyMode = "force_enabled";
@@ -68,6 +66,9 @@ in
           url = "https://${name}.example.org/?q={searchTerms}";
         });
       };
+    }
+    // lib.optionalAttrs (id == "ungoogled-chromium") {
+      webStore.enable = pkgs.stdenv.hostPlatform.isLinux;
     }
     // lib.optionalAttrs (id == "vivaldi") { addressBar.position = "bottom"; }
     // lib.optionalAttrs (id == "zen") { layout = "collapsed"; }

@@ -24,5 +24,6 @@ in
   ]
   ++ containers.modules
   # Edge does not have this policy, and Vivaldi 8.3 crashes with it
-  ++ lib.optional (specs.policies ? SiteSearchSettings && id != "vivaldi") ./search.nix;
+  ++ lib.optional (specs.policies ? SiteSearchSettings && id != "vivaldi") ./search.nix
+  ++ lib.optional (id == "ungoogled-chromium") ./web-store.nix;
 }

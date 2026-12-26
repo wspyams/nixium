@@ -45,6 +45,7 @@ in
             extensionIndex
             id
             pkgs
+            sources
             specs
             ;
           unsafe = lib.mkDefault false;

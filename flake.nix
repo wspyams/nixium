@@ -15,13 +15,24 @@
       url = "github:0xc000022070/zen-browser-flake";
       flake = false;
     };
+    chromium-web-store = {
+      url = "github:NeverDecaf/chromium-web-store";
+      flake = false;
+    };
   };
 
   outputs =
     { nixpkgs, ... }@inputs:
     let
       inherit (nixpkgs) lib;
-      sources = { inherit (inputs) helium browser-previews zen-browser; };
+      sources = {
+        inherit (inputs)
+          helium
+          browser-previews
+          zen-browser
+          chromium-web-store
+          ;
+      };
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -65,9 +76,19 @@
               )
             }"
             // {
-              versions = lib.mapAttrs' (
-                _: browser: lib.nameValuePair browser.name (lib.getVersion (browser.package arguments))
-              ) browsers;
+              versions =
+                lib.mapAttrs' (
+                  _: browser: lib.nameValuePair browser.name (lib.getVersion (browser.package arguments))
+                ) browsers
+                // {
+                  # With its hash, because the package could change without a new version
+                  "Chromium Web Store" =
+                    let
+                      source = inputs.chromium-web-store;
+                      hash = builtins.hashFile "sha256" "${source}/Chromium Web Store.crx";
+                    in
+                    "${(lib.importJSON "${source}/src/manifest.json").version} (${lib.substring 0 7 hash})";
+                };
             };
         }
       );

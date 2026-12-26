@@ -22,6 +22,22 @@
         "type": "github"
       }
     },
+    "chromium-web-store": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788659998,
+        "narHash": "sha256-Hsk3bh4AYWCYyK8JJjWV1gcdQTrdzTODQithRHeCzu8=",
+        "owner": "NeverDecaf",
+        "repo": "chromium-web-store",
+        "rev": "207fded21203b686896d8ab1b6d1ce818770a0fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NeverDecaf",
+        "repo": "chromium-web-store",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": [
@@ -82,6 +98,7 @@
     "root": {
       "inputs": {
         "browser-previews": "browser-previews",
+        "chromium-web-store": "chromium-web-store",
         "helium": "helium",
         "nixpkgs": "nixpkgs",
         "zen-browser": "zen-browser"

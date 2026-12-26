@@ -178,6 +178,14 @@ with browser(*run) as evaluate:
     before = evaluate("read()")
     websites = {WEBSITE: {"theme": "first", "options": '{"declared":1}'}, OTHER: {}}
     compare(name, "first", read_websites(evaluate), websites)
+    if name == "ungoogled-chromium":
+        packages = Path(directory, "External Extensions", "external_extensions.json")
+        for declared_id in json.loads(packages.read_text()):
+            installed = Path(directory, "Default", "Extensions", declared_id)
+            end = time.monotonic() + LIMIT
+            while not any(installed.glob("*")):
+                assert time.monotonic() < end, f"{declared_id} is not installed"
+                time.sleep(0.05)
     own = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żółć"},"declared":1}'}
     websites[WEBSITE] |= own
     websites[OTHER] = own | {"theme": "light", "half \ud83d": "é\0\ud83d", "large": "x" * 1000000}

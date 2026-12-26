@@ -189,7 +189,9 @@ lib.genAttrs byEngine.firefox (
       mkdir -p "$HOME" "$directory"
       python ${./test.py} ${name} ${lib.getExe' package (package.meta.mainProgram or name)} \
         "$directory" ${extension} ${id} \
-        ${applyOf first} ${applyOf declared} ${applyOf removed} \
+        ${
+          applyOf (first // lib.optionalAttrs (name == "ungoogled-chromium") { webStore.enable = true; })
+        } ${applyOf declared} ${applyOf removed} \
         ${
           lib.optionalString hasContainers (applyOf {
             containers = containersWith "Job";

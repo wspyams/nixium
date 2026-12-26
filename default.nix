@@ -13,6 +13,7 @@ let
     helium = fetch "helium";
     browser-previews = fetch "browser-previews";
     zen-browser = fetch "zen-browser";
+    chromium-web-store = fetch "chromium-web-store";
   };
 in
 import ./modules sources // { inherit sources; }
