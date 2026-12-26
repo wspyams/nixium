@@ -1,4 +1,4 @@
-// The same as storage.cc for the IndexedDB of an extension, which holds more than JSON:
+// The same as storage.cc for the IndexedDB of an extension or website, which holds more than JSON:
 //
 //   nixium-indexeddb <profile>/IndexedDB/<origin>.indexeddb.leveldb <backup> < changes.json
 //
@@ -521,7 +521,7 @@ void change(Data& data, const ObjectStore& store, const json& key, const json& p
 
 Data changed(const Data& data, const json& changes, const fs::path& database,
              const fs::path& work) {
-  if (data.empty()) fail("the extension has no IndexedDB yet, so this waits for a later start");
+  if (data.empty()) fail("there is no IndexedDB yet, so this waits for a later start");
   checkDatabase(data);
 
   json previous = json::object(), next = json::object();
@@ -551,7 +551,7 @@ Data changed(const Data& data, const json& changes, const fs::path& database,
         const std::string path = databaseName + "/" + storeName + "/" + name;
         const bool isDeclared = declared.contains(pointer);
         if (!store && !isDeclared) continue;
-        if (!store) fail(path + ": the extension has no such database or store");
+        if (!store) fail(path + ": there is no such database or store");
         try {
           json note = previous.value(pointer, json::object());
           if (note.value("store", json()) != store->id) note.clear();

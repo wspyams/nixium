@@ -6,6 +6,7 @@ import {
   merge,
   objectIn,
   own,
+  ownPart,
   removeStale,
 } from "./merge";
 
@@ -19,24 +20,6 @@ const parseObject = (text: string) => {
     // The message would show a part of the text
   }
   return undefined;
-};
-
-// What is declared, without what the website already has like that and did not get from here
-const ownPart = (value: Values, previous: Values[], declared: Values) => {
-  const result: Values = {};
-  for (const [name, inner] of Object.entries(declared)) {
-    if (isObject(inner) && !isEmpty(inner)) {
-      const sets = previous.map((set) => objectIn(set, name));
-      const part = ownPart(objectIn(value, name), sets, inner);
-      if (!isEmpty(part)) result[name] = part;
-    } else if (
-      previous.some((set) => Object.hasOwn(set, name)) ||
-      !isEqual(own(value, name), inner)
-    ) {
-      result[name] = inner;
-    }
-  }
-  return result;
 };
 
 export const changeText = (
@@ -57,6 +40,10 @@ export const changeText = (
     return { text: JSON.stringify(rest(value, {})) };
   }
   if (!isObject(declared)) {
+    // It is from the website. If something else was from here before, the note keeps that this may
+    // change it
+    if (stored === textOf(declared) && !isText && !isWhole)
+      return previous.length > 0 ? { text: stored, note: null } : { text: stored };
     if (stored !== null && !isWhole && sets.length === previous.length)
       throw new Error("exists already, and not from here");
     return { text: textOf(declared), note: declared };

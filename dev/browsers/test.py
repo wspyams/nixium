@@ -12,6 +12,35 @@ from pathlib import Path
 LIMIT = 120
 WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
 
+CREATE_DATABASE = """
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open("site", 1);
+    request.onupgradeneeded = () =>
+      request.result.createObjectStore("settings").put({ mine: "żółć" }, "user");
+    request.onsuccess = () => resolve(request.result.close());
+    request.onerror = () => reject(request.error);
+  })
+"""
+READ_DATABASE = """
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open("site");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const records = {};
+      const cursor = request.result.transaction("settings").objectStore("settings").openCursor();
+      cursor.onsuccess = () => {
+        if (!cursor.result) {
+          request.result.close();
+          return resolve(JSON.stringify(records));
+        }
+        records[cursor.result.key] = cursor.result.value;
+        cursor.result.continue();
+      };
+    };
+  })
+"""
+RECORDS = {"user": {"mine": "żółć"}, "theme": {"text": "日本", "list": [True, None, 1.5]}}
+
 # What the rules for cookies say of these, and whether a cookie is still there after a start
 RULES = {
     "http://a.example.org:8000": ("rule=1", "rule=1"),
@@ -36,6 +65,7 @@ class Page(BaseHTTPRequestHandler):
 
     def log_message(self, *_):
         pass
+
 
 @contextlib.contextmanager
 def browser(program, directory, extension, identifier, *arguments):
@@ -203,6 +233,7 @@ with browser(*run) as evaluate:
     compare(name, "first", read_websites(evaluate), websites)
     compare_cookies("first")
     evaluate("void ['mine=1', 'taken=mine'].map((text) => (document.cookie = `${text}; max-age=9999`))", WEBSITE)
+    evaluate(CREATE_DATABASE, WEBSITE)
     kept = {website: evaluate("document.cookie = 'rule=1; max-age=9999'; document.cookie", website) for website in RULES}
     compare(name, "first", {"rules": kept}, {"rules": {website: rule[0] for website, rule in RULES.items()}})
     if name == "ungoogled-chromium":
@@ -245,6 +276,8 @@ with browser(*run) as evaluate:
         evaluate("0", website)
     sent = {website: Page.first.get(website) for website in RULES}
     compare(name, "set", {"rules": sent}, {"rules": {website: rule[1] for website, rule in RULES.items()}})
+    records = json.loads(evaluate(READ_DATABASE, WEBSITE))
+    compare(name, "set", {"website": records}, {"website": RECORDS})
     evaluate("void (document.cookie = 'theme=mine; max-age=9999')", WEBSITE)
     Page.first.clear()
     number = evaluate("count()")
@@ -262,6 +295,8 @@ with browser(*run) as evaluate:
     compare(name, "removed", evaluate("read()"), before)
     compare(name, "removed", read_websites(evaluate), websites)
     compare_cookies("removed", mine="1", taken="mine", theme="mine")
+    records = json.loads(evaluate(READ_DATABASE, WEBSITE))
+    compare(name, "removed", {"website": records}, {"website": {"user": RECORDS["user"]}})
 
 for apply in containers:
     test_containers(apply)

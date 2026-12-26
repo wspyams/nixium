@@ -88,6 +88,22 @@ let
         // lib.mapAttrs (_: profile: valuesOf (sitesOf config ++ sitesOf profile)) config.profileSettings
       )
     );
+  parseOrigin = (import ../common/origin.nix { inherit lib; }).parse;
+  directoryOf =
+    website:
+    let
+      origin = parseOrigin website;
+      port = if origin.hasPort then toString origin.port else "0";
+    in
+    "${origin.scheme}_${lib.replaceStrings [ ":" ] [ "_" ] origin.host}_${port}.indexeddb.leveldb";
+  indexedDBOfWebsites =
+    lib.concatMapAttrs
+      (directory: lib.mapAttrs' (website: lib.nameValuePair "${directory}/${directoryOf website}"))
+      (
+        forWebsites "IndexedDB" (
+          sites: lib.filterAttrs (_: databases: databases != { }) (byOrigin "indexedDB" sites)
+        )
+      );
   localStorage = forWebsites "Local Storage/leveldb" (byOrigin "localStorage");
   toStoredCookies = (import ../common/website-cookies.nix { inherit lib; }).toStored;
   cookies =
@@ -231,7 +247,7 @@ in
     )
     + lib.optionalString config.resetsSearch (lib.readFile ../scripts/search.sh)
     + lib.optionalString (databases != { }) (applyWith "storage" databases)
-    + lib.optionalString hasIndexedDB (applyWith "indexeddb" indexedDB)
+    + lib.optionalString hasIndexedDB (applyWith "indexeddb" (indexedDB // indexedDBOfWebsites))
     + lib.optionalString (config ? websites) (
       applyWith "localstorage" localStorage + applyWith "cookies" cookies
     );

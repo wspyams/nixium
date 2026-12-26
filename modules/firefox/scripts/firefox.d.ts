@@ -43,6 +43,7 @@ declare const Ci: {
   nsIFile: { DIRECTORY_TYPE: number };
   nsIFileOutputStream: object;
   nsISafeOutputStream: object;
+  nsITimer: { TYPE_ONE_SHOT: number };
   nsIToolkitProfileService: object;
 };
 interface Class<T> {
@@ -54,6 +55,10 @@ declare const Cc: {
   "@mozilla.org/network/file-output-stream;1": Class<nsIFileOutputStream>;
   "@mozilla.org/network/safe-file-output-stream;1": Class<nsIFileOutputStream>;
   "@mozilla.org/security/hash;1": Class<nsICryptoHash>;
+  "@mozilla.org/timer;1": Class<{
+    initWithCallback(callback: () => void, delay: number, type: number): void;
+    cancel(): void;
+  }>;
   "@mozilla.org/toolkit/profile-service;1": Class<{ currentProfile: { name: string } | null }>;
 };
 declare const Cu: {
@@ -62,6 +67,9 @@ declare const Cu: {
   reportError(error: unknown): void;
 };
 
+interface IDBFactory {
+  openForPrincipal(principal: Principal, name: string): IDBOpenDBRequest;
+}
 interface NativeCookie {
   readonly name: string;
   readonly value: string;
@@ -115,6 +123,7 @@ declare const Services: {
     setStringPref(name: string, value: string): void;
   };
   scriptSecurityManager: { createContentPrincipalFromOrigin(origin: string): Principal };
+  tm: { spinEventLoopUntilOrQuit(reason: string, isDone: () => boolean): void };
   uuid: { generateUUID(): { toString(): string } };
 };
 

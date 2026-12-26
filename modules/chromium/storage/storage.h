@@ -152,6 +152,25 @@ void removeStale(Json& value, const json& previous, const json& declared) {
 }
 
 template <typename Json>
+json ownPart(const Json& value, const json& previous, const json& declared) {
+  json result = json::object();
+  for (const auto& [name, inner] : declared.items()) {
+    if (isSecret(inner)) continue;
+    const Json current = value.value(name, Json());
+    const json was = previous.value(name, json());
+    if (inner.is_object() && !inner.empty()) {
+      const json part = ownPart(current.is_object() ? current : Json::object(),
+                                was.is_object() ? was : json::object(), inner);
+      if (!part.empty()) result[name] = part;
+    } else if (!value.contains(name) || json(current) != inner ||
+               (previous.contains(name) && was == inner)) {
+      result[name] = inner;
+    }
+  }
+  return result;
+}
+
+template <typename Json>
 void merge(Json& value, const json& declared, const std::string& name) {
   // An extension can keep all its settings in one string, or turn a value into a list or an object
   if (!sameKind(value, declared) && !value.empty())
@@ -231,8 +250,9 @@ inline void apply(const fs::path& database, const fs::path& backup, const fs::pa
   for (const auto& [key, value] : after)
     if (!before.contains(key) || before.at(key) != value) batch.Put(key, value);
   check(db->Write({}, &batch));
-  const bool hadSecret = notes.find("_secret") != notes.npos &&
-                         belongTo(json::parse(notes, nullptr, false), database);
+  const json known = json::parse(notes, nullptr, false);
+  const bool hadSecret = belongTo(known, database) && known.contains("secrets") &&
+                         !known["secrets"].empty();
   // Until then, the files still have what was replaced
   if (hadSecret) db->CompactRange(nullptr, nullptr);
 

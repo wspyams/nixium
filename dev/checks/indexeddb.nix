@@ -9,6 +9,7 @@
 }:
 let
   json = formats.json { };
+  typescript = "${callPackage ../typescript { }}/dev/typescript";
   tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { name = "indexeddb"; });
 
   # Made by Chromium 159 with `create` of ../browsers/storage.ts, all in hexadecimal
@@ -199,7 +200,7 @@ in
 testers.testEqualContents {
   assertion = "The IndexedDB of an extension changes only where declared";
   expected = writeText "expected.txt" ''
-    absent: the extension has no IndexedDB yet, so this waits for a later start
+    absent: there is no IndexedDB yet, so this waits for a later start
     damagedNotes: /build/damagedNotes/id.indexeddb.leveldb/nixium.json is damaged: [json.exception.out_of_range.403] key 'store' not found
     emptyStore: test/named/5: can be a number or a text in this store
     emptyStore: test/named/a: null is not a record
@@ -211,8 +212,8 @@ testers.testEqualContents {
     laterText: changed
     laterText: test/named/5: exists already, and not from here
     laterText: changed
-    missing: test/other/key: the extension has no such database or store
-    missing: other/counted/key: the extension has no such database or store
+    missing: test/other/key: there is no such database or store
+    missing: other/counted/key: there is no such database or store
     missing: same
     newer: the database has a format that is not known
     numbers: changed
@@ -254,6 +255,8 @@ testers.testEqualContents {
         nativeBuildInputs = [ (python3.withPackages (python: [ python.plyvel ])) ];
       }
       ''
+        HOME=$PWD ${typescript}/node_modules/.bin/vitest run --root ${typescript} record
+
         python ${./indexeddb.py} ${tool} ${
           json.generate "cases.json" (
             lib.mapAttrs (

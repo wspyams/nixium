@@ -73,6 +73,7 @@ let
         websites = lib.genAttrs (origins ++ wrongOrigins) (_: { });
         profileSettings."Profile 1".websites."http://localhost:8000" = {
           cookies.token.value._secret = "/run/token";
+          indexedDB.a.b.c = 1;
         };
       };
     }

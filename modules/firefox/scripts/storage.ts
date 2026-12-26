@@ -6,11 +6,12 @@ import {
   isEqual,
   isJSON,
   isObject,
+  newSecrets,
   objectIn,
   own,
   pick,
   secretIn,
-  setOf,
+  setIn,
   toBackUp,
   withSecrets,
 } from "./merge";
@@ -140,39 +141,40 @@ onProfile(() => {
 
     const area = await areas[name](extension);
     const values = await withSecrets(wanted, readSecret);
-    const set = setOf(wanted, values, previous);
     const find = (before: Values) => changesOf(before, previous, wanted, values, name);
     const before = await area.get(keys);
+    let set = setIn(before, previous, wanted, values);
+    const isKnown = previous.some((other) => isEqual(other, set));
     const found = find(before);
+    const backup = await backUp(
+      PathUtils.join(PathUtils.profileDir, "nixium-backup", `${id}.${name}.json`),
+      Object.entries(toBackUp(before, previous, [...found.map(([key]) => key), ...newSecrets(set, previous)])),
+    );
     const kept = new Set<string>();
     if (found.length > 0) {
-      const backup = await backUp(
-        PathUtils.join(PathUtils.profileDir, "nixium-backup", `${id}.${name}.json`),
-        Object.entries(
-          toBackUp(
-            before,
-            previous,
-            found.map(([key]) => key),
-          ),
-        ),
-      );
-      const isKnown = previous.some((other) => isEqual(other, set));
       await save(state, id, name, isKnown ? previous : [...previous, set]);
       // The extension can have changed something since then
-      await area.change(keys, (before) =>
-        find(before).filter(([key]) => {
+      await area.change(keys, (before) => {
+        set = setIn(before, previous, wanted, values);
+        return find(before).filter(([key]) => {
           const isSafe =
             own(toBackUp(before, previous, [key]), key) === undefined || Object.hasOwn(backup, key);
           if (!isSafe) kept.add(key);
           return isSafe;
-        }),
-      );
+        });
+      });
     }
 
-    await save(state, id, name, [
-      ...previous.map((set) => pick(set, (key) => kept.has(key))).filter((set) => !isEmpty(set)),
+    const sets = [
+      ...previous.map((set) => pick(set, (key) => kept.has(key))),
       pick(set, (key) => !kept.has(key)),
-    ]);
+    ];
+    await save(
+      state,
+      id,
+      name,
+      sets.filter((set) => !isEmpty(set)),
+    );
     if (kept.size > 0) throw new Error(`${name}: no backup of ${[...kept].join(", ")}`);
   };
 

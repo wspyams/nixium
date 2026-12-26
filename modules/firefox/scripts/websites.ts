@@ -1,5 +1,6 @@
 import { type Cookies, applyCookies } from "./cookies";
 import { fileOf, read, write } from "./files";
+import { type IndexedDB, applyIndexedDB, hasIndexedDB } from "./indexeddb";
 import { type Values, isEmpty, isEqual, isObject, objectIn, own } from "./merge";
 import { type Declared, onProfile, settingsOfProfile } from "./profile";
 import { changeText, textOf } from "./website";
@@ -7,10 +8,13 @@ import { changeText, textOf } from "./website";
 type Websites = {
   localStorage: Record<string, Values>;
   cookies: Cookies;
+  indexedDB: IndexedDB;
 };
 declare const declared: Declared<Websites>;
 
 type State = { values: Values; checked: Values };
+
+const LIMIT = 10_000; // milliseconds that the browser waits for IndexedDB
 
 const report = (...parts: unknown[]) =>
   Cu.reportError(`nixium: could not change the data of websites: ${parts.join(": ")}`);
@@ -20,6 +24,7 @@ onProfile(() => {
   const {
     localStorage: websites,
     cookies,
+    indexedDB: databases,
   } = settingsOfProfile(declared.profiles) ?? declared.shared;
 
   // `values` has what is from here, by origin and key. The browser writes the data to the disk only
@@ -134,6 +139,22 @@ onProfile(() => {
   };
   applyAll();
 
+  // IndexedDB only answers later, so this handles events until then
+  let applied = Promise.resolve();
+  const applyDatabases = () => {
+    applied = applied.then(() => applyIndexedDB(databases, report)).catch(report);
+    return applied;
+  };
+  if (hasIndexedDB(databases)) {
+    Cu.importGlobalProperties(["indexedDB"]);
+    let isDone = false;
+    applyDatabases().then(() => (isDone = true));
+    const timer = Cc["@mozilla.org/timer;1"].createInstance(Ci.nsITimer);
+    timer.initWithCallback(() => (isDone = true), LIMIT, Ci.nsITimer.TYPE_ONE_SHOT);
+    Services.tm.spinEventLoopUntilOrQuit("nixium: IndexedDB of websites", () => isDone);
+    timer.cancel();
+  }
+
   // After a crash, a browser that clears the data of websites when it exits does that now
   const sanitizations: { id: string }[] = JSON.parse(
     Services.prefs.getStringPref("privacy.sanitize.pending", "[]"),
@@ -145,6 +166,7 @@ onProfile(() => {
     pending -= 1;
     if (pending === 0) Services.obs.removeObserver(again, topic);
     applyAll();
+    if (hasIndexedDB(databases)) applyDatabases();
   };
   Services.obs.addObserver(again, topic);
 });

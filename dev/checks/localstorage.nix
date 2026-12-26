@@ -85,6 +85,41 @@ let
         }
       ];
     };
+    adopted.steps = [
+      {
+        declared = {
+          theme = "dark";
+          other = 1;
+        };
+      }
+      {
+        website.theme = "light";
+        declared = {
+          theme = "light";
+          other = 2;
+        };
+      }
+      {
+        website.theme = "blue";
+        declared.theme = "light";
+      }
+      {
+        website.theme = "red";
+        declared = {
+          theme = "red";
+          other = 3;
+        };
+      }
+      { declared.theme = "green"; }
+      {
+        website.theme = "gray";
+        declared = {
+          theme = "gray";
+          other = 4;
+        };
+      }
+      { }
+    ];
     ofTheWebsite = {
       before.theme = "dark";
       steps = [
@@ -199,6 +234,7 @@ let
     };
   };
   merges = lib.getAttrs [
+    "adopted"
     "changedSince"
     "laterKinds"
     "merge"

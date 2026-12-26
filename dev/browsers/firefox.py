@@ -15,6 +15,35 @@ WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
 profile, extension = Path("profile").absolute(), sys.argv[1]
 messages = []
 
+CREATE_DATABASE = """
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open("site", 1);
+    request.onupgradeneeded = () =>
+      request.result.createObjectStore("settings").put({ mine: "żółć" }, "user");
+    request.onsuccess = () => resolve(request.result.close());
+    request.onerror = () => reject(request.error);
+  })
+"""
+READ_DATABASE = """
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open("site");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const records = {};
+      const cursor = request.result.transaction("settings").objectStore("settings").openCursor();
+      cursor.onsuccess = () => {
+        if (!cursor.result) {
+          request.result.close();
+          return resolve(JSON.stringify(records));
+        }
+        records[cursor.result.key] = cursor.result.value;
+        cursor.result.continue();
+      };
+    };
+  })
+"""
+RECORDS = {"user": {"mine": "żółć"}, "theme": {"text": "日本", "list": [True, None, 1.5]}}
+
 # What the rules for cookies say of these, and whether a cookie is still there after a start
 RULES = {
     "http://a.example.org:8000": ("rule=1", "rule=1"),
@@ -41,6 +70,7 @@ class Page(BaseHTTPRequestHandler):
 
     def log_message(self, *_):
         pass
+
 
 @contextlib.contextmanager
 def browser(program):
@@ -91,6 +121,13 @@ def compare_cookies(step, **expected):
     actual = dict(cookie.split("=", 1) for cookie in sent.split("; ") if cookie)
     compare(f"{step} cookies", (actual, Page.first.get(OTHER)), (expected, None))
     Page.first.clear()
+
+
+def on_website(call, script):
+    """The value of a promise on the website"""
+    call("WebDriver:Navigate", url=WEBSITE)
+    script = f"({script}).then(arguments[0], (error) => arguments[0](String(error)))"
+    return call("WebDriver:ExecuteAsyncScript", script=script)["value"]
 
 
 def visit(call, values=None):
@@ -190,6 +227,7 @@ with browser(first) as call:
         script = "document.cookie = 'rule=1; max-age=9999'; return document.cookie"
         kept[website] = call("WebDriver:ExecuteScript", script=script)["value"]
     compare("rules", kept, {website: rule[0] for website, rule in RULES.items()})
+    compare("database", on_website(call, CREATE_DATABASE), None)
     Page.first.clear()
     before = containers(call)
     compare("same names", {name: len(ids) for name, ids in before.items()}, {"Work": 1, "Vault": 2})
@@ -208,11 +246,15 @@ websites = {
 with browser(declared) as call:
     compare("set", visit(call), websites)
     compare_cookies("set", login="made-up", theme="dark", taken="from here", mine="1")
-    compare("reports", reports(call), [])
+    missing = f"nixium: could not change the data of websites: {WEBSITE}: missing: there is no such database"
+    compare("reports", reports(call), [missing])
     for website in RULES:
         call("WebDriver:Navigate", url=website)
     sent = {website: Page.first.get(website) for website in RULES}
     compare("rules", sent, {website: rule[1] for website, rule in RULES.items()})
+    compare("set records", json.loads(on_website(call, READ_DATABASE)), RECORDS)
+    names = on_website(call, "indexedDB.databases().then((all) => all.map(({ name }) => name))")
+    compare("no other database", names, ["site"])
     call("WebDriver:Navigate", url=WEBSITE)
     call("WebDriver:ExecuteScript", script="document.cookie = 'theme=mine; max-age=9999'")
     Page.first.clear()
@@ -233,7 +275,9 @@ websites[WEBSITE] = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żół�
 with browser(removed) as call:
     compare("removed", visit(call), websites)
     compare_cookies("removed", theme="mine", mine="1")
+    records = json.loads(on_website(call, READ_DATABASE))
     compare("reports", reports(call), [])
+    compare("removed records", records, {"user": RECORDS["user"]})
     compare("not declared", containers(call), {"Job": before["Work"], "Vault": before["Vault"]})
     # A reset gives the IDs out again
     script = "service.resetDefault(); for (const _ of all) service.create('My mail', 'pet', 'blue')"

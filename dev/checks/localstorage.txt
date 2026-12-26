@@ -1,3 +1,22 @@
+adopted: changed
+  other = 1
+  theme = dark
+adopted: changed
+  other = 2
+  theme = light
+adopted: changed
+  theme = light
+adopted: changed
+  other = 3
+  theme = red
+adopted: changed
+  theme = green
+adopted: changed
+  other = 4
+  theme = gray
+adopted: changed
+  theme = gray
+adopted: replaced theme = blue
 changedSince: changed
   other = dark
   settings = {"a":1,"b":1}
@@ -47,7 +66,7 @@ noObject: https://example.org: half: is not a JSON object
 noObject: https://example.org: deep: is not a JSON object
 noObject: https://example.org: deepObject: is not a JSON object
 notUnicode: https://example.org: settings: is not a JSON object
-ofTheWebsite: https://example.org: theme: exists already, and not from here
+ofTheWebsite: same
 ofTheWebsite: https://example.org: theme: is not a JSON object
 ofTheWebsite: same
 otherKinds: https://example.org: settings: exists already, and not from here

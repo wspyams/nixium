@@ -81,23 +81,6 @@ std::optional<Record> parseObject(const std::string& text) {
   return {};
 }
 
-// What is declared, without what the website already has like that and did not get from here
-json ownPart(const Record& value, const json& previous, const json& declared) {
-  json result = json::object();
-  for (const auto& [name, inner] : declared.items()) {
-    const Record current = value.value(name, Record());
-    const json was = previous.value(name, json());
-    if (inner.is_object() && !inner.empty()) {
-      const json part = ownPart(current.is_object() ? current : Record::object(),
-                                was.is_object() ? was : json::object(), inner);
-      if (!part.empty()) result[name] = part;
-    } else if (previous.contains(name) || !value.contains(name) || json(current) != inner) {
-      result[name] = inner;
-    }
-  }
-  return result;
-}
-
 std::optional<std::string> change(const std::optional<std::string>& stored,
                                   const std::optional<json>& previous,
                                   const std::optional<json>& declared, std::optional<json>& note) {
@@ -117,6 +100,12 @@ std::optional<std::string> change(const std::optional<std::string>& stored,
     return rest == *value ? stored : rest.dump();
   }
   if (!declared->is_object()) {
+    // It is from the website. If something else was from here before, the note keeps that this may
+    // change it
+    if (stored == textOf(*declared) && !isUnchanged) {
+      if (previous) note.emplace(nullptr);
+      return stored;
+    }
     if (stored && !isUnchanged && (!previous || wasMerged))
       fail("exists already, and not from here");
     note = declared;

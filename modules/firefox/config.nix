@@ -106,6 +106,9 @@ let
     localStorage = lib.mapAttrs' (
       _: site: lib.nameValuePair site.origin site.localStorage
     ) settings.websites;
+    indexedDB = lib.filterAttrs (_: databases: databases != { }) (
+      lib.mapAttrs' (_: site: lib.nameValuePair site.origin site.indexedDB) settings.websites
+    );
     cookies = lib.concatMapAttrs (_: site: toStored site.origin site.cookies) settings.websites;
   };
   websites = rec {
@@ -117,6 +120,7 @@ let
       in
       {
         localStorage = lib.recursiveUpdate shared.localStorage own.localStorage;
+        indexedDB = lib.recursiveUpdate shared.indexedDB own.indexedDB;
         cookies = shared.cookies // own.cookies;
       }
     ) config.profileSettings;

@@ -36,6 +36,7 @@ let
 
   websites = lib.modules.importApply ../common/websites.nix {
     cookies = "The browser reads the files of secrets itself, so a sandbox around it has to show them.";
+    indexedDB = "The browser itself makes the changes. What takes it more than ten seconds follows while it runs.";
     description = ''
       Data that websites keep in the browser. Values are readable by every user of the machine, in the
       Nix store, so never put passwords or tokens here: only `cookies` can take them from a file.

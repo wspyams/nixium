@@ -1,14 +1,15 @@
 {
   description,
   cookies,
+  indexedDB,
 }:
 { lib, ... }:
 let
   inherit (lib) mkOption types;
-  inherit (import ./values.nix { inherit lib; }) object;
+  inherit (import ./values.nix { inherit lib; }) object value;
 
   inherit (import ./website-cookies.nix { inherit lib; }) typeFor;
-  notes = { inherit cookies; };
+  notes = { inherit cookies indexedDB; };
 
   origin = import ./origin.nix { inherit lib; };
 in
@@ -32,6 +33,20 @@ in
               description = ''
                 Values by key. A text is stored as it is, anything else as JSON. An object is merged
                 into the one that the website has there.
+              '';
+            };
+            indexedDB = mkOption {
+              type = types.attrsOf (types.attrsOf (types.attrsOf value));
+              default = { };
+              example.settings.options.theme.dark = true;
+              description = ''
+                ${notes.indexedDB}
+                Records by database, store and key, only where the website has made the database and the
+                store before. In a store with numbers as its keys, write one as `"5"`.
+
+                An object is merged into the record from here at every start. A record that the website
+                already has, and did not get from here, is never changed. Once it is not declared, a
+                record goes as a whole, unless it was changed since.
               '';
             };
             cookies = mkOption {

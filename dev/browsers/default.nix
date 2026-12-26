@@ -63,6 +63,9 @@ let
       theme.value = "dark";
       taken.value = "from here";
     };
+    indexedDB.site.settings.theme = {
+      inherit text list;
+    };
   };
   removed.storage = lib.mapAttrs (_: _: { }) declared.storage;
   # For a profile that the browser has not made yet
@@ -97,6 +100,9 @@ let
       };
     };
     declared = declared // {
+      indexedDB = declared.indexedDB // {
+        missing.settings.theme = 1;
+      };
       containers = containersWith "Job";
       css.interface = "#nav-bar { outline: 8px solid !important; }";
       storage = {
@@ -119,6 +125,7 @@ let
       storage ? { },
       localStorage ? { },
       cookies ? { },
+      indexedDB ? { },
       ...
     }@settings:
     (lib.evalModules {
@@ -141,7 +148,7 @@ let
             };
             extensions = lib.optionalAttrs (storage != { }) { ${id} = { inherit storage; }; };
             websites."http://localhost:8000" = {
-              inherit localStorage;
+              inherit indexedDB localStorage;
               # Not possible with Edge
               cookies = lib.optionalAttrs (name != "microsoft-edge") cookies;
             };
@@ -150,6 +157,7 @@ let
             "storage"
             "localStorage"
             "cookies"
+            "indexedDB"
           ];
         }
       ];

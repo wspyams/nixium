@@ -47,15 +47,21 @@ void removeSecrets(json& value, const json& known, const json& declared) {
   }
 }
 
-// The notes have the secrets in the database. They go into place with it, so a kill cannot part
-// them
+// The notes have the secrets in the database, and which other values are from here. They go into
+// place with it, so a kill cannot part them. `previous` has the values from before there were notes
+// of them
 Data changed(const Data& data, const json& changes, const fs::path& database,
              const fs::path& work) {
-  const json &previous = changes.at("previous"), &declared = changes.at("declared");
-  json known = json::object(), set = json::object();
+  const json& declared = changes.at("declared");
+  json previous = changes.at("previous");
+  json known = json::object(), set = json::object(), own;
   const json notes = json::parse(contents(work / kNotes), nullptr, false);
-  if (belongTo(notes, database)) known = notes.value("secrets", known);
+  if (belongTo(notes, database)) {
+    known = notes.value("secrets", known);
+    own = notes.value("values", own);
+  }
   if (!known.is_object()) known = json::object();
+  if (own.is_object()) previous = own;
   const json wanted = withSecrets(declared, known, set);
 
   std::set<std::string> keys;
@@ -69,6 +75,7 @@ Data changed(const Data& data, const json& changes, const fs::path& database,
   json after = before;
   removeSecrets(after, known, declared);
   removeStale(after, previous, declared);
+  const json next = ownPart(after, previous, declared);
   merge(after, wanted, "");
 
   Data result = data;
@@ -78,11 +85,11 @@ Data changed(const Data& data, const json& changes, const fs::path& database,
     else if (!before.contains(key) || before[key] != after[key])
       result[key] = after[key].dump();
   }
-  if (set.empty() && known.empty()) {
+  if (set.empty() && next.empty() && known.empty()) {
     fs::remove(work / kNotes);
-  } else if (result != data || set != known) {
+  } else if (result != data || set != known || next != own) {
     std::ofstream file(work / kNotes);
-    file << json({{"identity", identityOf(work)}, {"secrets", set}}) << std::flush;
+    file << json({{"identity", identityOf(work)}, {"secrets", set}, {"values", next}}) << std::flush;
     if (!file) throw std::runtime_error("cannot write the notes");
   }
   return result;

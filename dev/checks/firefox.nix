@@ -89,6 +89,7 @@ let
                     domain = "example.org";
                     expires = 5;
                   };
+                  indexedDB.a.b.c = null;
                   localStorage.b.c = "d";
                 };
                 css.websites = writeText "websites.css" "";
@@ -283,6 +284,7 @@ testers.testEqualContents {
                 "a;example.org/" = cookie "a" { _secret = "/run/token"; };
                 "b;example.org/" = cookie "b" "shared";
               };
+              indexedDB = { };
               localStorage."https://example.org".a = 1;
             };
             profiles.work = {
@@ -294,6 +296,7 @@ testers.testEqualContents {
                 };
                 "b;example.org/" = cookie "b" "shared";
               };
+              indexedDB."https://example.org".a.b.c = null;
               localStorage."https://example.org" = {
                 a = 1;
                 b.c = "d";

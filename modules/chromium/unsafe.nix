@@ -14,6 +14,12 @@ let
       with Edge. The browser has to have run once. It keeps the value unencrypted until the website
       sets the cookie again.
     '';
+    indexedDB = ''
+      Alpha: this writes an internal format of Chromium. It cannot change stores with indexes, values
+      over 64 KiB compressed, or databases in SQLite, which Chromium is moving to. In a store that
+      counts its records, new keys have to be negative numbers. One record that is refused holds back
+      all others of the website.
+    '';
     description = ''
       Alpha: data that websites keep in the browser. All websites share one database, and this writes
       its internal format, so a mistake can log you out of every website. Back up the profile first,

@@ -42,6 +42,17 @@ export const isJSON = (value: unknown) => {
 const isSecret = (value: unknown): value is Secret =>
   isObject(value) && Object.hasOwn(value, "_secret");
 
+const hasNewSecret = (value: unknown, previous: unknown[]): boolean =>
+  isSecret(value)
+    ? !previous.some(isSecret)
+    : isObject(value) &&
+      Object.entries(value).some(([key, inner]) =>
+        hasNewSecret(
+          inner,
+          previous.filter(isObject).map((other) => own(other, key)),
+        ),
+      );
+
 export const withSecrets = async (values: Values, read: Read): Promise<Values> => {
   const result: Values = {};
   for (const [key, value] of Object.entries(values)) {
@@ -65,6 +76,23 @@ export const setOf = (declared: Values, values: Values, previous: Values[]) => {
     } else if (isObject(value)) {
       result[key] = setOf(value, objectIn(values, key), before.filter(isObject));
     } else result[key] = value;
+  }
+  return result;
+};
+
+export const ownPart = (value: Values, previous: Values[], declared: Values) => {
+  const result: Values = {};
+  for (const [name, inner] of Object.entries(declared)) {
+    if (isObject(inner) && !isEmpty(inner)) {
+      const sets = previous.map((set) => objectIn(set, name));
+      const part = ownPart(objectIn(value, name), sets, inner);
+      if (!isEmpty(part)) result[name] = part;
+    } else if (
+      !isEqual(own(value, name), inner) ||
+      previous.some((set) => Object.hasOwn(set, name) && isEqual(set[name], inner))
+    ) {
+      result[name] = inner;
+    }
   }
   return result;
 };
@@ -98,6 +126,9 @@ export const removeStale = (value: Values, previous: Values, declared: Values) =
   return result;
 };
 
+const withoutStale = (value: Values, previous: Values[], declared: Values) =>
+  previous.reduce((rest, was) => removeStale(rest, was, declared), value);
+
 export const merge = (values: Values, declared: Values, name: string) => {
   const result = { ...values };
   for (const [key, inner] of Object.entries(declared))
@@ -110,6 +141,12 @@ const mergeValue = (value: unknown, declared: unknown, name: string): unknown =>
     throw new Error(`${name}: is ${kindOf(value)}, declared as ${kindOf(declared)}`);
   return isObject(declared) ? merge(isObject(value) ? value : {}, declared, name) : declared;
 };
+
+export const setIn = (before: Values, previous: Values[], declared: Values, values: Values) =>
+  ownPart(withoutStale(before, previous, declared), previous, setOf(declared, values, previous));
+
+export const newSecrets = (set: Values, previous: Values[]) =>
+  Object.keys(set).filter((key) => hasNewSecret({ [key]: set[key] }, previous));
 
 export const toBackUp = (before: Values, previous: Values[], keys: string[]) =>
   previous.reduce(
@@ -124,7 +161,7 @@ export const changesOf = (
   values: Values,
   name: string,
 ): Change[] => {
-  const rest = previous.reduce((value, was) => removeStale(value, was, declared), before);
+  const rest = withoutStale(before, previous, declared);
   const after = merge(rest, values, name);
   return Object.keys({ ...before, ...after })
     .filter((key) => !isEqual(own(before, key), own(after, key)))

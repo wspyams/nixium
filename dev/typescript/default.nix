@@ -24,6 +24,7 @@ stdenv.mkDerivation {
       ./cookie.test.ts
       ./localstorage.test.ts
       ./merge.test.ts
+      ./record.test.ts
       ./package.json
       ./package-lock.json
       ./tsconfig.json
