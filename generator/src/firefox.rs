@@ -53,7 +53,7 @@ fn values(schema: &Value) -> Vec<Choice> {
     entries.into_iter().flatten().map(choice).collect()
 }
 
-fn spec(name: &str, schema: &Value) -> Spec {
+pub fn spec(name: &str, schema: &Value) -> Spec {
     let either = match (&schema["type"], &schema["anyOf"]) {
         (Value::Array(kinds), _) => kinds
             .iter()

@@ -37,6 +37,8 @@ pub struct Spec {
     pub names: BTreeMap<String, i64>,
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub options: BTreeMap<String, Spec>,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub required: bool,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub either: Vec<Spec>,
 }
@@ -50,6 +52,7 @@ impl From<Kind> for Spec {
             values: Vec::new(),
             names: BTreeMap::new(),
             options: BTreeMap::new(),
+            required: false,
             either: Vec::new(),
         }
     }

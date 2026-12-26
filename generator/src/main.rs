@@ -1,11 +1,16 @@
 mod browser;
 mod cpp;
+mod data;
+mod draft;
+mod extensions;
 mod firefox;
+mod index;
 mod names;
 mod net;
 mod policies;
 mod preferences;
 mod preprocess;
+mod script;
 mod spec;
 mod tree;
 mod vivaldi;
@@ -25,12 +30,47 @@ use policies::Policies;
 const OVERRIDES: &str = include_str!("../overrides.json");
 
 #[derive(Parser)]
-struct Args {
-    /// JSON file with the source of each browser
-    sources: PathBuf,
-    /// Directory to write
-    #[arg(default_value = "data")]
-    out: PathBuf,
+enum Args {
+    /// Writes the options of the browsers
+    Browsers {
+        /// JSON file with the source of each browser
+        sources: PathBuf,
+        /// Directory to write
+        #[arg(default_value = "data")]
+        out: PathBuf,
+    },
+    /// Writes the settings of extensions
+    Extensions {
+        /// Use the newest versions instead of those read last
+        #[arg(long)]
+        update: bool,
+        /// Definition files, whose settings are written next to them. For anything else, such as a
+        /// repository at GitHub or a name at addons.mozilla.org, a definition is written first
+        #[arg(required = true)]
+        definitions: Vec<String>,
+    },
+    /// Adds names to `data/extensions.json`
+    Add {
+        /// Names or IDs at addons.mozilla.org
+        #[arg(required = true)]
+        extensions: Vec<String>,
+    },
+    /// Checks the names and IDs of extensions
+    Check {
+        /// The repository before the change
+        before: PathBuf,
+        /// Accept that names or IDs that were there changed
+        #[arg(long)]
+        allow_changes: bool,
+    },
+    /// Tries to write definitions of many extensions, and reports how that went
+    Survey {
+        /// Where to write them, with a `report.json`
+        directory: PathBuf,
+        /// Names or IDs at addons.mozilla.org, or repositories at GitHub
+        #[arg(required = true)]
+        extensions: Vec<String>,
+    },
 }
 
 fn write(path: &Path, mut content: Value) -> Result<()> {
@@ -66,9 +106,35 @@ fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&str, Polici
 }
 
 fn main() -> Result<()> {
-    let args = Args::parse();
-    let sources: BTreeMap<String, Source> =
-        serde_json::from_str(&fs::read_to_string(&args.sources)?)?;
+    match Args::parse() {
+        Args::Browsers { sources, out } => browsers(&sources, &out),
+        Args::Extensions {
+            update,
+            definitions,
+        } => {
+            let files = definitions
+                .iter()
+                .map(|source| match source.ends_with(".nix") {
+                    true => Ok(source.into()),
+                    false => draft::write(source),
+                })
+                .collect::<Result<Vec<_>>>()?;
+            extensions::generate_all(&files, update)
+        }
+        Args::Add { extensions } => index::add(&extensions),
+        Args::Check {
+            before,
+            allow_changes,
+        } => index::check(&before, allow_changes),
+        Args::Survey {
+            directory,
+            extensions,
+        } => draft::survey(&extensions, &directory),
+    }
+}
+
+fn browsers(sources: &Path, out: &Path) -> Result<()> {
+    let sources: BTreeMap<String, Source> = serde_json::from_str(&fs::read_to_string(sources)?)?;
     let overrides: Overrides = serde_json::from_str(OVERRIDES)?;
 
     let read = |(name, source): (&String, &Source)| {
@@ -96,12 +162,12 @@ fn main() -> Result<()> {
     }
 
     for directory in ["browsers", "policies"] {
-        fs::create_dir_all(args.out.join(directory))?;
+        fs::create_dir_all(out.join(directory))?;
     }
     for (vendor, policies) in &templates {
         println!("{vendor}: {} policies", policies.len());
         write(
-            &args.out.join(format!("policies/{vendor}.json")),
+            &out.join(format!("policies/{vendor}.json")),
             json!({ "policies": policies }),
         )?;
     }
@@ -117,14 +183,11 @@ fn main() -> Result<()> {
             "preferences": browser.preferences,
             "localState": browser.local_state,
         });
-        write(&args.out.join(format!("browsers/{name}.json")), content)?;
+        write(&out.join(format!("browsers/{name}.json")), content)?;
     }
     let tracked: BTreeSet<_> = browsers
         .values()
         .flat_map(|browser| &browser.tracked)
         .collect();
-    write(
-        &args.out.join("tracked.json"),
-        json!({ "preferences": tracked }),
-    )
+    write(&out.join("tracked.json"), json!({ "preferences": tracked }))
 }
