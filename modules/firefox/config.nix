@@ -89,6 +89,9 @@ let
     else
       null;
   containers = scripted (settings: settings.containers);
+  workspaces = scripted (
+    settings: lib.optionalAttrs (id == "floorp") (lib.mapAttrs (_: declared) settings.workspaces.spaces)
+  );
   css = scripted (settings: lib.mapAttrs (_: style: "${style}") (declared settings.css));
 
   zenOf =
@@ -172,6 +175,26 @@ let
   hasWebsites = lib.any (settings: settings.websites != { }) (
     [ config ] ++ lib.attrValues config.profileSettings
   );
+
+  # The browser needs all of these settings, but it has none before its first start
+  defaultsOf =
+    spec:
+    if spec ? options then
+      declared (lib.mapAttrs (_: defaultsOf) spec.options)
+    else
+      spec.default or null;
+  features = rec {
+    shared = config.features;
+    profiles = lib.mapAttrs (
+      _: profile: lib.recursiveUpdate shared profile.features
+    ) config.profileSettings;
+    defaults = lib.mapAttrs (
+      _: feature:
+      defaultsOf feature // lib.optionalAttrs (feature ? version) { schemaVersion = feature.version; }
+    ) (lib.filterAttrs (_: feature: feature ? options) specs.features);
+  };
+  # Always, to remove what is no longer declared
+  hasFeatures = specs.features != { };
 
   # A bundle, because autoconfig has no imports. Its names are only visible in it
   script =
@@ -277,8 +300,10 @@ in
           script "preferences" { inherit shared profiles; }
         )
         ++ lib.optional (containers != null) (script "containers" containers)
+        ++ lib.optional (workspaces != null) (script "workspaces" workspaces)
         ++ lib.optional (css != null) (script "css" css)
         ++ lib.optional (zen != null) (script "zen" zen)
+        ++ lib.optional hasFeatures (script "features" features)
         ++ lib.optional hasStorage (script "storage" storage)
         ++ lib.optional hasWebsites (script "websites" websites);
     }
@@ -293,7 +318,15 @@ in
     }
     //
       lib.optionalAttrs
-        (profiles != { } || containers != null || css != null || zen != null || hasStorage || hasWebsites)
+        (
+          profiles != { }
+          || containers != null
+          || css != null
+          || zen != null
+          || hasFeatures
+          || hasStorage
+          || hasWebsites
+        )
         {
           # The sandbox of these files hides which profile is running, and all other code of the browser
           extraAutoConfig = old.extraAutoConfig or "" + ''

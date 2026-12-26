@@ -9,12 +9,14 @@ export const settingsOfProfile = <Settings>(profiles: Record<string, Settings>) 
   return currentProfile ? own(profiles, currentProfile.name) : undefined;
 };
 
-// The add-on manager is ready then, and no extension has started yet
-export const onProfile = (start: () => void) => {
-  const topic = "profile-after-change";
+const once = (topic: string, start: () => void) => {
   const observer = () => {
     Services.obs.removeObserver(observer, topic);
     start();
   };
   Services.obs.addObserver(observer, topic);
 };
+// The add-on manager is ready then, and no extension has started yet
+export const onProfile = (start: () => void) => once("profile-after-change", start);
+// All of `onProfile` is done then, and there is no window yet
+export const beforeWindows = (start: () => void) => once("final-ui-startup", start);

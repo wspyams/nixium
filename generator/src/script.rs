@@ -109,6 +109,7 @@ struct Script {
 
 pub struct Scripts<'a> {
     fetch: &'a dyn Fn(&str) -> Result<Option<String>>,
+    pub thorough: bool,
     read: RefCell<HashMap<PathBuf, Option<Rc<Script>>>>,
     /// The names that are being followed, which can lead back to themselves
     followed: RefCell<Vec<(PathBuf, String)>>,
@@ -164,7 +165,12 @@ impl Script {
             let (left, right) = match node.kind() {
                 "variable_declarator" | "public_field_definition" => ("name", "value"),
                 "assignment_expression" => ("left", "right"),
+                "required_parameter" => ("pattern", "value"),
                 "pair" => ("key", "value"),
+                "function_declaration" => {
+                    let same = self.text(node.child_by_field_name("name")?) == name;
+                    return same.then(|| self.returned(node)).flatten();
+                }
                 "export_statement" if name == "default" => {
                     return node.child_by_field_name("value");
                 }
@@ -179,6 +185,16 @@ impl Script {
                 .then(|| node.child_by_field_name(right))
                 .flatten()
         })
+    }
+
+    fn returned<'a>(&self, function: Node<'a>) -> Option<Node<'a>> {
+        let mut last = None;
+        visit(function.child_by_field_name("body")?, &mut |node| {
+            if node.kind() == "return_statement" {
+                last = children(node).first().copied().or(last);
+            }
+        });
+        last
     }
 
     fn defaults(&self, node: Node) -> Option<(&str, usize)> {
@@ -265,6 +281,7 @@ impl<'a> Scripts<'a> {
     pub fn new(fetch: &'a dyn Fn(&str) -> Result<Option<String>>) -> Self {
         Self {
             fetch,
+            thorough: false,
             read: RefCell::default(),
             followed: RefCell::default(),
         }
@@ -378,6 +395,7 @@ impl<'a> Scripts<'a> {
                 match script.text(node.child_by_field_name("operator")?) {
                     // `!0` in minified scripts
                     "!" => match argument.default {
+                        Some(Value::Bool(value)) => Some(literal(json!(!value))),
                         Some(Value::Number(number)) => {
                             Some(literal(json!(number.as_f64() == Some(0.0))))
                         }
@@ -406,6 +424,7 @@ impl<'a> Scripts<'a> {
                         let right = part("right").and_then(|right| right.as_i64());
                         Some(literal((left.as_i64()? | right.unwrap_or(0)).into()))
                     }
+                    (left, "===") => Some(literal((left == part("right")?).into())),
                     _ => Some(Kind::Any.into()),
                 }
             }
@@ -413,10 +432,16 @@ impl<'a> Scripts<'a> {
             "array" => {
                 let items: Option<Vec<_>> = children(node)
                     .into_iter()
-                    .map(|item| known(&self.spec(script, item)?))
+                    .map(|item| match item.kind() {
+                        "spread_element" => match known(&self.spec(script, children(item)[0])?)? {
+                            Value::Array(items) => Some(items),
+                            _ => None,
+                        },
+                        _ => Some(vec![known(&self.spec(script, item)?)?]),
+                    })
                     .collect();
                 Some(match items {
-                    Some(items) => literal(items.into()),
+                    Some(items) => literal(items.concat().into()),
                     None => Kind::List.into(),
                 })
             }
@@ -441,6 +466,12 @@ impl<'a> Scripts<'a> {
                         }
                         Some(merged)
                     }
+                    "Services.prefs.getBoolPref"
+                    | "Services.prefs.getIntPref"
+                    | "Services.prefs.getStringPref" => self.spec(script, *arguments.get(1)?),
+                    name if self.thorough => {
+                        self.follow(script, name, &|script, node| self.spec(script, node))
+                    }
                     _ => None,
                 }
             }
@@ -448,6 +479,9 @@ impl<'a> Scripts<'a> {
                 self.follow(script, script.text(node), &|script, node| {
                     self.spec(script, node)
                 })
+            }
+            "member_expression" if script.text(node) == "AppConstants.platform" => {
+                Some(literal("linux".into()))
             }
             "member_expression" => {
                 let object = node.child_by_field_name("object")?;
@@ -513,9 +547,30 @@ impl<'a> Scripts<'a> {
                 }
             }
             "array_type" => {
-                spec.kind = match script.text(children(node)[0]) {
+                let item = children(node)[0];
+                spec.kind = match script.text(item) {
                     "string" => Kind::Strings,
                     _ => Kind::List,
+                };
+                if self.thorough && spec.kind == Kind::List {
+                    spec.items = self.item(script, item);
+                }
+            }
+            "generic_type" => {
+                let arguments = node.child_by_field_name("type_arguments").map(children);
+                match (
+                    script.text(node.child_by_field_name("name").unwrap()),
+                    arguments.as_deref(),
+                ) {
+                    ("Record", Some([_, item])) if self.thorough => {
+                        spec.kind = Kind::Object;
+                        spec.items = self.item(script, *item);
+                    }
+                    // `t.TypeOf<typeof codec>`
+                    ("t.TypeOf", Some([query])) => {
+                        self.decoded(script, children(*query)[0], spec);
+                    }
+                    _ => {}
                 }
             }
             "union_type" => {
@@ -574,16 +629,126 @@ impl<'a> Scripts<'a> {
                 self.describe(script, node.child_by_field_name("body").unwrap(), spec)
             }
             "interface_body" | "object_type" => {
+                let is_item = self.thorough && spec.kind == Kind::Any;
+                if is_item {
+                    spec.kind = Kind::Object;
+                }
                 for property in children(node) {
                     let part = |name| property.child_by_field_name(name);
                     let (Some(name), Some(kind)) = (part("name"), part("type")) else {
                         continue;
                     };
-                    let name = self.key(script, name);
-                    if let Some(option) = name.and_then(|name| spec.options.get_mut(&name)) {
+                    let Some(name) = self.key(script, name) else {
+                        continue;
+                    };
+                    if is_item {
+                        let text = script.text(property);
+                        let option = Spec {
+                            required: !text.contains("?:") && !text.contains("| null"),
+                            ..Kind::Any.into()
+                        };
+                        spec.options.insert(name.clone(), option);
+                    }
+                    if let Some(option) = spec.options.get_mut(&name) {
                         self.describe(script, kind, option);
                     }
                 }
+            }
+            _ => {}
+        }
+    }
+
+    fn item(&self, script: &Script, node: Node) -> Option<Box<Spec>> {
+        let mut item = Spec::from(Kind::Any);
+        self.describe(script, node, &mut item);
+        (item.kind != Kind::Any).then(|| Box::new(item))
+    }
+
+    fn decoded(&self, script: &Script, node: Node, spec: &mut Spec) {
+        if node.kind() == "identifier" {
+            let found = self.follow(script, script.text(node), &|script, node| {
+                let mut spec = spec.clone();
+                self.decoded(script, node, &mut spec);
+                Some(spec)
+            });
+            *spec = found.unwrap_or_else(|| spec.clone());
+            return;
+        }
+        let Some(function) = node.child_by_field_name("function") else {
+            spec.kind = match script.text(node) {
+                "t.boolean" => Kind::Boolean,
+                "t.number" => Kind::Number,
+                "t.string" => Kind::String,
+                _ => spec.kind,
+            };
+            return;
+        };
+        let arguments = children(node.child_by_field_name("arguments").unwrap());
+        let parts = || match arguments.first() {
+            Some(list) if list.kind() == "array" => children(*list),
+            _ => Vec::new(),
+        };
+        let inner = |node| {
+            let mut inner = Spec::from(Kind::Any);
+            self.decoded(script, node, &mut inner);
+            inner
+        };
+        match script.text(function) {
+            kind @ ("t.type" | "t.partial") => {
+                spec.kind = Kind::Object;
+                for pair in children(arguments[0]) {
+                    let part = |name| pair.child_by_field_name(name);
+                    let (Some(name), Some(value)) = (part("key"), part("value")) else {
+                        continue;
+                    };
+                    let option = spec
+                        .options
+                        .entry(script.text(name).to_owned())
+                        .or_insert(Kind::Any.into());
+                    self.decoded(script, value, option);
+                    option.required = kind == "t.type" && !script.text(value).contains("t.null");
+                }
+            }
+            "t.intersection" => {
+                for part in parts() {
+                    self.decoded(script, part, spec);
+                }
+            }
+            "t.union" => {
+                let mut parts = parts();
+                parts.retain(|part| !matches!(script.text(*part), "t.null" | "t.undefined"));
+                if let [part] = parts[..] {
+                    return self.decoded(script, part, spec);
+                }
+                spec.values = parts
+                    .into_iter()
+                    .flat_map(|part| inner(part).values)
+                    .collect();
+                spec.kind = Kind::String;
+            }
+            "t.literal" => {
+                if let Some(value) = self
+                    .spec(script, arguments[0])
+                    .and_then(|spec| known(&spec))
+                {
+                    spec.kind = literal(value.clone()).kind;
+                    let caption = String::new();
+                    spec.values = vec![Choice { value, caption }];
+                }
+            }
+            "t.array" => {
+                let item = inner(arguments[0]);
+                (spec.kind, spec.values) = match item.kind {
+                    Kind::String => (Kind::Strings, item.values),
+                    _ => {
+                        spec.items = Some(Box::new(item));
+                        (Kind::List, Vec::new())
+                    }
+                };
+            }
+            "t.record" => {
+                spec.kind = Kind::Object;
+                spec.items = Some(Box::new(inner(arguments[1])));
             }
             _ => {}
         }
@@ -616,7 +781,16 @@ impl<'a> Scripts<'a> {
             .and_then(|node| self.spec(&script, node))
             .filter(|spec| !spec.options.is_empty())
             .or_else(|| self.assigned(&script, name))?;
-        let annotation = declared.and_then(|node| node.parent()?.child_by_field_name("type"));
+        let annotation = declared.and_then(|node| {
+            let mut parent = node.parent()?;
+            if parent.kind() != "return_statement" {
+                return parent.child_by_field_name("type");
+            }
+            while parent.kind() != "function_declaration" {
+                parent = parent.parent()?;
+            }
+            parent.child_by_field_name("return_type")
+        });
         if let Some(kind) = kind {
             let found = self.follow(&script, kind, &|script, node| {
                 let mut spec = spec.clone();
@@ -687,5 +861,40 @@ fn flatten<'a>(node: Node<'a>, parts: &mut Vec<Node<'a>>) {
         } else {
             parts.push(child);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_codecs() {
+        let text = r#"
+            const zEntry = t.type({ key: t.string, url: t.union([t.string, t.null]) });
+            const zConfig = t.intersection([
+                t.type({ side: t.union([t.literal("left"), t.literal("right")]) }),
+                t.partial({ width: t.number, entries: t.array(zEntry) }),
+            ]);
+            type Config = t.TypeOf<typeof zConfig>;
+            function defaults(dark: boolean = true): Config {
+                return { side: "left", isDark: dark === true };
+            }
+        "#;
+        let fetch = |path: &str| Ok((path == "config.ts").then(|| text.to_owned()));
+        let scripts = Scripts {
+            thorough: true,
+            ..Scripts::new(&fetch)
+        };
+        let options = scripts
+            .settings("config.ts", "defaults", None)
+            .unwrap()
+            .options;
+        assert_eq!(options["side"].default, Some("left".into()));
+        assert_eq!(options["side"].values.len(), 2);
+        assert_eq!(options["isDark"].default, Some(true.into()));
+        assert_eq!(options["width"].kind, Kind::Number);
+        let entry = &options["entries"].items.as_ref().unwrap().options;
+        assert!(entry["key"].required && !entry["url"].required);
     }
 }

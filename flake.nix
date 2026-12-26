@@ -15,6 +15,10 @@
       url = "github:0xc000022070/zen-browser-flake";
       flake = false;
     };
+    floorp = {
+      url = "github:Floorp-Projects/Floorp-Nix";
+      flake = false;
+    };
     chromium-web-store = {
       url = "github:NeverDecaf/chromium-web-store";
       flake = false;
@@ -30,6 +34,7 @@
           helium
           browser-previews
           zen-browser
+          floorp
           chromium-web-store
           ;
       };

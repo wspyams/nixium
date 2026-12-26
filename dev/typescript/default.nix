@@ -22,6 +22,7 @@ stdenv.mkDerivation {
       ../../modules/firefox/scripts
       ../browsers/storage.ts
       ./cookie.test.ts
+      ./feature.test.ts
       ./localstorage.test.ts
       ./merge.test.ts
       ./record.test.ts

@@ -29,7 +29,9 @@ let
     let
       enum = types.enum (map (v: v.value) spec.values);
     in
-    if spec ? options then
+    if spec ? items then
+      (if spec.type == "list" then types.listOf else types.attrsOf) (toType spec.items)
+    else if spec ? options then
       types.submodule { options = mkOptions spec.options; }
     else if spec ? either then
       types.oneOf (map toType spec.either)
@@ -72,7 +74,7 @@ let
   mkOptions = lib.mapAttrs (_: toOption);
 in
 {
-  inherit mkOptions toType;
+  inherit mkOptions toOption toType;
 
   mkAliases =
     { policies, aliases, ... }:

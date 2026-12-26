@@ -42,6 +42,10 @@
     "tor.bridges"
   ],
   "extra": {
+    "floorp": {
+      "floorp.experiments.participationPolicy": "string",
+      "floorp.notifications.enabled": "boolean"
+    },
     "helium": {
       "helium.browser.custom_accelerators": "object",
       "helium.completed_onboarding": "boolean",
@@ -62,6 +66,119 @@
       "browser.theme.waterfox.color": "string",
       "browser.theme.waterfox.mode": "string"
     }
+  },
+  "floorp": {
+    "commandPalette": [
+      {
+        "file": "browser-features/chrome/common/command-palette/config.ts",
+        "object": "defaultConfig",
+        "preference": "floorp.commandPalette.",
+        "omit": [
+          "maxRecentCommands",
+          "recentCommands"
+        ]
+      }
+    ],
+    "contextMenu": [
+      {
+        "file": "browser-features/chrome/common/context-menu/config.ts",
+        "object": "DEFAULT_CONTEXT_MENU_CONFIG",
+        "preference": "floorp.contextMenu.config",
+        "enabled": "floorp.contextMenu.enabled"
+      }
+    ],
+    "design": [
+      {
+        "file": "browser-features/chrome/common/designs/configs.ts",
+        "object": "createDefaultOldObjectConfigs",
+        "preference": "floorp.design.configs"
+      }
+    ],
+    "keyboardShortcuts": [
+      {
+        "file": "browser-features/chrome/common/keyboard-shortcut/defaults.ts",
+        "object": "createDefaultConfig",
+        "preference": "floorp.keyboardshortcut.config",
+        "enabled": "floorp.keyboardshortcut.enabled"
+      }
+    ],
+    "memory": [
+      {
+        "file": "browser-features/chrome/common/idle-memory-reclaim/types.ts",
+        "object": "DEFAULT_SETTINGS",
+        "preference": "floorp.memory.idleReclaim"
+      }
+    ],
+    "mouseGestures": [
+      {
+        "file": "browser-features/chrome/common/mouse-gesture/config.ts",
+        "object": "BASE_DEFAULT_CONFIG",
+        "preference": "floorp.mousegesture.config",
+        "enabled": "floorp.mousegesture.enabled"
+      }
+    ],
+    "newTab": [
+      {
+        "file": "browser-features/pages-newtab/src/utils/dataManager.ts",
+        "object": "DEFAULT_SETTINGS",
+        "preference": "floorp.newtab.configs"
+      }
+    ],
+    "panelSidebar": [
+      {
+        "file": "browser-features/chrome/common/panel-sidebar/utils/default-prerf.ts",
+        "object": "defaultConfig",
+        "preference": "floorp.panelSidebar.config",
+        "enabled": "floorp.panelSidebar.enabled"
+      },
+      {
+        "file": "browser-features/chrome/common/panel-sidebar/utils/default-prerf.ts",
+        "object": "defaultData",
+        "preference": "floorp.panelSidebar.data"
+      }
+    ],
+    "pwa": [
+      {
+        "file": "browser-features/chrome/common/pwa/default-pref.ts",
+        "object": "defaultConfig",
+        "preference": "floorp.browser.ssb.config",
+        "enabled": "floorp.browser.ssb.enabled"
+      }
+    ],
+    "splitView": [
+      {
+        "file": "browser-features/chrome/common/split-view/data/types.ts",
+        "object": "DEFAULT_CONFIG",
+        "preference": "floorp.splitView.config"
+      },
+      {
+        "file": "browser-features/chrome/common/split-view/data/types.ts",
+        "object": "DEFAULT_PANE_SIZES",
+        "preference": "floorp.splitView.paneSizes"
+      }
+    ],
+    "tabUnloading": [
+      {
+        "file": "browser-features/chrome/common/tab-auto-unload/types.ts",
+        "object": "DEFAULT_SETTINGS",
+        "preference": "floorp.tabs.autoUnload"
+      }
+    ],
+    "workspaceBackup": [
+      {
+        "file": "browser-features/chrome/common/workspaces/utils/backup-types.ts",
+        "object": "DEFAULT_WORKSPACE_BACKUP_CONFIG",
+        "preference": "floorp.workspaces.backup.config"
+      }
+    ],
+    "workspaces": [
+      {
+        "file": "browser-features/chrome/common/workspaces/data/old-config.ts",
+        "object": "oldObjectConfigs",
+        "preference": "floorp.workspaces.v4.config",
+        "enabled": "floorp.workspaces.enabled"
+      }
+    ]
   },
   "disabledFlags": {
     "chromium": [

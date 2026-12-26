@@ -179,6 +179,46 @@ let
     }
   ];
 
+  # The features of Floorp. Each step has a panel with its name in the sidebar
+  floorpSteps =
+    lib.mapAttrs
+      (
+        name: settings:
+        lib.recursiveUpdate {
+          panelSidebar.data = [
+            {
+              id = name;
+              type = "web";
+              url = "http://localhost:8000";
+              width = 0;
+            }
+          ];
+        } settings
+      )
+      {
+        first = {
+          keyboardShortcuts.shortcuts.reload = {
+            action = "gecko-reload";
+            key = "F9";
+          };
+          mouseGestures.trailWidth = 7;
+          pwa.enabled = false;
+          tabUnloading.minInactiveMinutes = 20;
+          workspaces.spaces.vault = {
+            name = "Vault";
+            icon = "key";
+            container = "vault";
+          };
+        };
+        declared = {
+          mouseGestures = {
+            enabled = true;
+            trailWidth = 8;
+          };
+          workspaces.spaces.vault.name = "Safe";
+        };
+      };
+
   byEngine = lib.groupBy (name: browsers.${name}.engine) (lib.attrNames browsers);
   browsers = import ../../browsers { inherit lib; };
 
@@ -253,6 +293,9 @@ lib.genAttrs byEngine.firefox (
   name:
   let
     programOf = settings: lib.getExe (evaluate name "nixium@example.org" settings).finalPackage;
+    stepOf =
+      step:
+      programOf (firefoxSteps.${step} // lib.optionalAttrs (name == "floorp") floorpSteps.${step} or { });
   in
   pkgs.runCommand "storage-in-${name}"
     {
@@ -270,7 +313,8 @@ lib.genAttrs byEngine.firefox (
         }
       }
       { python ${./firefox.py} ${firefoxExtension} \
-        ${programOf firefoxSteps.first} ${programOf firefoxSteps.declared} ${programOf firefoxSteps.removed} \
+        ${stepOf "first"} ${stepOf "declared"} ${stepOf "removed"} \
+        ${lib.optionalString (name == "floorp") "floorp"} \
         ${lib.optionalString (name == "zen") "&& python ${./zen.py} ${toString (map programOf zenSteps)}"}
       } || { grep -v -e RSLoader -e Remote browser.log | tail -n 20; exit 1; }
       touch "$out"

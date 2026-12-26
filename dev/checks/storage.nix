@@ -207,7 +207,7 @@ testers.testEqualContents {
         mkfifo /build/pipe
 
         HOME=$PWD CASES=${json.generate "merges.json" merges} \
-          ${typescript}/node_modules/.bin/vitest run --root ${typescript} merge
+          ${typescript}/node_modules/.bin/vitest run --root ${typescript} merge feature
 
         python ${./storage.py} ${tool} ${json.generate "unreadable.json" unreadable} ${json.generate "cases.json" databases} > "$out"
       '';

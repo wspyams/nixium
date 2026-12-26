@@ -21,6 +21,7 @@ let
       inherit (data) preferences localState;
       inherit policies;
       keys = data.keys or [ ];
+      features = data.features or { };
       vendors = data.policies;
       aliases = import ./aliases.nix { inherit lib policies; };
     };

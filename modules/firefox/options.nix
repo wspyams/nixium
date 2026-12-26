@@ -103,6 +103,7 @@ let
       websites
       (import ./containers.nix { inherit id lib; })
       ./css.nix
+      (lib.modules.importApply ./features.nix { inherit specs; })
       (lib.modules.importApply ./shortcuts.nix {
         inherit id;
         specs = {
@@ -117,7 +118,8 @@ let
         inherit specs;
         inherit (config) containers;
       }
-    );
+    )
+    ++ lib.optional (id == "floorp") ./workspaces.nix;
     options = preferenceOptions // {
       extensions = mkOption (
         extensionOptions.profile

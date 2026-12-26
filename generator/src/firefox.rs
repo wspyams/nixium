@@ -241,7 +241,7 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
 
     let waterfox = read(WATERFOX_SETTINGS)?.concat();
     for (name, value) in defaults(&read(DEFAULTS)?) {
-        if waterfox.contains(&format!("\"{name}\"")) {
+        if name.starts_with("floorp.") || waterfox.contains(&format!("\"{name}\"")) {
             let kind = match value {
                 Value::Bool(_) => Kind::Boolean,
                 Value::Number(_) => Kind::Integer,
@@ -268,6 +268,7 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
         local_state: BTreeMap::new(),
         tracked: BTreeSet::new(),
         keys,
+        features: BTreeMap::new(),
     })
 }
 

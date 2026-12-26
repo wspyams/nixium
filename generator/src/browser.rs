@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use anyhow::Result;
 use serde::Deserialize;
 
+use crate::features::{self, Feature};
 use crate::firefox;
 use crate::net;
 use crate::preferences::{self, ALLOWLIST, BRAVE_ALLOWLIST};
@@ -19,6 +20,7 @@ pub enum Source {
     Brave(String),
     Edge(String),
     Firefox(PathBuf),
+    Floorp { directory: PathBuf, version: String },
     Helium(String),
     Ungoogled(String),
     Vivaldi(PathBuf),
@@ -29,7 +31,7 @@ impl Source {
         match self {
             Source::Brave(_) => vec!["chromium", "brave"],
             Source::Edge(_) => vec!["edge"],
-            Source::Firefox(_) => vec![name],
+            Source::Firefox(_) | Source::Floorp { .. } => vec![name],
             _ => vec!["chromium"],
         }
     }
@@ -40,6 +42,7 @@ impl Source {
 pub struct Overrides {
     local_state: HashSet<String>,
     extra: BTreeMap<String, BTreeMap<String, Kind>>,
+    floorp: BTreeMap<String, Vec<features::Source>>,
     /// Names that are computed or that the parser cannot find
     names: BTreeMap<String, String>,
     /// Types that the settings page gives differently from what is stored
@@ -53,6 +56,7 @@ pub struct Browser {
     pub local_state: BTreeMap<String, Spec>,
     pub tracked: BTreeSet<String>,
     pub keys: BTreeSet<String>,
+    pub features: BTreeMap<String, Feature>,
 }
 
 fn patched(directory: &Path, overlay: Option<PathBuf>) -> Result<Tree> {
@@ -85,8 +89,17 @@ pub fn read(name: &str, source: &Source, overrides: &Overrides) -> Result<Browse
     };
     let mut allowlists = vec![ALLOWLIST];
     let tree = match source {
-        Source::Firefox(directory) => {
+        Source::Firefox(directory) | Source::Floorp { directory, .. } => {
             let mut browser = firefox::read(directory, &overrides.names)?;
+            if let Source::Floorp { version, .. } = source {
+                let tag = format!("v{version}");
+                browser.features =
+                    features::read("Floorp-Projects/Floorp", &tag, &overrides.floorp)?;
+                let features = &browser.features;
+                browser
+                    .preferences
+                    .retain(|name, _| !features.contains_key(name));
+            }
             let extra = overrides.extra.get(name).into_iter().flatten();
             browser
                 .preferences
@@ -139,5 +152,6 @@ pub fn read(name: &str, source: &Source, overrides: &Overrides) -> Result<Browse
         local_state,
         tracked: found.tracked,
         keys: BTreeSet::new(),
+        features: BTreeMap::new(),
     })
 }

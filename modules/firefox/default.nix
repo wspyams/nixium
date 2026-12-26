@@ -10,6 +10,7 @@ in
     ./cookies.nix
     containers
     ./css.nix
+    (lib.modules.importApply ./features.nix { inherit specs; })
     ./search.nix
     (lib.modules.importApply ../common/bookmarks.nix { inherit specs; })
     (lib.modules.importApply ../common/presets.nix {
@@ -23,5 +24,6 @@ in
     })
     (lib.modules.importApply ./shortcuts.nix { inherit id specs; })
   ]
-  ++ lib.optional (id == "zen") (lib.modules.importApply ./zen.nix { inherit specs; });
+  ++ lib.optional (id == "zen") (lib.modules.importApply ./zen.nix { inherit specs; })
+  ++ lib.optional (id == "floorp") ./workspaces.nix;
 }

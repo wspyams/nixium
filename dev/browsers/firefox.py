@@ -142,13 +142,41 @@ def outline(call):
     return privileged(call, f"return window.getComputedStyle({bar}).outlineWidth")
 
 
+def features(call):
+    """The panels in the sidebar of Floorp, and settings that it keeps as JSON"""
+    script = """
+      const { prefs } = Services;
+      const settings = (name) => JSON.parse(prefs.getStringPref(name, "{}"));
+      const panels = window.document.querySelectorAll(".panel-sidebar-panel[data-panel-id]");
+      const gestures = settings("floorp.mousegesture.config");
+      return {
+        panels: Array.from(panels, (panel) => panel.dataset.panelId),
+        shortcuts: Object.keys(settings("floorp.keyboardshortcut.config").shortcuts).sort(),
+        trail: [gestures.trailWidth, gestures.trailColor],
+        enabled: ["mousegesture", "browser.ssb"].map((name) =>
+          prefs.getBoolPref(`floorp.${name}.enabled`, false)),
+        unloading: settings("floorp.tabs.autoUnload").minInactiveMinutes,
+        workspaces: settings("floorp.workspaces.v4.store").data.map(([, { name, userContextId }]) =>
+          [name, userContextId]),
+        backup: [settings("nixium.backup.floorp.mousegesture.config").trailWidth,
+          settings("nixium.backup.floorp.tabs.autoUnload").minInactiveMinutes],
+      };
+    """
+    end = time.monotonic() + LIMIT
+    while not (found := privileged(call, script))["panels"]:
+        assert time.monotonic() < end, "the sidebar has no panels"
+        time.sleep(0.05)
+    return found
+
+
 def compare(step, actual, expected):
     if actual != expected:
         failures.append(f"{step}:\n  {actual}\ninstead of\n  {expected}")
 
 
 threading.Thread(target=ThreadingHTTPServer(("", 8000), Page).serve_forever, daemon=True).start()
-first, declared, removed = sys.argv[2:]
+first, declared, removed, *others = sys.argv[2:]
+is_floorp = others == ["floorp"]
 failures = []
 profile.mkdir()
 (profile / "user.js").write_text(
@@ -186,6 +214,25 @@ with browser(first, profile) as call:
     before = containers(call)
     compare("same names", {name: len(ids) for name, ids in before.items()}, {"Work": 1, "Vault": 2})
     compare("style", outline(call), "7px")
+    if is_floorp:
+        shortcuts = ["floorp-toggle-command-palette", "floorp-toggle-zen-mode"]
+        set_first = {
+            "panels": ["first"],
+            "shortcuts": [*shortcuts, "reload"],
+            "trail": [7, "#37ff00"],
+            "enabled": [False, False],
+            "unloading": 20,
+            "backup": [None, None],
+            "workspaces": [["Vault", before["Vault"][1]]],
+        }
+        compare("features", features(call), set_first)
+        change = """
+          const change = (name, values) => Services.prefs.setStringPref(name, JSON.stringify({
+            ...JSON.parse(Services.prefs.getStringPref(name)), ...values }));
+          change("floorp.mousegesture.config", { trailColor: "#000000", trailWidth: 3 });
+          change("floorp.tabs.autoUnload", { minInactiveMinutes: 30 });
+        """
+        privileged(call, change)
     vault = before["Vault"][0]
     privileged(call, f"service.update({vault}, 'Mine', 'pet', 'blue')")
 
@@ -214,6 +261,17 @@ with browser(declared, profile) as call:
     Page.first.clear()
     compare("renamed", containers(call), {"Job": before["Work"], "Vault": before["Vault"]})
     compare("changed style", outline(call), "8px")
+    if is_floorp:
+        set_later = {
+            "panels": ["declared"],
+            "shortcuts": shortcuts,
+            "trail": [8, "#000000"],
+            "enabled": [True, True],
+            "unloading": 30,
+            "backup": [3, None],
+            "workspaces": [["Safe", before["Vault"][1]]],
+        }
+        compare("changed features", features(call), set_later)
     # Only for this start, because it is not signed
     call("Addon:Install", path=extension, temporary=True)
     end = time.monotonic() + LIMIT
@@ -233,6 +291,12 @@ with browser(removed, profile) as call:
     compare("reports", reports(call), [])
     compare("removed records", records, {"user": RECORDS["user"]})
     compare("not declared", containers(call), {"Job": before["Work"], "Vault": before["Vault"]})
+    if is_floorp:
+        found = features(call)
+        compare("default panels", [name[:14] for name in found.pop("panels")], ["default-panel-"] * 6)
+        del set_later["panels"]
+        expected = set_later | {"trail": [6, "#000000"], "enabled": [False, True]}
+        compare("features not declared", found, expected)
     # A reset gives the IDs out again
     script = "service.resetDefault(); for (const _ of all) service.create('My mail', 'pet', 'blue')"
     privileged(call, script)

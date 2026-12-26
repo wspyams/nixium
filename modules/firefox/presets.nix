@@ -11,12 +11,21 @@ in
         Value = "blocked";
         Locked = true;
       }) (lib.intersectAttrs specs.policies.AIControls.options blocked);
+      floorp.preferences = {
+        "floorp.mcp.enabled" = false;
+        "floorp.os.enabled" = false;
+      };
       waterfox.preferences."waterfox.search.disableAIFeatures" = true;
     };
 
     promotions = {
       description = "Whether to have advertisements and announcements of the project behind the browser.";
       except = [ ];
+      floorp.preferences = {
+        "floorp.notifications.enabled" = false;
+        "floorp.releaseNotes.choiceConfirmed" = true;
+        "floorp.releaseNotes.mode" = "disabled";
+      };
       waterfox.preferences."waterfox.blocker.allowSearchPartnerAds" = false;
     };
 
@@ -35,6 +44,7 @@ in
         };
         preferences."browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
       };
+      floorp.preferences."floorp.experiments.participationPolicy" = "never";
     };
   };
 

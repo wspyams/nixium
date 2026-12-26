@@ -150,6 +150,12 @@ in
               "browser.theme.waterfox.browserStyle" = config.style;
             }
           )
+          # Floorp takes the style from this preference when both are not the same
+          ++ lib.optional (id == "floorp") (
+            mkIf (config.design.tabbar.tabbarStyle or null != null) {
+              "sidebar.verticalTabs" = lib.mkOverride 1250 (config.design.tabbar.tabbarStyle == "vertical");
+            }
+          )
         );
       };
     };

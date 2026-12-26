@@ -3,6 +3,7 @@ mod cpp;
 mod data;
 mod draft;
 mod extensions;
+mod features;
 mod firefox;
 mod index;
 mod names;
@@ -97,7 +98,7 @@ fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&str, Polici
             Source::Edge(version) => {
                 templates.insert("edge", policies::edge(version)?);
             }
-            Source::Firefox(directory) => {
+            Source::Firefox(directory) | Source::Floorp { directory, .. } => {
                 templates.insert(name, firefox::policies(directory)?);
             }
             _ => {}
@@ -195,6 +196,9 @@ fn browsers(sources: &Path, out: &Path) -> Result<()> {
         });
         if !browser.keys.is_empty() {
             content["keys"] = json!(browser.keys);
+        }
+        if !browser.features.is_empty() {
+            content["features"] = json!(browser.features);
         }
         write(&out.join(format!("browsers/{name}.json")), content)?;
     }

@@ -75,5 +75,6 @@ pub fn read(definitions: &Path) -> Result<Browser> {
         local_state,
         tracked: BTreeSet::new(),
         keys: BTreeSet::new(),
+        features: BTreeMap::new(),
     })
 }

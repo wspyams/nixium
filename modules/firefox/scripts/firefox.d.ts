@@ -157,10 +157,16 @@ declare const Services: {
   };
   prefs: {
     readonly PREF_INVALID: number;
-    getBoolPref(name: string, fallback: boolean): boolean;
+    clearUserPref(name: string): void;
+    getBoolPref(name: string, fallback?: boolean): boolean;
+    getChildList(branch: string): string[];
+    getIntPref(name: string): number;
     getPrefType(name: string): number;
+    getStringPref(name: string, fallback?: string): string;
+    prefHasUserValue(name: string): boolean;
     savePrefFile(file: null): void;
-    getStringPref(name: string, fallback: string): string;
+    setBoolPref(name: string, value: boolean): void;
+    setIntPref(name: string, value: number): void;
     setStringPref(name: string, value: string): void;
   };
   scriptSecurityManager: { createContentPrincipalFromOrigin(origin: string): Principal };
