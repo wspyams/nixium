@@ -45,15 +45,17 @@
         aarch64-darwin = callFor "aarch64-darwin" ./checks/darwin.nix;
       };
 
-      # Not among the checks, because they download every browser
+      # Not among the checks, because they download every browser or extension
       packages.x86_64-linux = callFor "x86_64-linux" (
         { pkgs, withoutFlakes, ... }:
         let
-          tests = import ./browsers {
+          arguments = {
             inherit pkgs;
             inherit (withoutFlakes) sources;
           };
           browsers = import ../browsers { inherit lib; };
+          tests = import ./browsers arguments;
+          extensions = import ./extensions arguments;
         in
         lib.mapAttrs' (name: lib.nameValuePair "storage-in-${name}") tests
         // lib.genAttrs' [ "chromium" "firefox" ] (
@@ -64,6 +66,13 @@
             )
           )
         )
+        // lib.mapAttrs' (name: lib.nameValuePair "extension-${name}") extensions
+        // {
+          extensions = pkgs.linkFarm "extensions" extensions;
+
+          # What `generator` can do for the catalog: `nix run ./dev#catalog -- --help`
+          catalog = pkgs.callPackage ../generator/package.nix { };
+        }
       );
     };
 }

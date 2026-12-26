@@ -12,26 +12,43 @@ concurrency:
 
 jobs:
   update:
+    name: Update (${{ matrix.name }})
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: browsers
+            command: |
+              nix flake update
+              nix flake update --flake ./dev
+              nix run .#generate
+            versions: nix eval --json .#generate.versions
+          - name: extensions
+            command: nix run .#extension -- --update extensions/*.nix
+            versions: >-
+              jq --null-input 'reduce inputs as $data ({}; .[input_filename | split("[/.]"; null)[1]] = $data.version)'
+              extensions/*.json
     permissions:
       actions: write
       contents: write
       pull-requests: write
     env:
-      BRANCH: automation/update
+      BRANCH: automation/update-${{ matrix.name }}
       GH_TOKEN: ${{ github.token }}
+      TITLE: Update the ${{ matrix.name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
-      - name: Update the browsers and their options
-        run: |
-          nix eval --json .#generate.versions > "$RUNNER_TEMP/before.json"
-          nix flake update
-          nix flake update --flake ./dev
-          nix run .#generate
-          nix eval --json .#generate.versions > "$RUNNER_TEMP/after.json"
+      - run: ${{ matrix.versions }} > "$RUNNER_TEMP/before.json"
+      - name: Update
+        id: update
+        # One extension that fails does not hold back the others
+        continue-on-error: ${{ matrix.name == 'extensions' }}
+        run: ${{ matrix.command }}
+      - run: ${{ matrix.versions }} > "$RUNNER_TEMP/after.json"
 
       - name: Open a pull request
         run: |
@@ -44,14 +61,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --create "$BRANCH"
-          git commit --all --message "Update the browsers" --message "$changes"
+          git commit --all --message "$TITLE" --message "$changes"
           git push --force origin "$BRANCH"
           number=$(gh pr list --head "$BRANCH" --json number --jq '.[].number')
           if [ -z "$number" ]; then
-            gh pr create --head "$BRANCH" --title "Update the browsers" --body "$changes"
+            gh pr create --head "$BRANCH" --title "$TITLE" --body "$changes"
           else
             gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" \
               --raw-field body="$changes"
           fi
           # A push with this token starts no workflows
           gh workflow run check.yml --ref "$BRANCH"
+
+      - name: Report extensions that failed
+        if: steps.update.outcome == 'failure'
+        run: exit 1

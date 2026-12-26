@@ -2,6 +2,7 @@ name: Check
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
   workflow_dispatch:
@@ -63,12 +64,56 @@ jobs:
       - name: Let every browser read the storage that nixium writes
         run: nix build "./dev#storage-in-${{ matrix.engine }}-browsers" --keep-going --no-link --print-build-logs
 
+  extensions:
+    name: Extensions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to see what changed; Nix refuses shallow clones
+          persist-credentials: false
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Compare the names and IDs with those before, and new ones with addons.mozilla.org
+        if: github.event_name != 'push' # reviewed by then
+        shell: bash # with `pipefail`, which the default does not have
+        env:
+          # An ID decides what runs in a browser, so only a person can let one change. Only the run that
+          # the label starts allows it: after another push, it has to be set again
+          ALLOW_CHANGES: ${{ github.event.action == 'labeled' && github.event.label.name == 'extension-ids' || '' }}
+        run: |
+          before="$RUNNER_TEMP/before"
+          git worktree add "$before" HEAD^
+          # The check as it was, so that a pull request cannot turn it off
+          checker="$before/dev"
+          if [ ! -e "$before/data/extensions.json" ]; then checker=./dev; fi
+          nix run "$checker#catalog" -- check "$before" ${ALLOW_CHANGES:+--allow-changes} |
+            tee --append "$GITHUB_STEP_SUMMARY"
+      - name: Compare changed settings with the extensions, and try them in Firefox
+        run: |
+          mapfile -t changed < <(
+            git diff --name-only --diff-filter=d HEAD^ -- extensions | sed 's/json$/nix/' | sort --unique
+          )
+          files=("${changed[@]}")
+          # These decide what is read from all of them
+          if ! git diff --quiet HEAD^ -- generator modules/common/{catalog,definition,read-definition}.nix; then
+            files=(extensions/*.nix)
+          fi
+          if [ ${#files[@]} -eq 0 ]; then exit 0; fi
+          nix run .#extension -- "${files[@]}"
+          git add extensions
+          git diff --cached --exit-code
+          if [ ${#changed[@]} -eq 0 ]; then exit 0; fi
+          names=("${changed[@]##*/}")
+          names=("${names[@]%.nix}")
+          nix build --no-link --print-build-logs --keep-going --max-jobs 2 "${names[@]/#/./dev#extension-}"
+
   required:
     if: always()
-    needs: [modules, data, browsers]
+    needs: [modules, data, browsers, extensions]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: test "$RESULTS" = "success success success"
+      - run: test "$RESULTS" = "success success success success"
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
