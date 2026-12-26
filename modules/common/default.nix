@@ -28,6 +28,7 @@ in
         imports = [
           ./options.nix
           ./config.nix
+          (lib.modules.importApply ./shortcuts.nix { inherit specs; })
         ];
         _module.args = {
           inherit
