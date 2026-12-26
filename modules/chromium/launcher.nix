@@ -1,6 +1,7 @@
 {
   apply,
   coreutils,
+  findutils,
   lib,
   linuxDir,
   package,
@@ -15,6 +16,7 @@ let
     name = program;
     runtimeInputs = [
       coreutils
+      findutils
       util-linux
     ];
     text = ''

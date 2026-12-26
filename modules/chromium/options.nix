@@ -14,6 +14,8 @@ let
     mkSettings
     ;
 
+  storage = lib.modules.importApply ./storage/options.nix { inherit json; };
+
   preferenceOptions = {
     preferences = mkSettings specs.preferences ''
       Settings of a profile. They can be changed in the browser, until they are applied again.
@@ -35,7 +37,16 @@ let
         };
       })
     ];
-    options = preferenceOptions;
+    options = preferenceOptions // {
+      extensions = mkOption {
+        type = types.attrsOf (types.submodule storage);
+        default = { };
+        description = ''
+          Storage of extensions in this profile, by ID. It goes before that of all profiles. An entry
+          does not install the extension, so this also works for those that the browser bundles.
+        '';
+      };
+    };
     config._module.args = { inherit pkgs; };
   };
 in
@@ -86,7 +97,10 @@ in
 
     extensions = mkOption {
       type = types.attrsOf (
-        types.submodule (lib.modules.importApply ./extension.nix { inherit (browser) updateUrl; })
+        types.submodule [
+          (lib.modules.importApply ./extension.nix { inherit (browser) updateUrl; })
+          storage
+        ]
       );
       default = { };
       description = "Extensions to install in every profile, by ID.";

@@ -1,0 +1,28 @@
+state="$dir/nixium-storage.json" # what was declared last time, by database
+if [ ! -e "$state" ]; then echo '{}' >"$state"; fi
+if ! jq --exit-status 'type == "object" and all(.[]; type == "object")' "$state" >/dev/null; then
+  echo "nixium: $state is damaged, so settings that are no longer declared stay" >&2
+  echo '{}' >"$state"
+fi
+
+# All of it goes through files and pipes, because the size of an argument is limited
+changes=$(jq -r --slurpfile previous "$state" '
+  . as $declared
+  | (. + $previous[0] | keys[]) as $database
+  | $database, ({
+      previous: ($previous[0][$database] // {}),
+      declared: ($declared[$database] // {})
+    } | tojson)
+' "$storage")
+applied=()
+while IFS= read -r database && IFS= read -r change; do
+  if nixium-storage "$dir/$database" "$dir/nixium-backup/$database" <<<"$change"; then
+    applied+=("$database")
+  fi
+done <<<"$changes"
+
+jq --slurpfile declared "$storage" '
+  reduce $ARGS.positional[] as $database (.; .[$database] = $declared[0][$database])
+  | map_values(select(. != null and . != {}))
+' "$state" --args "${applied[@]}" >"$state.new"
+mv "$state.new" "$state"

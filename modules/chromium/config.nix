@@ -9,6 +9,7 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
+  json = pkgs.formats.json { };
 
   declared = lib.filterAttrs (_: value: value != null);
   policies = removeAttrs (declared config.policies) (lib.attrNames specs.aliases);
@@ -27,6 +28,23 @@ let
   preferences =
     lib.genAttrs config.profiles (_: preferencesOf config)
     // lib.mapAttrs (_: profile: preferencesOf config // preferencesOf profile) config.profileSettings;
+
+  storageOf = lib.mapAttrs (_: ext: declared ext.storage);
+  storage =
+    lib.genAttrs config.profiles (_: storageOf config.extensions)
+    // lib.mapAttrs (
+      _: profile: lib.recursiveUpdate (storageOf config.extensions) (storageOf profile.extensions)
+    ) config.profileSettings;
+  directories = {
+    local = "Local Extension Settings";
+    sync = "Sync Extension Settings";
+  };
+  databases = lib.concatMapAttrs (
+    profile:
+    lib.concatMapAttrs (
+      extension: lib.mapAttrs' (area: lib.nameValuePair "${profile}/${directories.${area}}/${extension}")
+    )
+  ) storage;
 
   extensionSettings =
     policies.ExtensionSettings or { }
@@ -67,7 +85,7 @@ let
         EOF
       '';
 
-  desired = (pkgs.formats.json { }).generate "nixium-${id}.json" (
+  desired = json.generate "nixium-${id}.json" (
     {
       "Local State" = declared config.localState // config.extraLocalState;
     }
@@ -103,7 +121,8 @@ in
     runtimeInputs = [
       pkgs.coreutils
       pkgs.jq
-    ];
+    ]
+    ++ lib.optional (databases != { }) (pkgs.callPackage ./storage/package.nix { });
     text = ''
       desired=${desired}
       dir=${
@@ -114,7 +133,11 @@ in
       }
     ''
     + lib.optionalString isDarwin (lib.readFile ../scripts/darwin-running.sh)
-    + lib.readFile ../scripts/apply.sh;
+    + lib.readFile ../scripts/apply.sh
+    + lib.optionalString (databases != { }) (
+      "storage=${json.generate "nixium-${id}-storage.json" databases}\n"
+      + lib.readFile ../scripts/storage.sh
+    );
   };
 
   # A changed app bundle would lose its signature on macOS
