@@ -39,9 +39,31 @@ let
     nixium.unsafe.nixosModules.default
     ./example.nix
     {
-      programs.nixium.brave.extensions.oboonakemofpalcgghocfoadofidjkkk.storage.indexedDB.a.b.c = 1;
+      programs.nixium.brave = {
+        extensions.oboonakemofpalcgghocfoadofidjkkk.storage.indexedDB.a.b.c = 1;
+        websites = lib.genAttrs (origins ++ wrongOrigins) (_: { });
+      };
     }
   ];
+  origins = [
+    "https://www.example.org"
+    "http://localhost:8000"
+    "https://[::1]:8443"
+    "http://192.168.1.1"
+  ];
+  wrongOrigins = [
+    "example.org"
+    "https://example.org/"
+    "https://*.example.org"
+    "https://Example.org"
+    "https://example.org:443"
+    "http://example.org:80"
+    "https://example.org:99999"
+    "https://example..org"
+    "https://127.1"
+    "https://[0:0::1]"
+  ];
+  isAccepted = name: (builtins.tryEval unsafe.programs.nixium.brave.websites.${name}.origin).success;
   withHomeManager = nixos [
     home-manager.nixosModules.default
     nixium.nixosModules.default
@@ -100,11 +122,14 @@ in
   extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
   storage = pkgs.callPackage ./storage.nix { };
   indexeddb = pkgs.callPackage ./indexeddb.nix { };
+  localstorage = pkgs.callPackage ./localstorage.nix { };
   firefox = pkgs.callPackage ./firefox.nix { inherit (withoutFlakes) sources; };
 
   modules =
     assert policies system == policies systemWithoutFlakes;
     assert policies system == policies unsafe;
+    assert !(system.programs.nixium.brave ? websites);
+    assert lib.filter isAccepted (origins ++ wrongOrigins) == origins;
     assert policies system == policies withHomeManager;
     assert policies system == policies withHjem;
 

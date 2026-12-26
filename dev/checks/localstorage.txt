@@ -1,0 +1,82 @@
+changedSince: changed
+  other = dark
+  settings = {"a":1,"b":1}
+  theme = dark
+changedSince: changed
+  other = dark
+  settings = {"a":2,"mine":0}
+  theme = light
+changedSince: changed
+  other = dark
+  settings = {"a":2,"mine":0}
+  theme = light
+changedSince: replaced other = light
+changedSince: replaced settings = {"a":2,"b":1,"mine":0}
+create: same
+create: changed
+  settings = {"a":1}
+create: changed
+  settings = {"a":2}
+damagedManifest: Corruption: CURRENT points to a non-existent file: NotFound: damagedManifest/backup/leveldb.new/MANIFEST-999999: No such file or directory
+damagedMetadata: https://example.org: the data ends too early
+damagedMetadata: same
+damagedNotes: the record of what is from here is damaged
+large: https://example.org: has no space left for this
+laterKinds: changed
+  settings = text
+laterKinds: changed
+  settings = {"a":1}
+laterKinds: changed
+  settings = text
+laterKinds: changed
+  settings = {}
+locked: IO error: lock /build/locked/profile/Local Storage/leveldb/LOCK: Resource temporarily unavailable
+merge: changed
+  settings = {"z":{"x":2,"mine":[1],"new":{}},"a":"é","same":2,"on":true}
+merge: changed
+  settings = {"z":{"x":3,"mine":[1]},"a":"é","same":2}
+merge: changed
+  settings = {"z":{"mine":[1]},"a":"é","same":2}
+merge: replaced settings = {"z":{"x":1,"mine":[1]},"a":"\u00e9","same":2,"on":false}
+missing: is missing, so this waits for a later start
+missingMetadata: https://example.org: has damaged metadata
+newer: the database has a format that is not known
+noObject: https://example.org: list: is not a JSON object
+noObject: https://example.org: text: is not a JSON object
+noObject: https://example.org: half: is not a JSON object
+noObject: https://example.org: half16: is not a JSON object
+noObject: https://example.org: deep: is not a JSON object
+noObject: https://example.org: deepObject: is not a JSON object
+ofTheWebsite: https://example.org: theme: exists already, and not from here
+ofTheWebsite: https://example.org: theme: is not a JSON object
+ofTheWebsite: same
+otherKinds: https://example.org: settings: exists already, and not from here
+otherKinds: https://example.org: settings: /list: is array, declared as object
+otherKinds: https://example.org: settings: /text: is string, declared as array
+otherKinds: https://example.org: settings: /object: is object, declared as number
+otherKinds: changed
+  settings = {"list":[1],"text":"secret","object":{"a":1,"b":1}}
+otherKinds: https://example.org: settings: exists already, and not from here
+otherKinds: replaced settings = {"list":[1],"text":"secret","object":{"a":1}}
+set: changed
+  日本 = żółć 😀
+  latin = é
+  list = [1.5]
+  mine = text
+  nothing = null
+  number = 7
+  settings = {"a":{"b":true}}
+  theme = dark
+set: same
+set: changed
+  mine = text
+  theme = light
+set: changed
+  mine = text
+set: same
+sqlite: the browser keeps this in SQLite, which is not supported yet
+unfinishedTables: changed
+  mine = text
+  theme = dark
+unknownFormat: https://example.org: theme: has a value that is not known
+unknownFormat: same

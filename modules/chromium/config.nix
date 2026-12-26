@@ -60,6 +60,21 @@ let
     indexedDB = extension: "IndexedDB/chrome-extension_${extension}_0.indexeddb.leveldb";
   };
 
+  websitesOf = lib.mapAttrs' (_: site: lib.nameValuePair site.origin site.localStorage);
+  localStorage = lib.filterAttrs (_: websites: websites != { }) (
+    lib.mapAttrs' (profile: lib.nameValuePair "${profile}/Local Storage/leveldb") (
+      lib.genAttrs config.profiles (_: websitesOf config.websites)
+      // lib.mapAttrs (
+        _: profile: lib.recursiveUpdate (websitesOf config.websites) (websitesOf profile.websites)
+      ) config.profileSettings
+    )
+  );
+
+  applyWith =
+    name: databases:
+    "storage=${json.generate "nixium-${id}-${name}.json" databases}\n"
+    + lib.replaceStrings [ "nixium-storage" ] [ "nixium-${name}" ] (lib.readFile ../scripts/storage.sh);
+
   extensionSettings =
     policies.ExtensionSettings or { }
     // lib.mapAttrs (
@@ -137,7 +152,10 @@ in
       pkgs.jq
     ]
     ++ lib.optional (databases != { }) (pkgs.callPackage ./storage/package.nix { })
-    ++ lib.optional hasIndexedDB (pkgs.callPackage ./storage/package.nix { name = "indexeddb"; });
+    ++ lib.optional hasIndexedDB (pkgs.callPackage ./storage/package.nix { name = "indexeddb"; })
+    ++ lib.optional (config ? websites) (
+      pkgs.callPackage ./storage/package.nix { name = "localstorage"; }
+    );
     text = ''
       desired=${desired}
       dir=${
@@ -149,17 +167,9 @@ in
     ''
     + lib.optionalString isDarwin (lib.readFile ../scripts/darwin-running.sh)
     + lib.readFile ../scripts/apply.sh
-    + lib.optionalString (databases != { }) (
-      "storage=${json.generate "nixium-${id}-storage.json" databases}\n"
-      + lib.readFile ../scripts/storage.sh
-    )
-    # The same with another tool and a state of its own
-    + lib.optionalString hasIndexedDB (
-      "storage=${json.generate "nixium-${id}-indexeddb.json" indexedDB}\n"
-      + lib.replaceStrings [ "nixium-storage" ] [ "nixium-indexeddb" ] (
-        lib.readFile ../scripts/storage.sh
-      )
-    );
+    + lib.optionalString (databases != { }) (applyWith "storage" databases)
+    + lib.optionalString hasIndexedDB (applyWith "indexeddb" indexedDB)
+    + lib.optionalString (config ? websites) (applyWith "localstorage" localStorage);
   };
 
   # A changed app bundle would lose its signature on macOS

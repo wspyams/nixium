@@ -8,6 +8,25 @@ let
     import ../../browsers { inherit lib; }
   );
 
+  websites = lib.modules.importApply ../common/websites.nix {
+    inherit json;
+    description = ''
+      Alpha: data that websites keep in the browser. All websites share one database, and this writes
+      its internal format, so a mistake can log you out of every website. Back up the profile first,
+      and expect that a browser update stops this from working.
+
+      The launcher keeps a browser from starting while this runs. Do not start one in another way then,
+      and none during an activation on macOS: it could delete this data of all websites.
+
+      Values are readable by every user of the machine, in the Nix store, so never put passwords or
+      tokens here. Private windows and other partitions, such as a website inside of another, do not
+      have them.
+
+      Set at every start, and removed once they are not declared, unless they were changed since. What
+      they replaced does not come back by itself. A key that the website already has is only changed
+      if both are JSON objects. One value that is refused holds back all others of the profile.
+    '';
+  };
   extensions.options.extensions = mkOption {
     type = types.attrsOf (types.submodule { options.storage = { inherit indexedDB; }; });
   };
@@ -47,8 +66,20 @@ in
     _: _:
     mkOption {
       type = types.submodule {
-        imports = [ extensions ];
-        options.profileSettings = mkOption { type = types.attrsOf (types.submodule extensions); };
+        imports = [
+          extensions
+          websites
+        ];
+        options.profileSettings = mkOption {
+          type = types.attrsOf (
+            types.submodule {
+              imports = [
+                extensions
+                websites
+              ];
+            }
+          );
+        };
       };
     }
   ) chromium;
