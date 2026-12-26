@@ -89,22 +89,28 @@ let
           {
             program = lib.getExe declared.finalPackage;
             inherit settings;
-            declared = lib.filterAttrs (_: value: value != null) (
-              declared.extensions.${known.ids.firefox}.storage or { }
-            );
+            declared =
+              if known.website == null then
+                lib.filterAttrs (_: value: value != null) (declared.extensions.${known.ids.firefox}.storage or { })
+              else
+                { inherit (declared.websites.${known.website}) localStorage; };
           }
         ) starts;
         inherit xpi;
-        inherit (known) path storage;
+        inherit (known) path storage website;
         names = lib.attrNames data.settings;
-        indirect = own.indirect or [ ];
+        indirect =
+          if own.indirect or [ ] == "all" then lib.attrNames data.settings else own.indirect or [ ];
         errors = own.errors or [ ];
         hidden = own.hidden or false;
       };
     in
     pkgs.runCommand "extension-${name}"
       {
-        nativeBuildInputs = [ pkgs.python3 ];
+        nativeBuildInputs = [
+          pkgs.openssl
+          pkgs.python3
+        ];
         env.FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ ]; };
       }
       ''

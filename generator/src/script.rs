@@ -398,6 +398,14 @@ impl<'a> Scripts<'a> {
                     (Value::String(left), "+") => {
                         Some(literal((left + part("right")?.as_str()?).into()))
                     }
+                    (Value::Number(left), "<<") => {
+                        Some(literal((left.as_i64()? << part("right")?.as_i64()?).into()))
+                    }
+                    (Value::Number(left), "|") => {
+                        // One that depends on the system is not among the defaults
+                        let right = part("right").and_then(|right| right.as_i64());
+                        Some(literal((left.as_i64()? | right.unwrap_or(0)).into()))
+                    }
                     _ => Some(Kind::Any.into()),
                 }
             }

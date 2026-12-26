@@ -3,10 +3,10 @@
   catalog,
   defaultPackage,
   extensionIndex,
-  indexedDB,
   lib,
   pkgs,
   specs,
+  unsafe,
   ...
 }:
 let
@@ -24,7 +24,7 @@ let
       note = "\nIn a profile that was copied without the times of its files, a secret stays.\n";
     })
   ]
-  ++ lib.optional indexedDB ./storage/indexeddb.nix;
+  ++ lib.optional unsafe ./storage/indexeddb.nix;
 
   extensionOptions = import ../common/extensions.nix {
     inherit
@@ -39,7 +39,10 @@ let
       "managed"
       "sync"
     ]
-    ++ lib.optional indexedDB "indexedDB";
+    ++ lib.optionals unsafe [
+      "indexedDB"
+      "localStorage"
+    ];
     extension = lib.modules.importApply ./extension.nix { inherit (browser) updateUrl; };
     byId = storage;
   };

@@ -41,6 +41,32 @@ let
           }) extensions;
         }).config.programs.nixium.${browser}.extensions
     );
+  onTwitch =
+    modules: browser:
+    (evaluateWith modules {
+      ${browser} = {
+        extensions.betterttv = {
+          enable = true;
+          settings = {
+            splitChat = true;
+            sidebar = {
+              auto-expand-channels = true;
+              stories = false;
+            };
+          };
+        };
+        websites."https://www.twitch.tv".localStorage.bttv_settings.anonChat = true;
+      };
+    }).config.programs.nixium.${browser}.websites."https://www.twitch.tv".localStorage;
+  twitch.bttv_settings = {
+    anonChat = true;
+    splitChat = true;
+    # The default with 16 (`auto-expand-channels`) and without 128 (`stories`), and these two
+    sidebar = [
+      1914
+      144
+    ];
+  };
   oneOfEach = {
     auto-tab-discard.period = 1200;
     keepassxc-browser.passkeys = true;
@@ -137,6 +163,10 @@ testers.testEqualContents {
       ${id}.sync.enabled = false;
       khncfooichmfjbepaaaebmommgaepoid.local.token._secret = "/run/token";
     };
+    websites = {
+      firefox = twitch;
+      unsafe = twitch;
+    };
     withoutSettings.fadndhdgpmmaapbmfcknlfgcflmmmieb.local.token._secret = "/run/token";
     written = {
       firefox = storages;
@@ -205,6 +235,10 @@ testers.testEqualContents {
             };
           }
         );
+    websites = {
+      firefox = onTwitch [ ] "firefox";
+      unsafe = onTwitch [ ../../modules/chromium/unsafe.nix ] "helium";
+    };
     written = {
       firefox = written [ ] "firefox" oneOfEach;
       helium = written [ ] "helium" oneOfEach;

@@ -169,7 +169,6 @@
   "better-youtube-shorts": { "name": "Better YouTube Shorts", "chromium": "pehohlhkhbcfdneocgnfbnilppmfncdg", "firefox": "{ac34afe8-3a2e-4201-b745-346c0cf6ec7d}" },
   "bettercampus": { "name": "BetterCampus", "chromium": "cndibmoanboadcifjkjbdpjgfedanolh", "firefox": "{8927f234-4dd9-48b1-bf76-44a9e153eee0}" },
   "betterfloat": { "name": "BetterFloat", "chromium": "bphfhlfhnohppnleaehnlfigkkccpglk", "firefox": "betterfloat@rums.dev" },
-  "betterttv": { "name": "BetterTTV", "chromium": "ajopnjidmegmdimjlfnijceegpefgped", "firefox": "firefox@betterttv.net" },
   "betterviewer": { "name": "BetterViewer", "chromium": "llcpfkbjgkpmapiidpnohffjmmnhpmpb", "firefox": "ademking@betterviewer" },
   "beyond-20": { "name": "Beyond 20", "chromium": "gnblbpbepfbfmoobegdogkglpbhcjofh", "firefox": "beyond20@kakaroto.homelinux.net" },
   "bibbot": { "name": "BibBot", "firefox": "voebbot@stefanwehrmeyer.com" },

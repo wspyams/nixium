@@ -58,6 +58,7 @@ in
         (types.enum [
           "indexedDB"
           "local"
+          "localStorage"
           "managed"
           "sync"
         ])
@@ -65,6 +66,9 @@ in
           Where the extension reads its settings. Without it, or where nixium does not write to it, there
           are no options for them.
         '';
+    website = optional (types.strMatching "https://[a-z0-9.-]+") ''
+      The origin of the website that has the settings, for `localStorage`.
+    '';
     path = names "The keys in the storage that the settings are under.";
     record = {
       prefix = mkOption {
@@ -85,6 +89,10 @@ in
 
     partial = names ''
       Objects whose missing parts the extension fills in. All parts of the others have to be declared.
+    '';
+    flags = bySetting types.str ''
+      What the object is called that has the names of flags, for a setting that is a list of two
+      numbers: the flags, and which of them are not left to the extension.
     '';
     omit = names "Settings to leave out: counters, state, and what does not work when declared.";
     types =

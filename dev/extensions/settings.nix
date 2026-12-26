@@ -1,8 +1,3 @@
-# What the test cannot find out by itself:
-# - `values` for settings that need something specific
-# - `indirect`, for settings whose name the extension puts together
-# - `errors`, parts of those that a value leads to here although the extension works
-# - `hidden`, if it shows its settings only on websites
 let
   theme = {
     brightness = 90;
@@ -44,6 +39,7 @@ in
     prepends = "Zz";
     simultaneous-jobs = 3;
   };
+  betterttv.indirect = "all";
   bitwarden.values.environment = {
     api = "https://example.org/api";
     base = "https://example.org";

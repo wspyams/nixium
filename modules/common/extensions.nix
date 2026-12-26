@@ -33,12 +33,31 @@ let
       records = lib.mapAttrs' (
         name: value: lib.nameValuePair (known.record.prefix + name) { ${known.record.value} = value; }
       ) declared;
-      values = lib.setAttrByPath known.path (if known.record.value == null then declared else records);
+      specs = (lib.importJSON known.data).settings;
+      toFlags =
+        name: chosen:
+        let
+          flags = specs.${name}.options;
+          sum = lib.foldlAttrs (
+            sum: flag: isOn:
+            if isOn then sum + flags.${flag}.flag else sum
+          ) 0;
+        in
+        [
+          (sum (lib.mapAttrs (_: flag: flag.default) flags // chosen))
+          (sum (lib.mapAttrs (_: _: true) chosen))
+        ];
+      withFlags =
+        declared
+        // lib.mapAttrs (name: _: toFlags name declared.${name}) (lib.intersectAttrs declared known.flags);
+      values = lib.setAttrByPath known.path (if known.record.value == null then withFlags else records);
     in
     if declared == { } then
       { }
     else if known.storage == "managed" then
       { settings = values; }
+    else if known.storage == "localStorage" then
+      { websites.${known.website}.localStorage = values; }
     else
       { storage = lib.recursiveUpdate known.fixed { ${known.storage} = values; }; };
 
@@ -102,7 +121,13 @@ let
             description =
               describe known.name (idOf known)
               + lib.optionalString (!isWritten known) (
-                if known.storage == "indexedDB" && browser.engine == "chromium" then
+                if
+                  lib.elem known.storage [
+                    "indexedDB"
+                    "localStorage"
+                  ]
+                  && browser.engine == "chromium"
+                then
                   " Only the unsafe modules have `settings` for it."
                 else
                   " It has no `settings`, because nixium does not write to where it keeps them."
@@ -138,6 +163,12 @@ let
       description = ''
         Managed storage: policies for the extension, if it supports them. Others need `storage`.
       '';
+    };
+    websites = mkOption {
+      type = types.attrsOf (types.attrsOf (types.attrsOf json.type));
+      default = { };
+      internal = true;
+      description = "Settings that the extension keeps on websites.";
     };
   };
   freeform = types.submodule (
@@ -249,7 +280,7 @@ in
           {
             inherit key id;
             enable = lib.seq id (if entry.enable == null then isId.check key else entry.enable);
-            value = removeAttrs entry [ "enable" ];
+            value = removeAttrs entry ([ "enable" ] ++ lib.optional (entry.websites == { }) "websites");
           }
         ) (removeAttrs extensions (lib.attrNames catalog));
         checkAvailable =

@@ -30,11 +30,17 @@ in
   options.programs.nixium = lib.mapAttrs (
     _: _:
     mkOption {
-      type = types.submodule {
-        imports = [ websites ];
-        options.profileSettings = mkOption { type = types.attrsOf (types.submodule websites); };
-        config._module.args.indexedDB = true;
-      };
+      type = types.submodule (
+        { config, ... }:
+        {
+          imports = [ websites ];
+          options.profileSettings = mkOption { type = types.attrsOf (types.submodule websites); };
+          config = {
+            _module.args.unsafe = true;
+            websites = lib.mkMerge (map (ext: ext.websites or { }) (lib.attrValues config.extensions));
+          };
+        }
+      );
     }
   ) chromium;
 }

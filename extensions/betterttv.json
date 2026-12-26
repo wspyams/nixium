@@ -1,0 +1,482 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "package": {
+    "sha256": "ba3919e3ef0f62813bcc783e2a6c7e56e7ce045af07a8aac5723e239adacdfa1",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5396914/betterttv-7.7.36.xpi"
+  },
+  "settings": {
+    "anonChat": {
+      "caption": "Whether to read chats without joining them.",
+      "default": false,
+      "type": "boolean"
+    },
+    "anonChatBlacklistedChannels": {
+      "caption": "Channels where `anonChat` is the other way around, if it is off.",
+      "default": [],
+      "type": "strings"
+    },
+    "anonChatWhitelistedChannels": {
+      "caption": "Channels where `anonChat` is the other way around, if it is on.",
+      "default": [],
+      "type": "strings"
+    },
+    "autoClaim": {
+      "options": {
+        "drops": {
+          "caption": "Whether to claim drops.",
+          "default": false,
+          "flag": 1,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "autoJoinRaids": {
+      "caption": "Whether to follow when a channel raids another one.",
+      "default": true,
+      "type": "boolean"
+    },
+    "autoJoinRaidsBlacklistedChannels": {
+      "caption": "Channels where this is the other way around, if it is on.",
+      "default": [],
+      "type": "strings"
+    },
+    "autoJoinRaidsWhitelistedChannels": {
+      "caption": "Channels where this is the other way around, if it is off.",
+      "default": [],
+      "type": "strings"
+    },
+    "autoModView": {
+      "caption": "Whether to open the moderator view in your own chats.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoPlay": {
+      "caption": "What plays without a click.",
+      "options": {
+        "fp-video": {
+          "caption": "The video on the front page.",
+          "default": true,
+          "flag": 1,
+          "type": "boolean"
+        },
+        "offline-channel-video": {
+          "caption": "Videos on the page of a channel that is offline.",
+          "default": true,
+          "flag": 8,
+          "type": "boolean"
+        },
+        "vod-recommendation-autoplay": {
+          "caption": "The next video after a recording.",
+          "default": true,
+          "flag": 4,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "autoTheatreMode": {
+      "caption": "Whether the player starts in theatre mode.",
+      "default": false,
+      "type": "boolean"
+    },
+    "autoThemeMode": {
+      "caption": "Whether Twitch is dark when the system is.",
+      "default": false,
+      "type": "boolean"
+    },
+    "channelPoints": {
+      "options": {
+        "auto-claim": {
+          "caption": "Whether to claim bonus points.",
+          "default": false,
+          "flag": 2,
+          "type": "boolean"
+        },
+        "channel-points": {
+          "caption": "Whether to show channel points in chat.",
+          "default": true,
+          "flag": 1,
+          "type": "boolean"
+        },
+        "message-highlights": {
+          "caption": "Whether to show messages that were highlighted with points.",
+          "default": true,
+          "flag": 4,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "chat": {
+      "caption": "What chats show.",
+      "options": {
+        "ai-stream-summary": {
+          "default": true,
+          "flag": 128,
+          "type": "boolean"
+        },
+        "bits": {
+          "default": true,
+          "flag": 2,
+          "type": "boolean"
+        },
+        "chat-clips": {
+          "default": true,
+          "flag": 4,
+          "type": "boolean"
+        },
+        "chat-gifs": {
+          "default": true,
+          "flag": 512,
+          "type": "boolean"
+        },
+        "chat-message-history": {
+          "caption": "Whether the arrow keys bring back what you wrote.",
+          "default": true,
+          "flag": 64,
+          "type": "boolean"
+        },
+        "chat-replies": {
+          "default": true,
+          "flag": 1,
+          "type": "boolean"
+        },
+        "community-highlights": {
+          "caption": "Hype trains, polls, drops and the like above the chat.",
+          "default": true,
+          "flag": 32,
+          "type": "boolean"
+        },
+        "sub-notice": {
+          "caption": "Messages about subscriptions.",
+          "default": true,
+          "flag": 16,
+          "type": "boolean"
+        },
+        "viewer-greeting": {
+          "default": true,
+          "flag": 8,
+          "type": "boolean"
+        },
+        "watch-streaks": {
+          "default": true,
+          "flag": 256,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "chatLayout": {
+      "caption": "Side of the player that the chat is on.",
+      "default": 2,
+      "names": {
+        "left": 1,
+        "right": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "clickToPlay": {
+      "caption": "Whether a click on the player pauses it.",
+      "default": false,
+      "type": "boolean"
+    },
+    "darkenedMode": {
+      "caption": "Whether Twitch is dark.",
+      "default": false,
+      "type": "boolean"
+    },
+    "deletedMessages": {
+      "caption": "What to do with deleted messages: what Twitch does, show them, hide them, or show and mark them.",
+      "default": 0,
+      "names": {
+        "default": 0,
+        "hide": 2,
+        "highlight": 3,
+        "show": 1
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 2
+        },
+        {
+          "caption": "",
+          "value": 3
+        },
+        {
+          "caption": "",
+          "value": 1
+        }
+      ]
+    },
+    "emoteMenu": {
+      "caption": "Whether BetterTTV has an emote menu with a button of its own, or replaces that of Twitch.",
+      "default": 2,
+      "names": {
+        "off": 0,
+        "own-button": 1,
+        "replace": 2
+      },
+      "type": "integer",
+      "values": [
+        {
+          "caption": "",
+          "value": 0
+        },
+        {
+          "caption": "",
+          "value": 1
+        },
+        {
+          "caption": "",
+          "value": 2
+        }
+      ]
+    },
+    "emoteMenuWidth": {
+      "caption": "Largest width of the emote menu in pixels.",
+      "default": 498,
+      "type": "number"
+    },
+    "emotes": {
+      "options": {
+        "animated-emotes": {
+          "caption": "Whether emotes move.",
+          "default": true,
+          "flag": 2,
+          "type": "boolean"
+        },
+        "animated-personal-emotes": {
+          "caption": "Whether the personal emotes of others move.",
+          "default": false,
+          "flag": 8,
+          "type": "boolean"
+        },
+        "bttv-emotes": {
+          "default": true,
+          "flag": 1,
+          "type": "boolean"
+        },
+        "emote-modifiers": {
+          "caption": "Whether an emote can change the one after it.",
+          "default": true,
+          "flag": 32,
+          "type": "boolean"
+        },
+        "ffz-emotes": {
+          "default": true,
+          "flag": 4,
+          "type": "boolean"
+        },
+        "seventv-emotes": {
+          "caption": "Emotes of 7TV. They are on by default if it was installed once.",
+          "default": false,
+          "flag": 16,
+          "type": "boolean"
+        },
+        "seventv-unlisted-emotes": {
+          "caption": "Emotes of 7TV that it did not approve.",
+          "default": false,
+          "flag": 64,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "highlightFeedback": {
+      "caption": "Whether a highlighted message plays a sound.",
+      "default": false,
+      "type": "boolean"
+    },
+    "highlightFirstTimeChatters": {
+      "caption": "Whether to mark the first message of somebody.",
+      "default": false,
+      "type": "boolean"
+    },
+    "hypeChat": {
+      "default": true,
+      "type": "boolean"
+    },
+    "maxPinnedHighlights": {
+      "caption": "How many highlighted messages stay at the top, for `pinnedHighlights`.",
+      "default": 10,
+      "type": "number"
+    },
+    "muteInvisiblePlayer": {
+      "caption": "Whether to mute the player while its tab is hidden.",
+      "default": false,
+      "type": "boolean"
+    },
+    "onScreenEffects": {
+      "options": {
+        "hype-train-animations": {
+          "default": true,
+          "flag": 2,
+          "type": "boolean"
+        },
+        "on-screen-celebrations": {
+          "default": true,
+          "flag": 1,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "pinnedHighlights": {
+      "caption": "Whether highlighted messages stay at the top of the chat.",
+      "default": false,
+      "type": "boolean"
+    },
+    "playerExtensions": {
+      "caption": "Whether the player shows extensions of Twitch.",
+      "default": true,
+      "type": "boolean"
+    },
+    "primePromotions": {
+      "caption": "Whether to show offers of Prime Gaming.",
+      "default": true,
+      "type": "boolean"
+    },
+    "reducedMotion": {
+      "caption": "Whether BetterTTV has fewer animations.",
+      "default": false,
+      "type": "boolean"
+    },
+    "reverseChatDirection": {
+      "caption": "Whether new messages come in at the top.",
+      "default": false,
+      "type": "boolean"
+    },
+    "scrollVolumeControl": {
+      "caption": "Whether the mouse wheel changes the volume of the player.",
+      "default": false,
+      "type": "boolean"
+    },
+    "showDirectoryLiveTab": {
+      "caption": "Whether the page of followed channels starts with those that are live.",
+      "default": false,
+      "type": "boolean"
+    },
+    "sidebar": {
+      "caption": "What the sidebar of Twitch shows.",
+      "options": {
+        "auto-expand-channels": {
+          "caption": "Whether to load all followed channels.",
+          "default": false,
+          "flag": 16,
+          "type": "boolean"
+        },
+        "luna-games": {
+          "default": true,
+          "flag": 1024,
+          "type": "boolean"
+        },
+        "offline-followed-channels": {
+          "default": true,
+          "flag": 8,
+          "type": "boolean"
+        },
+        "recently-watched-channels": {
+          "default": true,
+          "flag": 32,
+          "type": "boolean"
+        },
+        "recommended-categories": {
+          "default": true,
+          "flag": 256,
+          "type": "boolean"
+        },
+        "recommended-channels": {
+          "default": true,
+          "flag": 2,
+          "type": "boolean"
+        },
+        "similar-channels": {
+          "default": true,
+          "flag": 64,
+          "type": "boolean"
+        },
+        "stories": {
+          "default": true,
+          "flag": 128,
+          "type": "boolean"
+        },
+        "watch-streaks": {
+          "default": true,
+          "flag": 512,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "splitChat": {
+      "caption": "Whether every other message has another background.",
+      "default": false,
+      "type": "boolean"
+    },
+    "tabCompletionEmotePriority": {
+      "caption": "Whether Tab completes emotes before names.",
+      "default": false,
+      "type": "boolean"
+    },
+    "tabCompletionTooltip": {
+      "caption": "Whether Tab shows what it can complete.",
+      "default": false,
+      "type": "boolean"
+    },
+    "timeoutHighlights": {
+      "caption": "Whether highlighted messages at the top go after a while.",
+      "default": true,
+      "type": "boolean"
+    },
+    "usernames": {
+      "options": {
+        "badges": {
+          "default": true,
+          "flag": 8,
+          "type": "boolean"
+        },
+        "colors": {
+          "default": true,
+          "flag": 2,
+          "type": "boolean"
+        },
+        "localized": {
+          "caption": "Names in the script of their language.",
+          "default": true,
+          "flag": 4,
+          "type": "boolean"
+        },
+        "readable": {
+          "caption": "Colors with enough contrast.",
+          "default": true,
+          "flag": 1,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "whispers": {
+      "caption": "Whether to show private messages.",
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "version": "7.7.36"
+}

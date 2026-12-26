@@ -3,10 +3,13 @@ import json
 import os
 import re
 import socket
+import ssl
 import subprocess
 import sys
+import threading
 import time
 import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 LIMIT = 60
@@ -83,6 +86,50 @@ return {
 };
 """
 
+WEBSITE = """
+const parse = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+};
+return {
+  localStorage: Object.fromEntries(Object.entries(localStorage).map(([key, text]) => [key, parse(text)])),
+  // Only BetterTTV has this.
+  settings: JSON.parse(JSON.stringify(window.BetterTTV?.settings.getSettings() ?? null)),
+};
+"""
+
+class Page(BaseHTTPRequestHandler):
+    """An empty page in place of that website"""
+
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(b"<!doctype html><title>Website</title>")
+
+    def log_message(self, *_):
+        pass
+
+def serve(website):
+    """Serves the website here, and gives the preferences that lead there"""
+    host = website.removeprefix("https://")
+    create = "openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out certificate.pem".split()
+    names = ["-subj", f"/CN={host}", "-addext", f"subjectAltName=DNS:{host}"]
+    subprocess.run([*create, *names], check=True, capture_output=True)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain("certificate.pem", "key.pem")
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Page)
+    server.socket = context.wrap_socket(server.socket, server_side=True)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return {
+        "network.dns.localDomains": host,
+        "network.socket.forcePort": f"443={server.server_port}",
+    }
+
+
 @contextlib.contextmanager
 def browser(program, profile):
     """Runs Firefox and gives a function that sends a command to it"""
@@ -90,7 +137,10 @@ def browser(program, profile):
     # Port 0 would be better, but then Firefox writes the number into a file only at the end
     with socket.create_server(("127.0.0.1", 0)) as free:
         port = free.getsockname()[1]
-    (profile / "user.js").write_text(f'user_pref("marionette.port", {port});\n')
+    preferences = {"marionette.port": port} | website
+    (profile / "user.js").write_text(
+        "".join(f"user_pref({json.dumps(name)}, {json.dumps(value)});\n" for name, value in preferences.items())
+    )
     process = subprocess.Popen(
         [program, "--headless", "--marionette", "--no-remote", "--profile", profile],
         # Without it, Marionette only sees pages
@@ -129,7 +179,7 @@ def browser(program, profile):
                 raise RuntimeError(f"{method}: {error['message']}")
             return result.get("value") if isinstance(result, dict) else result
 
-        call("WebDriver:NewSession")
+        call("WebDriver:NewSession", acceptInsecureCerts=True)
         yield call
         call("Marionette:Quit", flags=["eForceQuit"])
         process.wait(LIMIT)
@@ -163,9 +213,15 @@ def look(program, profile):
             except RuntimeError as error:
                 # A popup can close itself
                 print(f"{page}: {error}", file=sys.stderr)
+        if website:
+            call("WebDriver:Navigate", url=case["website"])
+            time.sleep(SETTLE)
+            there = call("WebDriver:ExecuteScript", script=WEBSITE, args=[])
+            found["storage"] = {"localStorage": there["localStorage"]}
+            found["shown"]["website"] = {"settings": there["settings"]}
         after = json.loads(privileged(DESCRIBE))
         found["errors"] = after["errors"]
-        found["storage after its pages"] = after["storage"]
+        found["storage after its pages"] = found["storage"] if website else after["storage"]
         return found
 
 
@@ -215,6 +271,7 @@ def source(package):
 
 case = json.loads(Path(sys.argv[1]).read_text())
 identifier = case["id"]
+website = serve(case["website"]) if case["website"] else {}
 
 
 def compare(without, used, start):

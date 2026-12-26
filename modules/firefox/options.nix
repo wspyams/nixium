@@ -66,6 +66,7 @@ let
       ;
     areas = [
       "local"
+      "localStorage"
       "managed"
       "sync"
     ];
@@ -185,4 +186,6 @@ in
       description = "Policies of the presets.";
     };
   };
+
+  config.websites = lib.mkMerge (map (ext: ext.websites or { }) (lib.attrValues config.extensions));
 }

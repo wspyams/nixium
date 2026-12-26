@@ -47,8 +47,7 @@ in
             pkgs
             specs
             ;
-          # Only the unsafe modules have this storage
-          indexedDB = lib.mkDefault false;
+          unsafe = lib.mkDefault false;
           defaultPackage =
             if browser.linuxOnly && !isLinux then null else browser.package { inherit pkgs sources; };
         };

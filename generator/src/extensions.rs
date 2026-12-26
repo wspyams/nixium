@@ -13,6 +13,7 @@ use zip::ZipArchive;
 
 use crate::data;
 use crate::firefox;
+use crate::names;
 use crate::net;
 use crate::script::Scripts;
 use crate::spec::{Choice, Kind, Spec};
@@ -45,6 +46,7 @@ struct Definition {
     storage: Option<String>,
     path: Vec<String>,
     partial: BTreeSet<String>,
+    flags: BTreeMap<String, String>,
     omit: BTreeSet<String>,
     types: BTreeMap<String, Kind>,
     values: BTreeMap<String, Values>,
@@ -127,7 +129,7 @@ impl Definition {
             spec.caption = self.descriptions.get(&name).cloned();
             if !spec.options.is_empty() {
                 secrets.extend(self.complete(&mut spec.options, &format!("{name}.")));
-                if !self.partial.contains(&name) {
+                if !self.partial.contains(&name) && !self.flags.contains_key(&name) {
                     for part in spec.options.values_mut() {
                         part.required = true;
                     }
@@ -140,11 +142,12 @@ impl Definition {
     }
 
     fn check(&self, settings: &Settings) -> Result<()> {
-        let known = names(settings, "");
+        let known = all_names(settings, "");
         let declared = self
             .omit
             .iter()
             .chain(&self.partial)
+            .chain(self.flags.keys())
             .chain(self.types.keys())
             .chain(self.values.keys())
             .chain(self.descriptions.keys());
@@ -168,12 +171,19 @@ impl Definition {
         };
         let defaults = match (&self.defaults, &self.object) {
             (Some(path), Some(object)) => {
-                let found = Scripts::new(fetch).settings(path, object, self.kind.as_deref());
-                Some(
-                    found
-                        .ok_or_else(|| anyhow!("there is no {object} in {path}"))?
-                        .options,
-                )
+                let scripts = Scripts::new(fetch);
+                let read = |object: &str, kind| {
+                    let found = scripts.settings(path, object, kind);
+                    let found = found.ok_or_else(|| anyhow!("there is no {object} in {path}"))?;
+                    anyhow::Ok(found.options)
+                };
+                let mut settings = read(object, self.kind.as_deref())?;
+                for (name, object) in &self.flags {
+                    if let Some(setting) = settings.get_mut(name) {
+                        *setting = flags(setting, &read(object, None)?);
+                    }
+                }
+                Some(settings)
             }
             _ => None,
         };
@@ -195,11 +205,30 @@ impl Definition {
     }
 }
 
-fn names(settings: &Settings, parent: &str) -> BTreeSet<String> {
+fn flags(setting: &Spec, bits: &Settings) -> Spec {
+    let bits = bits
+        .iter()
+        .filter_map(|(name, spec)| Some((name.as_str(), spec.default.as_ref()?)));
+    let default = setting.default.as_ref().and_then(|list| list[0].as_i64());
+    let option = |(name, bit)| {
+        let spec = Spec {
+            default: default.map(|default| json!(default & bit == bit)),
+            flag: Some(bit),
+            ..Spec::from(Kind::Boolean)
+        };
+        (name, spec)
+    };
+    Spec {
+        options: names::clean("", bits).into_iter().map(option).collect(),
+        ..Spec::from(Kind::Object)
+    }
+}
+
+fn all_names(settings: &Settings, parent: &str) -> BTreeSet<String> {
     let mut found = BTreeSet::new();
     for (name, spec) in settings {
         let name = format!("{parent}{name}");
-        found.extend(names(&spec.options, &format!("{name}.")));
+        found.extend(all_names(&spec.options, &format!("{name}.")));
         found.insert(name);
     }
     found
@@ -212,8 +241,13 @@ fn unknown(settings: &Settings, package: &Files) -> BTreeSet<String> {
         .filter(|(name, _)| !name.ends_with(".md"))
         .flat_map(|(_, text)| word.find_iter(text).map(|found| found.as_str()))
         .collect();
-    let mut used = names(settings, "");
-    for spec in settings.values() {
+    let mut used = all_names(settings, "");
+    for (name, spec) in settings {
+        // The names of flags are only in the source
+        let flags = spec.options.iter().filter(|(_, spec)| spec.flag.is_some());
+        for (flag, _) in flags {
+            used.remove(&format!("{name}.{flag}"));
+        }
         let values = spec
             .values
             .iter()
