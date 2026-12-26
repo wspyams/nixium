@@ -16,6 +16,7 @@ use crate::spec::{Choice, Kind, Spec, one_line};
 const SCHEMA: &str = "modules/policies/policies-schema.json";
 const SETTINGS: &str = "chrome/browser/content/browser/preferences/";
 const ZEN_SETTINGS: &str = "zen-settings-window.xhtml";
+const WINDOW: &str = "chrome/browser/content/browser/browser.xhtml";
 
 fn open(directory: &Path) -> Result<ZipArchive<File>> {
     Ok(ZipArchive::new(File::open(
@@ -137,6 +138,15 @@ pub fn describe(spec: &mut Spec, newer: &Spec) {
     }
 }
 
+fn keys(window: &str) -> BTreeSet<String> {
+    let key = Regex::new(r#"<key\s[^>]*>"#).unwrap();
+    let id = Regex::new(r#"\sid="([^"]+)""#).unwrap();
+    key.find_iter(window)
+        .filter(|key| !key.as_str().contains(r#"internal="true""#))
+        .filter_map(|key| Some(id.captures(key.as_str())?[1].to_owned()))
+        .collect()
+}
+
 pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Browser> {
     let constant = Regex::new(r#"const ([A-Z_]+) =\s*"([^"]+)""#).unwrap();
     let entry = Regex::new(r#"\{\s*id: (?:"([^"]+)"|([A-Z_]+)),\s*type: "(bool|int|string|file)""#)
@@ -186,9 +196,38 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
             .or_insert(Spec::from(Kind::Boolean));
     }
 
+    let mut keys = BTreeSet::new();
+    if !page.is_empty() {
+        let mut window = String::new();
+        archive.by_name(WINDOW)?.read_to_string(&mut window)?;
+        keys = self::keys(&window);
+    }
+
     Ok(Browser {
         preferences,
         local_state: BTreeMap::new(),
         tracked: BTreeSet::new(),
+        keys,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_keys() {
+        let window = r#"
+            <keyset id="mainKeyset">
+              <key id="key_reload" key="r"/>
+              <key modifiers="accel"
+                   id="key_find"/>
+              <key id="key_undo" internal="true"/>
+              <key keycode="VK_BACK"/>
+        "#;
+        assert_eq!(
+            keys(window),
+            BTreeSet::from(["key_find", "key_reload"].map(str::to_owned))
+        );
+    }
 }

@@ -178,11 +178,14 @@ fn browsers(sources: &Path, out: &Path) -> Result<()> {
             browser.preferences.len(),
             browser.local_state.len()
         );
-        let content = json!({
+        let mut content = json!({
             "policies": sources[name].templates(name),
             "preferences": browser.preferences,
             "localState": browser.local_state,
         });
+        if !browser.keys.is_empty() {
+            content["keys"] = json!(browser.keys);
+        }
         write(&out.join(format!("browsers/{name}.json")), content)?;
     }
     let tracked: BTreeSet<_> = browsers

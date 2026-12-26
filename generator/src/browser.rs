@@ -52,6 +52,7 @@ pub struct Browser {
     pub preferences: BTreeMap<String, Spec>,
     pub local_state: BTreeMap<String, Spec>,
     pub tracked: BTreeSet<String>,
+    pub keys: BTreeSet<String>,
 }
 
 fn patched(directory: &Path, overlay: Option<PathBuf>) -> Result<Tree> {
@@ -137,5 +138,6 @@ pub fn read(name: &str, source: &Source, overrides: &Overrides) -> Result<Browse
         preferences,
         local_state,
         tracked: found.tracked,
+        keys: BTreeSet::new(),
     })
 }
