@@ -1,0 +1,63 @@
+attributes: done
+  / a
+attributes: done
+  /other a
+attributes: done
+  / a httpOnly
+attributes: done
+deleted: done
+  / a
+deleted: done
+  / a
+deleted: done
+ended: done
+  / a
+ended: done
+foreign: refused
+  / mine
+foreign: done
+  / mine
+foreign: done
+  / a
+foreignSame: refused
+  / a
+foreignSame: done
+  / a
+rotated: done
+  / a
+rotated: done
+  / new
+rotated: done
+  / new
+rotated: done
+  / b
+rotated: done
+  / b
+rotated: done
+  / new
+secret: done
+  / a
+secret: done
+  / a
+secret: done
+  / a
+secret: done
+  / a
+secret: done
+  / b
+secret: done
+  / new
+secret: done
+  / c
+secret: done
+set: done
+  / a
+set: done
+  / a
+set: done
+  / b
+set: done
+set: done
+unreadable: done
+unreadable: done
+  / a

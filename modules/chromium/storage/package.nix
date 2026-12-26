@@ -4,6 +4,7 @@
   lib,
   nlohmann_json,
   snappy,
+  sqlite,
   stdenv,
 }:
 stdenv.mkDerivation {
@@ -22,11 +23,16 @@ stdenv.mkDerivation {
     leveldb
     nlohmann_json
   ]
+  ++ lib.optional (name == "cookies") sqlite
   ++ lib.optional (name == "indexeddb") snappy;
   buildPhase = ''
     runHook preBuild
     $CXX -std=c++20 -O2 -Wall -Wextra ${name}.cc -lleveldb ${
-      lib.optionalString (name == "indexeddb") "-lsnappy"
+      {
+        cookies = "-lsqlite3";
+        indexeddb = "-lsnappy";
+      }
+      .${name} or ""
     } \
       -o nixium-${name}
     runHook postBuild

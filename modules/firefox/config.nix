@@ -101,15 +101,28 @@ let
     lib.concatMap lib.attrValues ([ storage.shared ] ++ lib.attrValues storage.profiles)
   );
 
-  websitesOf = lib.mapAttrs' (_: site: lib.nameValuePair site.origin site.localStorage);
+  inherit (import ../common/website-cookies.nix { inherit lib; }) toStored;
+  websitesOf = settings: {
+    localStorage = lib.mapAttrs' (
+      _: site: lib.nameValuePair site.origin site.localStorage
+    ) settings.websites;
+    cookies = lib.concatMapAttrs (_: site: toStored site.origin site.cookies) settings.websites;
+  };
   websites = rec {
-    shared = websitesOf config.websites;
+    shared = websitesOf config;
     profiles = lib.mapAttrs (
-      _: profile: lib.recursiveUpdate shared (websitesOf profile.websites)
+      _: profile:
+      let
+        own = websitesOf profile;
+      in
+      {
+        localStorage = lib.recursiveUpdate shared.localStorage own.localStorage;
+        cookies = shared.cookies // own.cookies;
+      }
     ) config.profileSettings;
   };
-  hasWebsites = lib.any (sites: sites != { }) (
-    [ websites.shared ] ++ lib.attrValues websites.profiles
+  hasWebsites = lib.any (settings: settings.websites != { }) (
+    [ config ] ++ lib.attrValues config.profileSettings
   );
 
   # A bundle, because autoconfig has no imports. Its names are only visible in it

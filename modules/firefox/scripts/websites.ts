@@ -1,9 +1,14 @@
+import { type Cookies, applyCookies } from "./cookies";
+import { fileOf, read, write } from "./files";
 import { type Values, isEmpty, isEqual, isObject, objectIn, own } from "./merge";
 import { type Declared, onProfile, settingsOfProfile } from "./profile";
 import { changeText, textOf } from "./website";
 
-// By origin
-declare const declared: Declared<Record<string, Values>>;
+type Websites = {
+  localStorage: Record<string, Values>;
+  cookies: Cookies;
+};
+declare const declared: Declared<Websites>;
 
 type State = { values: Values; checked: Values };
 
@@ -12,37 +17,10 @@ const report = (...parts: unknown[]) =>
 
 // All of this happens before the browser goes on, and so before the first page of a website
 onProfile(() => {
-  const websites = settingsOfProfile(declared.profiles) ?? declared.shared;
-
-  const fileOf = (...names: string[]) => {
-    const file = Services.dirsvc.get("ProfD", Ci.nsIFile);
-    for (const name of names) file.append(name);
-    return file;
-  };
-  const read = (file: nsIFile): Record<string, Values> => {
-    if (!file.exists()) return {};
-    try {
-      const data: Record<string, Values> = JSON.parse(Cu.readUTF8File(file));
-      if (Object.values(data).every(isObject)) return data;
-    } catch {
-    }
-    file.clone().moveTo(null, `${file.leafName}.corrupt`);
-    return {};
-  };
-  const write = (file: nsIFile, data: Values) => {
-    const stream = Cc["@mozilla.org/network/safe-file-output-stream;1"].createInstance(
-      Ci.nsIFileOutputStream,
-    );
-    const [writable, create, truncate] = [0x02, 0x08, 0x20] as const;
-    stream.init(file, writable | create | truncate, 0o600, 0);
-    // The stream takes bytes
-    const text = JSON.stringify(data).replace(
-      /[^\0-\x7f]/g,
-      (unit) => `\\u${unit.charCodeAt(0).toString(16).padStart(4, "0")}`,
-    );
-    stream.write(text, text.length);
-    stream.QueryInterface(Ci.nsISafeOutputStream).finish();
-  };
+  const {
+    localStorage: websites,
+    cookies,
+  } = settingsOfProfile(declared.profiles) ?? declared.shared;
 
   // `values` has what is from here, by origin and key. The browser writes the data to the disk only
   // some seconds later, so the values from before stay in the list until a start finds the new one.
@@ -146,7 +124,15 @@ onProfile(() => {
       browser = undefined;
     }
   };
-  apply();
+  const applyAll = () => {
+    apply();
+    try {
+      applyCookies(cookies, report);
+    } catch (error) {
+      report(error);
+    }
+  };
+  applyAll();
 
   // After a crash, a browser that clears the data of websites when it exits does that now
   const sanitizations: { id: string }[] = JSON.parse(
@@ -158,7 +144,7 @@ onProfile(() => {
   const again = () => {
     pending -= 1;
     if (pending === 0) Services.obs.removeObserver(again, topic);
-    apply();
+    applyAll();
   };
   Services.obs.addObserver(again, topic);
 });

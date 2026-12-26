@@ -77,15 +77,28 @@ let
     indexedDB = extension: "IndexedDB/chrome-extension_${extension}_0.indexeddb.leveldb";
   };
 
-  websitesOf = lib.mapAttrs' (_: site: lib.nameValuePair site.origin site.localStorage);
-  localStorage = lib.filterAttrs (_: websites: websites != { }) (
-    lib.mapAttrs' (profile: lib.nameValuePair "${profile}/Local Storage/leveldb") (
-      lib.genAttrs config.profiles (_: websitesOf config.websites)
-      // lib.mapAttrs (
-        _: profile: lib.recursiveUpdate (websitesOf config.websites) (websitesOf profile.websites)
-      ) config.profileSettings
-    )
-  );
+  sitesOf = settings: lib.attrValues settings.websites;
+  byOrigin =
+    area: lib.foldl' (all: site: lib.recursiveUpdate all { ${site.origin} = site.${area}; }) { };
+  forWebsites =
+    path: valuesOf:
+    lib.filterAttrs (_: values: values != { }) (
+      lib.mapAttrs' (profile: lib.nameValuePair "${profile}/${path}") (
+        lib.genAttrs config.profiles (_: valuesOf (sitesOf config))
+        // lib.mapAttrs (_: profile: valuesOf (sitesOf config ++ sitesOf profile)) config.profileSettings
+      )
+    );
+  localStorage = forWebsites "Local Storage/leveldb" (byOrigin "localStorage");
+  toStoredCookies = (import ../common/website-cookies.nix { inherit lib; }).toStored;
+  cookies =
+    let
+      stored = forWebsites "Cookies" (
+        sites: lib.mergeAttrsList (map (site: toStoredCookies site.origin site.cookies) sites)
+      );
+    in
+    lib.throwIf (id == "microsoft-edge" && stored != { })
+      "programs.nixium.${id}: Edge keeps cookies in a format of its own, so `websites.<origin>.cookies` does not work with it."
+      stored;
 
   applyWith =
     name: databases:
@@ -183,8 +196,11 @@ in
     ]
     ++ lib.optional (databases != { }) (pkgs.callPackage ./storage/package.nix { })
     ++ lib.optional hasIndexedDB (pkgs.callPackage ./storage/package.nix { name = "indexeddb"; })
-    ++ lib.optional (config ? websites) (
-      pkgs.callPackage ./storage/package.nix { name = "localstorage"; }
+    ++ lib.optionals (config ? websites) (
+      map (name: pkgs.callPackage ./storage/package.nix { inherit name; }) [
+        "cookies"
+        "localstorage"
+      ]
     );
     text = ''
       desired=${desired}
@@ -216,7 +232,9 @@ in
     + lib.optionalString config.resetsSearch (lib.readFile ../scripts/search.sh)
     + lib.optionalString (databases != { }) (applyWith "storage" databases)
     + lib.optionalString hasIndexedDB (applyWith "indexeddb" indexedDB)
-    + lib.optionalString (config ? websites) (applyWith "localstorage" localStorage);
+    + lib.optionalString (config ? websites) (
+      applyWith "localstorage" localStorage + applyWith "cookies" cookies
+    );
   };
 
   # A changed app bundle would lose its signature on macOS

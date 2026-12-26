@@ -16,6 +16,7 @@
 #include <map>
 #include <memory>
 #include <nlohmann/json.hpp>
+#include <optional>
 #include <string>
 #include <system_error>
 
@@ -118,6 +119,21 @@ inline bool belongTo(const json& notes, const fs::path& database) {
 }
 
 inline bool isSecret(const json& value) { return value.is_object() && value.contains("_secret"); }
+
+inline std::optional<std::string> readSecret(const fs::path& path) {
+  std::error_code ignored;
+  // Reading a pipe would not end
+  if (!fs::is_regular_file(path, ignored)) return {};
+  std::string text = contents(path);
+  if (text.ends_with('\n')) text.pop_back();
+  try {
+    json(text).dump();
+  } catch (const json::exception&) {
+    return {};
+  }
+  if (text.empty()) return {};
+  return text;
+}
 
 // Removes what is no longer declared, or declared as another kind, if it still is as it was set.
 // Everything else came from the user or the extension

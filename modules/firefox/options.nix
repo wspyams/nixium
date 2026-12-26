@@ -35,10 +35,12 @@ let
   };
 
   websites = lib.modules.importApply ../common/websites.nix {
+    cookies = "The browser reads the files of secrets itself, so a sandbox around it has to show them.";
     description = ''
       Data that websites keep in the browser. Values are readable by every user of the machine, in the
-      Nix store, so never put passwords or tokens here. Containers, private windows and other
-      partitions, such as a website inside of another, do not have them.
+      Nix store, so never put passwords or tokens here: only `cookies` can take them from a file.
+      Containers, private windows and other partitions, such as a website inside of another, do not
+      have them.
 
       Set at every start, and removed once they are not declared, unless they were changed since. What
       they replaced does not come back by itself. A key that the website already has is only changed

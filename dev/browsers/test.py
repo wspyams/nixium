@@ -12,14 +12,25 @@ from pathlib import Path
 LIMIT = 120
 WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
 
+# What the rules for cookies say of these, and whether a cookie is still there after a start
+RULES = {
+    "http://a.example.org:8000": ("rule=1", "rule=1"),
+    "http://b.example.org:8000": ("", None),
+    "http://s.example.org:8000": ("rule=1", None),
+    "http://127.0.0.2:8000": ("", None),
+}
+
 class Page(BaseHTTPRequestHandler):
     logins = {}  # what the browser sent, by path
+    first = {}  # the cookies of the first request, by website
 
     def do_GET(self):
         self.send_response(200)
         if self.path.startswith("/login"):
             self.logins[self.path] = self.headers["Cookie"]
             self.send_header("Set-Cookie", f"login={self.path}; Max-Age=9999")
+        elif self.path == "/":
+            self.first.setdefault(f"http://{self.headers['Host']}", self.headers["Cookie"])
         self.send_header("Content-Type", "text/html")
         self.end_headers()
 
@@ -35,6 +46,7 @@ def browser(program, directory, extension, identifier, *arguments):
         ["sh", "-c", f'exec "$@" 3<&{commands[0]} 4>&{answers[1]}', "sh", program]
         + ["--headless=new", f"--user-data-dir={directory}", "--no-first-run"]
         + ["--no-sandbox", "--disable-gpu", "--password-store=basic"]
+        + ["--host-resolver-rules=MAP *.example.org 127.0.0.1"]
         + ["--remote-debugging-pipe", "--enable-unsafe-extension-debugging", *arguments],
         pass_fds=(commands[0], answers[1]),
         env=os.environ | {"XDG_CONFIG_HOME": os.environ["HOME"]},
@@ -161,6 +173,17 @@ def test_containers(apply):
         failures.append(f"{name}, containers: sent {cookie} instead of the login of {first}")
 
 
+def compare_cookies(step, **expected):
+    """Looks at what the browser sent first since the last time"""
+    sent = Page.first.get(WEBSITE) or ""
+    actual = dict(cookie.split("=", 1) for cookie in sent.split("; ") if cookie)
+    if actual != expected:
+        failures.append(f"{name}, cookies, {step}: {actual} instead of {expected}")
+    if Page.first.get(OTHER):
+        failures.append(f"{name}, cookies, {step}: also sent {Page.first[OTHER]} to {OTHER}")
+    Page.first.clear()
+
+
 def read_websites(evaluate):
     # As a text, because the answer could not have half a character
     entries = "JSON.stringify(Object.fromEntries(Object.entries(localStorage)))"
@@ -178,6 +201,10 @@ with browser(*run) as evaluate:
     before = evaluate("read()")
     websites = {WEBSITE: {"theme": "first", "options": '{"declared":1}'}, OTHER: {}}
     compare(name, "first", read_websites(evaluate), websites)
+    compare_cookies("first")
+    evaluate("void ['mine=1', 'taken=mine'].map((text) => (document.cookie = `${text}; max-age=9999`))", WEBSITE)
+    kept = {website: evaluate("document.cookie = 'rule=1; max-age=9999'; document.cookie", website) for website in RULES}
+    compare(name, "first", {"rules": kept}, {"rules": {website: rule[0] for website, rule in RULES.items()}})
     if name == "ungoogled-chromium":
         packages = Path(directory, "External Extensions", "external_extensions.json")
         for declared_id in json.loads(packages.read_text()):
@@ -198,6 +225,7 @@ while not is_stored:
             for website, values in websites.items():
                 evaluate(f"void Object.assign(localStorage, {json.dumps(values)})", website)
 
+Page.first.clear()
 subprocess.run([declared], check=True)
 expected = json.loads(json.dumps(before))
 for area in "local", "sync":
@@ -211,11 +239,19 @@ websites[WEBSITE]["options"] = '{"mine":{"b":1,"a":"żółć"},"declared":2,"lis
 with browser(*run) as evaluate:
     compare(name, "set", evaluate("read()"), expected)
     compare(name, "set", read_websites(evaluate), websites)
+    from_here = {} if name == "microsoft-edge" else {"login": "made-up", "theme": "dark"}
+    compare_cookies("set", mine="1", taken="mine", **from_here)
+    for website in RULES:
+        evaluate("0", website)
+    sent = {website: Page.first.get(website) for website in RULES}
+    compare(name, "set", {"rules": sent}, {"rules": {website: rule[1] for website, rule in RULES.items()}})
+    evaluate("void (document.cookie = 'theme=mine; max-age=9999')", WEBSITE)
+    Page.first.clear()
     number = evaluate("count()")
     if number != 3:
         failures.append(f"{name}, indexedDB: the store counts on with {number} instead of 3")
 
-# The browser has now written to the same databases again
+subprocess.run([declared], check=True)
 subprocess.run([removed], check=True)
 for area in "local", "sync":
     del before[area]["options"]["declared"]
@@ -225,6 +261,7 @@ websites[WEBSITE]["options"] = '{"mine":{"b":1,"a":"żółć"}}'
 with browser(*run) as evaluate:
     compare(name, "removed", evaluate("read()"), before)
     compare(name, "removed", read_websites(evaluate), websites)
+    compare_cookies("removed", mine="1", taken="mine", theme="mine")
 
 for apply in containers:
     test_containers(apply)

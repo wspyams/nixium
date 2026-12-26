@@ -11,23 +11,7 @@
 
 #include "storage.h"
 
-#include <optional>
 #include <set>
-
-std::optional<std::string> readSecret(const fs::path& path) {
-  std::error_code ignored;
-  // Reading a pipe would not end
-  if (!fs::is_regular_file(path, ignored)) return {};
-  std::string text = contents(path);
-  if (text.ends_with('\n')) text.pop_back();
-  try {
-    json(text).dump();
-  } catch (const json::exception&) {
-    return {};
-  }
-  if (text.empty()) return {};
-  return text;
-}
 
 json withSecrets(const json& declared, const json& known, json& set) {
   json result = json::object();

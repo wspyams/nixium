@@ -21,6 +21,7 @@ stdenv.mkDerivation {
     fileset = lib.fileset.unions [
       ../../modules/firefox/scripts
       ../browsers/storage.ts
+      ./cookie.test.ts
       ./localstorage.test.ts
       ./merge.test.ts
       ./package.json

@@ -21,6 +21,11 @@ interface nsIFile {
   moveTo(directory: nsIFile | null, name: string): void;
   remove(recursive: boolean): void;
 }
+interface nsICryptoHash {
+  init(algorithm: number): void;
+  update(bytes: number[], length: number): void;
+  finish(isBase64: boolean): string;
+}
 interface nsIFileOutputStream {
   init(file: nsIFile, flags: number, permissions: number, behavior: number): void;
   write(text: string, length: number): void;
@@ -29,6 +34,12 @@ interface nsIFileOutputStream {
 }
 
 declare const Ci: {
+  nsICookie: Record<
+    "SAMESITE_LAX" | "SAMESITE_NONE" | "SAMESITE_STRICT" | "SCHEME_HTTP" | "SCHEME_HTTPS",
+    number
+  >;
+  nsICookieValidation: { eOK: number };
+  nsICryptoHash: { SHA256: number };
   nsIFile: { DIRECTORY_TYPE: number };
   nsIFileOutputStream: object;
   nsISafeOutputStream: object;
@@ -42,6 +53,7 @@ declare const Cc: {
   "@mozilla.org/file/local;1": Class<nsIFile>;
   "@mozilla.org/network/file-output-stream;1": Class<nsIFileOutputStream>;
   "@mozilla.org/network/safe-file-output-stream;1": Class<nsIFileOutputStream>;
+  "@mozilla.org/security/hash;1": Class<nsICryptoHash>;
   "@mozilla.org/toolkit/profile-service;1": Class<{ currentProfile: { name: string } | null }>;
 };
 declare const Cu: {
@@ -50,6 +62,14 @@ declare const Cu: {
   reportError(error: unknown): void;
 };
 
+interface NativeCookie {
+  readonly name: string;
+  readonly value: string;
+  readonly host: string;
+  readonly path: string;
+  readonly expiry: number;
+  readonly isSession: boolean;
+}
 interface Principal {
   readonly origin: string;
 }
@@ -66,6 +86,24 @@ interface Container {
 }
 declare const Services: {
   appShell: { createWindowlessBrowser(isChrome: boolean): WindowlessBrowser };
+  cookies: {
+    add(
+      host: string,
+      path: string,
+      name: string,
+      value: string,
+      isSecure: boolean,
+      isHttpOnly: boolean,
+      isSession: boolean,
+      expiry: number, // in milliseconds
+      originAttributes: object,
+      sameSite: number,
+      scheme: number,
+      isPartitioned: boolean,
+    ): { readonly result: number; readonly errorString: string };
+    getCookiesFromHost(host: string, originAttributes: object): NativeCookie[];
+    remove(host: string, name: string, path: string, originAttributes: object): void;
+  };
   dirsvc: { get(name: string, iid: object): nsIFile };
   io: { newFileURI(file: nsIFile): { readonly spec: string } };
   obs: {
@@ -77,6 +115,7 @@ declare const Services: {
     setStringPref(name: string, value: string): void;
   };
   scriptSecurityManager: { createContentPrincipalFromOrigin(origin: string): Principal };
+  uuid: { generateUUID(): { toString(): string } };
 };
 
 declare const IOUtils: {

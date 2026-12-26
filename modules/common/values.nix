@@ -45,7 +45,7 @@ let
   value = valueWith "JSON value" [ ];
 in
 {
-  inherit value;
+  inherit secret value;
   object = objectOf value;
   objectWithSecrets = objectOf (
     valueWith "JSON value or secret" [ (types.addCheck secret isSecret) ]

@@ -75,9 +75,22 @@ let
                   name = "\"); */";
                 };
               };
-              websites."https://example.org".localStorage.a = 1;
+              websites."https://example.org" = {
+                cookies = {
+                  a.value._secret = "/run/token";
+                  b.value = "shared";
+                };
+                localStorage.a = 1;
+              };
               profileSettings.work = {
-                websites."https://example.org".localStorage.b.c = "d";
+                websites."https://example.org" = {
+                  cookies.b = {
+                    value = "work";
+                    domain = "example.org";
+                    expires = 5;
+                  };
+                  localStorage.b.c = "d";
+                };
                 css.websites = writeText "websites.css" "";
                 bookmarksBar.show = false;
                 startup = "home";
@@ -130,6 +143,17 @@ let
     librewolf
     ;
 
+  cookie = name: value: {
+    inherit name value;
+    expires = null;
+    host = "example.org";
+    httpOnly = false;
+    isHTTPS = true;
+    path = "/";
+    port = 443;
+    sameSite = "lax";
+    secure = true;
+  };
   controls = Value: Locked: { inherit Locked Value; };
   theme = brightness: {
     ${id}.sync.theme = {
@@ -254,10 +278,26 @@ testers.testEqualContents {
       "const declared = JSON.parse(${
         builtins.toJSON (
           builtins.toJSON {
-            shared."https://example.org".a = 1;
-            profiles.work."https://example.org" = {
-              a = 1;
-              b.c = "d";
+            shared = {
+              cookies = {
+                "a;example.org/" = cookie "a" { _secret = "/run/token"; };
+                "b;example.org/" = cookie "b" "shared";
+              };
+              localStorage."https://example.org".a = 1;
+            };
+            profiles.work = {
+              cookies = {
+                "a;example.org/" = cookie "a" { _secret = "/run/token"; };
+                "b;.example.org/" = cookie "b" "work" // {
+                  expires = 5;
+                  host = ".example.org";
+                };
+                "b;example.org/" = cookie "b" "shared";
+              };
+              localStorage."https://example.org" = {
+                a = 1;
+                b.c = "d";
+              };
             };
           }
         )

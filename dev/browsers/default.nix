@@ -55,6 +55,14 @@ let
         inherit list;
       };
     };
+    cookies = {
+      login = {
+        value._secret = "/build/token";
+        httpOnly = true;
+      };
+      theme.value = "dark";
+      taken.value = "from here";
+    };
   };
   removed.storage = lib.mapAttrs (_: _: { }) declared.storage;
   # For a profile that the browser has not made yet
@@ -79,6 +87,9 @@ let
       };
   firefoxSteps = {
     first = first // {
+      cookies = declared.cookies // {
+        theme.value = "light";
+      };
       containers = containersWith "Work";
       css = {
         interface = "#nav-bar { outline: 7px solid !important; }";
@@ -107,6 +118,7 @@ let
     {
       storage ? { },
       localStorage ? { },
+      cookies ? { },
       ...
     }@settings:
     (lib.evalModules {
@@ -116,12 +128,28 @@ let
         ../../modules/chromium/unsafe.nix
         {
           programs.nixium.${name} = {
+            httpsOnly = false; # LibreWolf turns it on
+            cookies = {
+              default = "block";
+              allow = [
+                "http://127.0.0.1:8000"
+                "http://example.org:8000"
+                "http://localhost:8000"
+              ];
+              block = [ "http://b.example.org:8000" ];
+              sessionOnly = [ "http://s.example.org:8000" ];
+            };
             extensions = lib.optionalAttrs (storage != { }) { ${id} = { inherit storage; }; };
-            websites."http://localhost:8000" = { inherit localStorage; };
+            websites."http://localhost:8000" = {
+              inherit localStorage;
+              # Not possible with Edge
+              cookies = lib.optionalAttrs (name != "microsoft-edge") cookies;
+            };
           }
           // removeAttrs settings [
             "storage"
             "localStorage"
+            "cookies"
           ];
         }
       ];
@@ -175,13 +203,17 @@ lib.genAttrs byEngine.firefox (
   let
     browser = browsers.${name};
     applyOf = settings: lib.getExe (evaluate name id settings).apply;
-    inherit (evaluate name id { }) package;
+    inherit (evaluate name id { }) allPolicies package;
+    policies = pkgs.writeText "policies.json" (builtins.toJSON allPolicies);
     # Brave Origin only shows its own page until it is paid for
     hasContainers = name != "brave-origin" && evaluate name id { } ? containers;
   in
   pkgs.runCommand "storage-in-${name}"
     {
-      nativeBuildInputs = [ pkgs.python3 ];
+      nativeBuildInputs = [
+        pkgs.python3
+        pkgs.util-linux
+      ];
       env.FONTCONFIG_FILE = pkgs.makeFontsConf { fontDirectories = [ ]; };
     }
     ''
@@ -189,7 +221,19 @@ lib.genAttrs byEngine.firefox (
       export XDG_CONFIG_HOME=$PWD/nixium
       directory=$XDG_CONFIG_HOME/${browser.linuxDir}
       mkdir -p "$HOME" "$directory"
-      python ${./test.py} ${name} ${lib.getExe' package (package.meta.mainProgram or name)} \
+      echo made-up > token
+      # The browser only reads policies there
+      cat > with-policies <<'EOF'
+      set -e
+      cp -r /etc etc
+      mount -t tmpfs etc /etc
+      cp -r etc/. /etc
+      install -D ${policies} /etc/${browser.policyDir}/managed/policies.json
+      exec "$@"
+      EOF
+      unshare --user --map-root-user --mount sh with-policies python ${./test.py} ${name} ${
+        lib.getExe' package (package.meta.mainProgram or name)
+      } \
         "$directory" ${extension} ${id} \
         ${
           applyOf (first // lib.optionalAttrs (name == "ungoogled-chromium") { webStore.enable = true; })

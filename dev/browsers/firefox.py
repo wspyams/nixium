@@ -15,10 +15,22 @@ WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
 profile, extension = Path("profile").absolute(), sys.argv[1]
 messages = []
 
+# What the rules for cookies say of these, and whether a cookie is still there after a start
+RULES = {
+    "http://a.example.org:8000": ("rule=1", "rule=1"),
+    "http://b.example.org:8000": ("", None),
+    "http://s.example.org:8000": ("rule=1", None),
+    "http://127.0.0.2:8000": ("", None),
+}
+
 class Page(BaseHTTPRequestHandler):
     """An empty page, and what the extension sends"""
 
+    first = {}  # the cookies of the first request, by website
+
     def do_GET(self):
+        if self.command == "GET" and self.path == "/":
+            self.first.setdefault(f"http://{self.headers['Host']}", self.headers["Cookie"])
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
         self.end_headers()
@@ -73,6 +85,14 @@ def browser(program):
         process.wait()
 
 
+def compare_cookies(step, **expected):
+    """Looks at what the browser sent first since the last time"""
+    sent = Page.first.get(WEBSITE) or ""
+    actual = dict(cookie.split("=", 1) for cookie in sent.split("; ") if cookie)
+    compare(f"{step} cookies", (actual, Page.first.get(OTHER)), (expected, None))
+    Page.first.clear()
+
+
 def visit(call, values=None):
     """Reads the websites, and then changes them"""
     result = {}
@@ -107,6 +127,16 @@ def privileged(call, script):
     return result
 
 
+def reports(call):
+    """What nixium could not do"""
+    script = """
+      const messages = Services.console.getMessageArray();
+      return messages.filter((message) => message instanceof Ci.nsIScriptError)
+        .map(({ errorMessage }) => errorMessage);
+    """
+    return [text for text in privileged(call, script) if text.startswith("nixium: ")]
+
+
 def containers(call):
     """The containers by their name, without those that the browser starts with"""
     names = {}
@@ -133,6 +163,9 @@ profile.mkdir()
 (profile / "user.js").write_text(
     # LibreWolf would delete the data of websites when it exits
     'user_pref("marionette.port", 0);\nuser_pref("privacy.sanitize.sanitizeOnShutdown", false);\n'
+    'user_pref("network.dns.localDomains", "a.example.org,b.example.org,s.example.org");\n'
+    # Zen opens the last session again, with its cookies
+    'user_pref("browser.sessionstore.privacy_level", 2);\n'
 )
 
 styles = profile / "chrome"
@@ -144,6 +177,20 @@ own = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żółć"},"declared"
 values = {WEBSITE: own, OTHER: own | {"theme": "light", "half": "é\0\ud83d"}}
 with browser(first) as call:
     compare("first", visit(call, values), websites)
+    compare_cookies("first", login="made-up", theme="light", taken="from here")
+    script = """
+      for (const text of ["mine=1", "theme=mine"]) document.cookie = `${text}; max-age=9999`;
+      document.cookie = "taken=; max-age=0";
+    """
+    call("WebDriver:Navigate", url=WEBSITE)
+    call("WebDriver:ExecuteScript", script=script)
+    kept = {}
+    for website in RULES:
+        call("WebDriver:Navigate", url=website)
+        script = "document.cookie = 'rule=1; max-age=9999'; return document.cookie"
+        kept[website] = call("WebDriver:ExecuteScript", script=script)["value"]
+    compare("rules", kept, {website: rule[0] for website, rule in RULES.items()})
+    Page.first.clear()
     before = containers(call)
     compare("same names", {name: len(ids) for name, ids in before.items()}, {"Work": 1, "Vault": 2})
     compare("style", outline(call), "7px")
@@ -160,6 +207,15 @@ websites = {
 }
 with browser(declared) as call:
     compare("set", visit(call), websites)
+    compare_cookies("set", login="made-up", theme="dark", taken="from here", mine="1")
+    compare("reports", reports(call), [])
+    for website in RULES:
+        call("WebDriver:Navigate", url=website)
+    sent = {website: Page.first.get(website) for website in RULES}
+    compare("rules", sent, {website: rule[1] for website, rule in RULES.items()})
+    call("WebDriver:Navigate", url=WEBSITE)
+    call("WebDriver:ExecuteScript", script="document.cookie = 'theme=mine; max-age=9999'")
+    Page.first.clear()
     compare("renamed", containers(call), {"Job": before["Work"], "Vault": before["Vault"]})
     compare("changed style", outline(call), "8px")
     # Only for this start, because it is not signed
@@ -176,6 +232,8 @@ with browser(declared) as call:
 websites[WEBSITE] = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żółć"}}'}
 with browser(removed) as call:
     compare("removed", visit(call), websites)
+    compare_cookies("removed", theme="mine", mine="1")
+    compare("reports", reports(call), [])
     compare("not declared", containers(call), {"Job": before["Work"], "Vault": before["Vault"]})
     # A reset gives the IDs out again
     script = "service.resetDefault(); for (const _ of all) service.create('My mail', 'pet', 'blue')"

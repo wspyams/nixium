@@ -47,6 +47,7 @@ let
   firefoxStorage = local: {
     extensions."keepassxc-browser@keepassxc.org".storage = { inherit local; };
   };
+  websiteCookie = cookie: { websites."https://example.org".cookies.token = cookie; };
   policies = config: config.environment.etc."brave/policies/managed/nixium-brave.json".source;
 
   enforced =
@@ -70,6 +71,9 @@ let
       programs.nixium.brave = {
         extensions.oboonakemofpalcgghocfoadofidjkkk.storage.indexedDB.a.b.c = 1;
         websites = lib.genAttrs (origins ++ wrongOrigins) (_: { });
+        profileSettings."Profile 1".websites."http://localhost:8000" = {
+          cookies.token.value._secret = "/run/token";
+        };
       };
     }
   ];
@@ -199,6 +203,7 @@ in
   presets = pkgs.callPackage ./presets.nix { inherit (withoutFlakes) sources; };
   extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
   external = pkgs.callPackage ./external.nix { inherit (withoutFlakes) sources; };
+  cookies = pkgs.callPackage ./cookies.nix { };
   storage = pkgs.callPackage ./storage.nix { };
   indexeddb = pkgs.callPackage ./indexeddb.nix { };
   localstorage = pkgs.callPackage ./localstorage.nix { };
@@ -258,6 +263,25 @@ in
       token._secret = "/run/..${./example.nix}";
     });
     assert fails "firefox" { websites."https://example.org".localStorage.a.b._secret = "/run/token"; };
+    assert accepts "firefox" (websiteCookie {
+      value = "a b";
+    });
+    assert fails "firefox" (websiteCookie {
+      value = "a;b";
+    });
+    assert fails "firefox" (websiteCookie {
+      value._secret = "${./example.nix}";
+    });
+    assert fails "firefox" (websiteCookie {
+      value = "a";
+      domain = "ample.org";
+    });
+    assert fails "firefox" (websiteCookie {
+      value = "a";
+      secure = false;
+      sameSite = "none";
+    });
+    assert fails "firefox" { websites."https://example.org".cookies."a=b".value = "c"; };
     assert fails "firefox-esr" {
       containers.work = {
         icon = "robot";
