@@ -4,7 +4,7 @@
   nixium,
   pkgs,
   withoutFlakes,
-}:
+}@arguments:
 let
   inherit (inputs) home-manager hjem;
 
@@ -25,19 +25,28 @@ let
   chromium = lib.filterAttrs (_: browser: browser.engine == "chromium") (
     import ../../browsers { inherit lib; }
   );
-  # Whether settings of a browser are refused
-  fails =
+  # Whether a browser takes these settings. Without a system around it, which takes longer
+  accepts =
     id: settings:
-    !(builtins.tryEval (
-      (nixos [
-        nixium.nixosModules.default
-        {
-          programs.nixium.${id} = settings // {
-            enable = true;
-          };
-        }
-      ]).programs.nixium.${id}.finalPackage.drvPath
-    )).success;
+    let
+      browser =
+        (lib.evalModules {
+          specialArgs = { inherit pkgs; };
+          modules = [
+            (import ../../modules/common withoutFlakes.sources)
+            { programs.nixium.${id} = settings; }
+          ];
+        }).config.programs.nixium.${id};
+    in
+    (builtins.tryEval (lib.deepSeq browser.allPolicies browser.finalPackage.drvPath)).success;
+  fails = id: settings: !accepts id settings;
+  # With an ID that exists, so that nothing else is wrong
+  chromiumStorage = local: {
+    extensions.oboonakemofpalcgghocfoadofidjkkk.storage = { inherit local; };
+  };
+  firefoxStorage = local: {
+    extensions."keepassxc-browser@keepassxc.org".storage = { inherit local; };
+  };
   policies = config: config.environment.etc."brave/policies/managed/nixium-brave.json".source;
 
   enforced =
@@ -229,11 +238,25 @@ in
     # These would replace the extensions of Chromium and Helium, which read the same directory
     assert !(system.programs.nixium.ungoogled-chromium.allPolicies ? ExtensionSettings);
     assert lib.any (lib.hasInfix "DefaultSearchProviderSearchURL") homeManagerAlone.warnings;
+    assert accepts "brave" (chromiumStorage {
+      token._secret = "/run/token";
+    });
+    assert accepts "firefox" (firefoxStorage {
+      token._secret = "/run/token";
+    });
     assert fails "brave" { search.default = "missing"; };
-    assert fails "brave" { extensions.a.storage.local.token._secret = ./example.nix; };
-    assert fails "brave" { extensions.a.storage.local.list = [ { _secret = "/run/token"; } ]; };
-    assert fails "firefox" { extensions.a.storage.local.token._secret = "${./example.nix}"; };
-    assert fails "brave" { extensions.a.storage.local.token._secret = "/run/..${./example.nix}"; };
+    assert fails "brave" (chromiumStorage {
+      token._secret = ./example.nix;
+    });
+    assert fails "brave" (chromiumStorage {
+      list = [ { _secret = "/run/token"; } ];
+    });
+    assert fails "firefox" (firefoxStorage {
+      token._secret = "${./example.nix}";
+    });
+    assert fails "brave" (chromiumStorage {
+      token._secret = "/run/..${./example.nix}";
+    });
     assert fails "firefox" { websites."https://example.org".localStorage.a.b._secret = "/run/token"; };
     assert fails "firefox-esr" {
       containers.work = {
@@ -275,4 +298,6 @@ in
         treefmt --ci
         touch "$out"
       '';
+}
+// lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
 }
