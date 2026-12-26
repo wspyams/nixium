@@ -1,4 +1,5 @@
 {
+  browser,
   lib,
   pkgs,
   specs,
@@ -84,7 +85,9 @@ in
     '';
 
     extensions = mkOption {
-      type = types.attrsOf (types.submodule ./extension.nix);
+      type = types.attrsOf (
+        types.submodule (lib.modules.importApply ./extension.nix { inherit (browser) updateUrl; })
+      );
       default = { };
       description = "Extensions to install in every profile, by ID.";
     };

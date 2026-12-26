@@ -12,6 +12,7 @@ lib.mapAttrs' (
       linuxOnly = false;
       userExtensions = true;
       crx = true;
+      updateUrl = "https://clients2.google.com/service/update2/crx";
       flagsArgument = "commandLineArgs";
     }
     // import (./. + "/${file}")

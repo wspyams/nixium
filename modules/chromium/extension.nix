@@ -1,3 +1,4 @@
+{ updateUrl }:
 { lib, ... }:
 let
   inherit (lib) mkOption types;
@@ -25,7 +26,7 @@ in
     };
     updateUrl = mkOption {
       type = types.str;
-      default = "https://clients2.google.com/service/update2/crx";
+      default = updateUrl;
       description = "Where the extension is installed and updated from.";
     };
     settings = mkOption {
