@@ -14,6 +14,7 @@ let
     {
       inherit (data) preferences localState;
       inherit policies;
+      vendors = data.policies;
       aliases = import ./aliases.nix { inherit lib policies; };
     };
 in
@@ -28,6 +29,10 @@ in
         imports = [
           ./options.nix
           ./config.nix
+          (lib.modules.importApply ./presets.nix {
+            inherit id;
+            inherit (specs) vendors;
+          })
           (lib.modules.importApply ./shortcuts.nix { inherit specs; })
         ];
         _module.args = {
