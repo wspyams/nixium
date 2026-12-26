@@ -231,6 +231,19 @@ in
     assert fails "firefox" { extensions.a.storage.local.token._secret = "${./example.nix}"; };
     assert fails "brave" { extensions.a.storage.local.token._secret = "/run/..${./example.nix}"; };
     assert fails "firefox" { websites."https://example.org".localStorage.a.b._secret = "/run/token"; };
+    assert fails "firefox-esr" {
+      containers.work = {
+        icon = "robot";
+        color = "red";
+      };
+    };
+    assert fails "helium" {
+      containers.work = {
+        icon = "cart";
+        color = "red";
+      };
+      preferences."helium.containers.list" = [ ];
+    };
     assert fails "firefox" { css.interface = true; };
     assert fails "firefox" { search.engines.nix.url = "https://example.org"; };
     assert fails "firefox" { bookmarks = [ { name = "Nix"; } ]; };

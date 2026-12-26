@@ -34,6 +34,10 @@ let
               telemetry = false;
               homeButton = true;
               css.interface = "/* text */";
+              containers.work = {
+                icon = "briefcase";
+                color = "orange";
+              };
               search = {
                 engines.nix = {
                   name = "NixOS";
@@ -190,6 +194,8 @@ testers.testEqualContents {
           "browser.translations.automaticallyPopup" = true;
           "browser.urlbar.suggest.quicksuggest.all" = false;
           "datareporting.healthreport.uploadEnabled" = true;
+          "privacy.userContext.enabled" = true;
+          "privacy.userContext.ui.enabled" = true;
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         }
       };"
@@ -203,6 +209,18 @@ testers.testEqualContents {
           };
         }
       };"
+      "const declared = JSON.parse(${
+        builtins.toJSON (
+          builtins.toJSON rec {
+            shared.work = {
+              color = "orange";
+              icon = "briefcase";
+              name = "work";
+            };
+            profiles.work = shared;
+          }
+        )
+      });"
       "const declared = JSON.parse(${
         builtins.toJSON (
           builtins.toJSON rec {

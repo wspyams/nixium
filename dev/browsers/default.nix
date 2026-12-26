@@ -61,6 +61,42 @@ let
     options.declared = 1;
   };
 
+  # The user has a container with the name of the first
+  containersWith =
+    name:
+    lib.mapAttrs
+      (_: name: {
+        inherit name;
+        icon = "briefcase";
+        color = "orange";
+      })
+      {
+        work = name;
+        vault = "Vault";
+        twin = "Vault";
+      };
+  firefoxSteps = {
+    first = first // {
+      containers = containersWith "Work";
+      css = {
+        interface = "#nav-bar { outline: 7px solid !important; }";
+        websites = "body { color: red; }";
+      };
+    };
+    declared = declared // {
+      containers = containersWith "Job";
+      css.interface = "#nav-bar { outline: 8px solid !important; }";
+      storage = {
+        inherit (declared.storage) sync;
+        local = values // {
+          token._secret = "/build/token";
+          pipe._secret = "/build/pipe";
+        };
+      };
+    };
+    removed = { };
+  };
+
   byEngine = lib.groupBy (name: browsers.${name}.engine) (lib.attrNames browsers);
   browsers = import ../../browsers { inherit lib; };
 
@@ -69,7 +105,8 @@ let
     {
       storage ? { },
       localStorage ? { },
-    }:
+      ...
+    }@settings:
     (lib.evalModules {
       specialArgs = { inherit pkgs; };
       modules = [
@@ -79,7 +116,11 @@ let
           programs.nixium.${name} = {
             extensions = lib.optionalAttrs (storage != { }) { ${id} = { inherit storage; }; };
             websites."http://localhost:8000" = { inherit localStorage; };
-          };
+          }
+          // removeAttrs settings [
+            "storage"
+            "localStorage"
+          ];
         }
       ];
     }).config.programs.nixium.${name};
@@ -119,9 +160,10 @@ lib.genAttrs byEngine.firefox (
     }
     ''
       export HOME=$PWD
-      python ${./firefox.py} ${firefoxExtension} ${programOf first} \
-        ${programOf (declared // { storage = removeAttrs declared.storage [ "indexedDB" ]; })} \
-        ${programOf { }} \
+      echo made-up > token
+      mkfifo pipe
+      python ${./firefox.py} ${firefoxExtension} \
+        ${programOf firefoxSteps.first} ${programOf firefoxSteps.declared} ${programOf firefoxSteps.removed} \
         || { grep -v -e RSLoader -e Remote browser.log | tail -n 20; exit 1; }
       touch "$out"
     ''
@@ -132,6 +174,8 @@ lib.genAttrs byEngine.firefox (
     browser = browsers.${name};
     applyOf = settings: lib.getExe (evaluate name id settings).apply;
     inherit (evaluate name id { }) package;
+    # Brave Origin only shows its own page until it is paid for
+    hasContainers = name != "brave-origin" && evaluate name id { } ? containers;
   in
   pkgs.runCommand "storage-in-${name}"
     {
@@ -146,6 +190,11 @@ lib.genAttrs byEngine.firefox (
       python ${./test.py} ${name} ${lib.getExe' package (package.meta.mainProgram or name)} \
         "$directory" ${extension} ${id} \
         ${applyOf first} ${applyOf declared} ${applyOf removed} \
+        ${
+          lib.optionalString hasContainers (applyOf {
+            containers = containersWith "Job";
+          })
+        } \
         || { grep -v dbus browser.log | tail -n 20; exit 1; }
       touch "$out"
     ''

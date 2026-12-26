@@ -10,6 +10,16 @@ let
       }
     ) { };
 
+  withContainers = [
+    "brave"
+    "brave-origin"
+    "helium"
+  ];
+  withoutSearch = [
+    "microsoft-edge"
+    "vivaldi"
+  ];
+
   settings = {
     chromium = id: {
       policies.PasswordManagerEnabled = false;
@@ -43,22 +53,20 @@ in
       package = lib.mkDefault (stub id);
     }
     // settings.${browser.engine} id
-    //
-      lib.optionalAttrs
-        (
-          !lib.elem id [
-            "microsoft-edge"
-            "vivaldi"
-          ]
-        )
-        {
-          search = {
-            default = "nix";
-            engines = lib.genAttrs [ "nix" "wiki" ] (name: {
-              url = "https://${name}.example.org/?q={searchTerms}";
-            });
-          };
-        }
+    // lib.optionalAttrs (browser.engine == "firefox" || lib.elem id withContainers) {
+      containers.work = {
+        icon = "briefcase";
+        color = "orange";
+      };
+    }
+    // lib.optionalAttrs (!lib.elem id withoutSearch) {
+      search = {
+        default = "nix";
+        engines = lib.genAttrs [ "nix" "wiki" ] (name: {
+          url = "https://${name}.example.org/?q={searchTerms}";
+        });
+      };
+    }
     // lib.optionalAttrs (id == "vivaldi") { addressBar.position = "bottom"; }
     // lib.optionalAttrs (id == "zen") { layout = "collapsed"; }
   ) (import ../../browsers { inherit lib; });

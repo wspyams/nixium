@@ -15,6 +15,7 @@ let
     mkSettings
     ;
 
+  containers = import ./containers.nix { inherit lib specs; };
   storage = lib.modules.importApply ../common/storage.nix {
     note = "\nIn a profile that was copied without the times of its files, a secret stays.\n";
   };
@@ -39,7 +40,8 @@ let
           aliases = { };
         };
       })
-    ];
+    ]
+    ++ containers.modules;
     options = preferenceOptions // {
       extensions = mkOption {
         type = types.attrsOf (types.submodule storage);

@@ -13,8 +13,13 @@ LIMIT = 120
 WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
 
 class Page(BaseHTTPRequestHandler):
+    logins = {}  # what the browser sent, by path
+
     def do_GET(self):
         self.send_response(200)
+        if self.path.startswith("/login"):
+            self.logins[self.path] = self.headers["Cookie"]
+            self.send_header("Set-Cookie", f"login={self.path}; Max-Age=9999")
         self.send_header("Content-Type", "text/html")
         self.end_headers()
 
@@ -22,7 +27,7 @@ class Page(BaseHTTPRequestHandler):
         pass
 
 @contextlib.contextmanager
-def browser(program, directory, extension, identifier):
+def browser(program, directory, extension, identifier, *arguments):
     """Runs the browser and gives a function for JavaScript in the extension or on a website"""
     commands, answers = os.pipe(), os.pipe()
     # The browser expects its DevTools pipe at the descriptors 3 and 4
@@ -30,7 +35,7 @@ def browser(program, directory, extension, identifier):
         ["sh", "-c", f'exec "$@" 3<&{commands[0]} 4>&{answers[1]}', "sh", program]
         + ["--headless=new", f"--user-data-dir={directory}", "--no-first-run"]
         + ["--no-sandbox", "--disable-gpu", "--password-store=basic"]
-        + ["--remote-debugging-pipe", "--enable-unsafe-extension-debugging"],
+        + ["--remote-debugging-pipe", "--enable-unsafe-extension-debugging", *arguments],
         pass_fds=(commands[0], answers[1]),
         env=os.environ | {"XDG_CONFIG_HOME": os.environ["HOME"]},
         stderr=open("browser.log", "a"),
@@ -124,6 +129,38 @@ def compare(name, step, actual, expected):
             failures.append(f"{name}, {area}, {step}:\n  {actual[area]}\ninstead of\n  {values}")
 
 
+def test_containers(apply):
+    """Declares a container of the user, with another name"""
+    file = Path(directory, "Default", "Preferences")
+    preferences = json.loads(file.read_text())
+    own = {"icon": 5, "background_color": -1}
+    containers = preferences.setdefault(name, {}).setdefault("containers", {})
+    containers["enabled"] = True
+    containers["list"] = [{"id": "own", "name": "Job", "later": 1, **own}, {"id": "other", "name": "Other", **own}]
+    file.write_text(json.dumps(preferences))
+
+    def login(container):
+        path = f"/login-{len(Page.logins)}"
+        with browser(*run, f"--container={container}", WEBSITE + path):
+            end = time.monotonic() + LIMIT
+            while path not in Page.logins:
+                assert time.monotonic() < end, "the container does not open"
+                time.sleep(0.05)
+        return path, Page.logins[path]
+
+    first, _ = login("Job")
+    subprocess.run([apply], check=True)
+    entries = json.loads(file.read_text())[name]["containers"]["list"]
+    if [entry["name"] for entry in entries] != ["Job", "Other", "Vault", "Vault"]:
+        failures.append(f"{name}, containers: {entries}")
+    if entries[0].get("later") != 1:
+        failures.append(f"{name}, containers: lost a part of {entries[0]}")
+    subprocess.run([apply], check=True)
+    _, cookie = login("Job")
+    if cookie != f"login={first}":
+        failures.append(f"{name}, containers: sent {cookie} instead of the login of {first}")
+
+
 def read_websites(evaluate):
     # As a text, because the answer could not have half a character
     entries = "JSON.stringify(Object.fromEntries(Object.entries(localStorage)))"
@@ -131,7 +168,7 @@ def read_websites(evaluate):
 
 
 threading.Thread(target=ThreadingHTTPServer(("", 8000), Page).serve_forever, daemon=True).start()
-name, program, directory, extension, identifier, first, declared, removed = sys.argv[1:]
+name, program, directory, extension, identifier, first, declared, removed, *containers = sys.argv[1:]
 run = (program, directory, extension, identifier)
 failures = []
 
@@ -180,6 +217,9 @@ websites[WEBSITE]["options"] = '{"mine":{"b":1,"a":"żółć"}}'
 with browser(*run) as evaluate:
     compare(name, "removed", evaluate("read()"), before)
     compare(name, "removed", read_websites(evaluate), websites)
+
+for apply in containers:
+    test_containers(apply)
 
 for file in Path(directory).rglob("corruption_info.json"):
     failures.append(f"{name}: the browser reports corruption in {file}")

@@ -31,11 +31,52 @@ let
         ];
       }).config.programs.nixium.helium.finalPackage;
 
-  before = json.generate "before.json" {
+  before = {
     bookmark_bar.visibility_state = 0;
     default_search_provider_data.template_url_data.keyword = "chosen";
     helium.browser.layout = 0;
+    helium.containers.used = {
+      own = container "own" "Work";
+      t-1 = container "t-1" "Temporary";
+    };
     other = "kept";
+  };
+  container = id: name: {
+    inherit id name;
+    icon = 5;
+    background_color = -1;
+  };
+  work = name: {
+    work = {
+      inherit name;
+      icon = "briefcase";
+      color = "orange";
+    };
+    new = {
+      icon = "cart";
+      color = "orange";
+    };
+  };
+  containersWith = name: rec {
+    list = [
+      {
+        id = "own";
+        inherit name;
+        icon = 1;
+        background_color = -356290;
+      }
+      {
+        id = "${builtins.hashString "sha256" "new"}-time";
+        name = "new";
+        icon = 2;
+        background_color = -356290;
+      }
+    ];
+    nixium = {
+      work = "own";
+      new = (lib.last list).id;
+    };
+    inherit (before.helium.containers) used;
   };
 
   extension = "eimadpbcbfnmbkopoojfekhnkhdbieeh";
@@ -51,6 +92,7 @@ let
     extensions:
     launch {
       inherit extensions;
+      containers = work "Job";
       layout = "vertical";
       bookmarksBar.show = false;
       profileSettings.Default.layout = "compact";
@@ -64,12 +106,20 @@ testers.testEqualContents {
         show_on_all_tabs = false;
         visibility_state = 1;
       };
-      helium.browser.layout = 1;
+      helium = {
+        browser.layout = 1;
+        containers = containersWith "Job" // {
+          enabled = true;
+        };
+      };
       other = "kept";
     }
     {
       bookmark_bar = { };
-      helium.browser = { };
+      helium = {
+        browser = { };
+        containers = containersWith "Work";
+      };
       other = "kept";
     }
     {
@@ -102,13 +152,14 @@ testers.testEqualContents {
               "$database" >> storage.json
           done
         }
-        install -D --mode=600 ${before} net.imput.helium/Default/Preferences
-        install -D --mode=600 ${before} "net.imput.helium/Profile 1/Preferences"
+        install -D --mode=600 ${json.generate "before.json" before} net.imput.helium/Default/Preferences
+        install -D --mode=600 ${json.generate "before.json" before} "net.imput.helium/Profile 1/Preferences"
         ${launch {
           layout = "vertical";
           bookmarksBar.show = true;
           preferences.homepage = "https://example.org/";
           extensions = lib.recursiveUpdate (brightness 80) contrast;
+          containers = work "Work";
           resetsSearch = true;
           search = {
             engines.nix.url = "https://example.org/?q={searchTerms}";
@@ -136,7 +187,7 @@ testers.testEqualContents {
         server.bind(sys.argv[1])
         subprocess.run(sys.argv[2], check=True)' "$PWD/socket" ${launch { layout = "vertical"; }}
 
-        jq --slurp --sort-keys . net.imput.helium/*/Preferences storage.json > "$out"
+        jq --slurp --sort-keys 'walk(strings |= sub("-[0-9]{9,}$"; "-time"))' net.imput.helium/*/Preferences storage.json > "$out"
 
         [ "$(wc -l < starts)" = 5 ]
         flock net.imput.helium/nixium-apply.lock sh -c "touch applying; sleep 3; rm applying" &

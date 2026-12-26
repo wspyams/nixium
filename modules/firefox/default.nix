@@ -1,9 +1,13 @@
 { id, specs }:
 { lib, ... }:
+let
+  containers = import ./containers.nix { inherit id lib; };
+in
 {
   imports = [
     ./options.nix
     ./config.nix
+    containers
     ./css.nix
     ./search.nix
     (lib.modules.importApply ../common/bookmarks.nix { inherit specs; })

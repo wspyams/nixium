@@ -78,6 +78,7 @@ let
   profile = {
     imports = [
       websites
+      (import ./containers.nix { inherit id lib; })
       ./css.nix
       (lib.modules.importApply ./shortcuts.nix {
         inherit id;

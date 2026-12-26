@@ -1,5 +1,8 @@
 { id, specs }:
 { lib, ... }:
+let
+  containers = import ./containers.nix { inherit lib specs; };
+in
 {
   imports = [
     ./options.nix
@@ -19,6 +22,7 @@
       shortcuts = import ./shortcuts.nix;
     })
   ]
+  ++ containers.modules
   # Edge does not have this policy, and Vivaldi 8.3 crashes with it
   ++ lib.optional (specs.policies ? SiteSearchSettings && id != "vivaldi") ./search.nix;
 }

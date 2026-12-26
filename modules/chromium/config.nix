@@ -29,6 +29,23 @@ let
     lib.genAttrs config.profiles (_: preferencesOf config)
     // lib.mapAttrs (_: profile: preferencesOf config // preferencesOf profile) config.profileSettings;
 
+  inherit (import ./containers.nix { inherit lib specs; }) prefix toStored;
+  containersOf = settings: settings.containers or { };
+  containers =
+    lib.mapAttrs
+      (
+        profile: containers:
+        lib.throwIf (preferences.${profile} ? "${prefix}.containers.list")
+          "programs.nixium.${id}: `containers` and the preference `${prefix}.containers.list` exclude each other."
+          (toStored containers)
+      )
+      (
+        lib.filterAttrs (_: containers: containers != { }) (
+          lib.genAttrs config.profiles (_: containersOf config)
+          // lib.mapAttrs (_: profile: containersOf config // containersOf profile) config.profileSettings
+        )
+      );
+
   storageOf = lib.mapAttrs (_: ext: declared ext.storage);
   storage =
     lib.genAttrs config.profiles (_: storageOf config.extensions)
@@ -167,6 +184,13 @@ in
     ''
     + lib.optionalString isDarwin (lib.readFile ../scripts/darwin-running.sh)
     + lib.readFile ../scripts/apply.sh
+    + lib.optionalString (containers != { }) (
+      ''
+        prefix=${prefix}
+        containers=${json.generate "nixium-${id}-containers.json" containers}
+      ''
+      + lib.readFile ../scripts/containers.sh
+    )
     + lib.optionalString config.resetsSearch (lib.readFile ../scripts/search.sh)
     + lib.optionalString (databases != { }) (applyWith "storage" databases)
     + lib.optionalString hasIndexedDB (applyWith "indexeddb" indexedDB)

@@ -87,6 +87,7 @@ let
       { inherit shared profiles; }
     else
       null;
+  containers = scripted (settings: settings.containers);
   css = scripted (settings: lib.mapAttrs (_: style: "${style}") (declared settings.css));
 
   storageOf = lib.mapAttrs (_: ext: declared ext.storage);
@@ -208,6 +209,9 @@ in
             ${lib.readFile ../scripts/firefox-preferences.js}}
           '')
         ]
+        ++ lib.optional (containers != null) (
+          script "nixium-containers.js" containers [ ../scripts/firefox-containers.js ]
+        )
         ++ lib.optional (css != null) (script "nixium-css.js" css [ ../scripts/firefox-css.js ])
         ++ lib.optional hasStorage (
           script "nixium-storage.js" storage [
@@ -232,11 +236,14 @@ in
         ''
       ) old.extraPoliciesFiles;
     }
-    // lib.optionalAttrs (profiles != { } || css != null || hasStorage || hasWebsites) {
-      # The sandbox of these files hides which profile is running, and all other code of the browser
-      extraAutoConfig = old.extraAutoConfig or "" + ''
-        pref("general.config.sandbox_enabled", false);
-      '';
-    }
+    //
+      lib.optionalAttrs
+        (profiles != { } || containers != null || css != null || hasStorage || hasWebsites)
+        {
+          # The sandbox of these files hides which profile is running, and all other code of the browser
+          extraAutoConfig = old.extraAutoConfig or "" + ''
+            pref("general.config.sandbox_enabled", false);
+          '';
+        }
   );
 }
