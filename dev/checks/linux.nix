@@ -78,6 +78,7 @@ in
   launcher = pkgs.callPackage ./launcher.nix { inherit (withoutFlakes) sources; };
   presets = pkgs.callPackage ./presets.nix { inherit (withoutFlakes) sources; };
   extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
+  storage = pkgs.callPackage ./storage.nix { };
 
   modules =
     assert policies system == policies systemWithoutFlakes;
