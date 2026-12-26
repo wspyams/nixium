@@ -200,6 +200,12 @@ lib.genAttrs byEngine.firefox (
       export HOME=$PWD
       echo made-up > token
       mkfifo pipe
+      export PYTHONPATH=${
+        lib.fileset.toSource {
+          root = ./.;
+          fileset = ./marionette.py;
+        }
+      }
       python ${./firefox.py} ${firefoxExtension} \
         ${programOf firefoxSteps.first} ${programOf firefoxSteps.declared} ${programOf firefoxSteps.removed} \
         || { grep -v -e RSLoader -e Remote browser.log | tail -n 20; exit 1; }

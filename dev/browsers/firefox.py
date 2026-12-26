@@ -1,16 +1,13 @@
-import contextlib
 import json
-import os
 import shutil
-import socket
-import subprocess
 import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-LIMIT = 120
+from marionette import LIMIT, browser
+
 WEBSITE, OTHER = "http://localhost:8000", "http://127.0.0.1:8000"
 profile, extension = Path("profile").absolute(), sys.argv[1]
 messages = []
@@ -70,49 +67,6 @@ class Page(BaseHTTPRequestHandler):
 
     def log_message(self, *_):
         pass
-
-
-@contextlib.contextmanager
-def browser(program):
-    """Runs the browser and gives a function for the commands of Marionette"""
-    port = profile / "MarionetteActivePort"
-    port.unlink(missing_ok=True)
-    process = subprocess.Popen(
-        [program, "--headless", "--marionette", "--profile", profile, "about:blank"],
-        env=os.environ | {"MOZ_REMOTE_ALLOW_SYSTEM_ACCESS": "1"},
-        stderr=open("browser.log", "a"),
-    )
-    try:
-        end = time.monotonic() + LIMIT
-        while not (port.exists() and port.read_text()):
-            assert time.monotonic() < end and process.poll() is None, "The browser does not start"
-            time.sleep(0.05)
-        with socket.create_connection(("127.0.0.1", int(port.read_text())), LIMIT) as connection:
-            stream = connection.makefile("rwb")
-
-            def receive():
-                size = b""
-                while (digit := stream.read(1)) != b":":
-                    assert digit, "the browser ended"
-                    size += digit
-                return json.loads(stream.read(int(size)))
-
-            def call(command, **parameters):
-                message = json.dumps([0, 1, command, parameters]).encode()
-                stream.write(b"%d:%b" % (len(message), message))
-                stream.flush()
-                _, _, error, result = receive()
-                assert not error, error
-                return result
-
-            receive()
-            call("WebDriver:NewSession")
-            yield call
-            call("Marionette:Quit", flags=["eAttemptQuit"])
-        assert process.wait(LIMIT) == 0, "The browser did not exit cleanly"
-    finally:
-        process.kill()
-        process.wait()
 
 
 def compare_cookies(step, **expected):
@@ -212,7 +166,7 @@ styles.mkdir()
 websites = {WEBSITE: {"theme": "first", "options": '{"declared":1}'}, OTHER: {}}
 own = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żółć"},"declared":1}'}
 values = {WEBSITE: own, OTHER: own | {"theme": "light", "half": "é\0\ud83d"}}
-with browser(first) as call:
+with browser(first, profile) as call:
     compare("first", visit(call, values), websites)
     compare_cookies("first", login="made-up", theme="light", taken="from here")
     script = """
@@ -243,7 +197,7 @@ websites = {
     },
     OTHER: values[OTHER],
 }
-with browser(declared) as call:
+with browser(declared, profile) as call:
     compare("set", visit(call), websites)
     compare_cookies("set", login="made-up", theme="dark", taken="from here", mine="1")
     missing = f"nixium: could not change the data of websites: {WEBSITE}: missing: there is no such database"
@@ -272,7 +226,7 @@ with browser(declared) as call:
     compare("extension", messages, [{"local": local, "sync": storage}])
 
 websites[WEBSITE] = {"mine": "żółć", "options": '{"mine":{"b":1,"a":"żółć"}}'}
-with browser(removed) as call:
+with browser(removed, profile) as call:
     compare("removed", visit(call), websites)
     compare_cookies("removed", theme="mine", mine="1")
     records = json.loads(on_website(call, READ_DATABASE))
@@ -287,14 +241,14 @@ with browser(removed) as call:
 
 assert (styles / "userContent.css").is_symlink() and not (styles / "missing").exists()
 (styles / "userChrome.css").write_text("#nav-bar { outline: 9px solid !important; }")
-with browser(first) as call:
+with browser(first, profile) as call:
     after = containers(call)
     compare("after the reset", (after["My mail"], len(after["Vault"])), (mail, 2))
     compare("style of the user", outline(call), "9px")
 
 shutil.rmtree(styles)
 styles.write_text("")
-with browser(first) as call:
+with browser(first, profile) as call:
     compare("a file in the way", containers(call), after)
 
 if failures:
