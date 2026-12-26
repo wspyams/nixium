@@ -64,7 +64,6 @@
           # What `generator` can do for the catalog: `nix run ./dev#catalog -- --help`
           catalog = pkgs.callPackage ../generator/package.nix { };
 
-          # What the jobs of the CI are for a change since a commit
           plan = pkgs.writeShellApplication {
             name = "plan";
             runtimeInputs = [
@@ -72,6 +71,18 @@
               pkgs.jq
             ];
             text = lib.readFile ./ci/plan.sh;
+          };
+          compare = pkgs.writeShellApplication {
+            name = "compare";
+            runtimeInputs = [
+              pkgs.git
+              pkgs.jq
+            ];
+            runtimeEnv = {
+              COMPARE = ./ci/compare.nix;
+              NIXPKGS = nixpkgs;
+            };
+            text = lib.readFile ./ci/compare.sh;
           };
         }
       );
