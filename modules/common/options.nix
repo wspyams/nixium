@@ -1,6 +1,5 @@
 {
   browser,
-  defaultPackage,
   lib,
   pkgs,
   specs,
@@ -21,15 +20,10 @@ in
   options = {
     enable = lib.mkEnableOption browser.name;
 
-    package = mkOption {
-      type = types.nullOr types.package;
-      default = defaultPackage;
-      defaultText = lib.literalMD "the package of ${browser.name}, or `null` where there is none";
-      description = "The package, or `null` to only manage the settings.";
-    };
-
     policies =
-      mkSettings specs.policies "Policies. They apply to every profile and cannot be changed in the browser."
+      mkSettings specs.policies "Policies. They apply to every profile and ${
+        lib.optionalString (browser.engine == "firefox") "most "
+      }cannot be changed in the browser."
       // {
         type = types.submodule [
           { options = mkOptions specs.policies; }

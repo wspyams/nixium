@@ -4,9 +4,14 @@
   imports = [
     ./options.nix
     ./config.nix
-    (lib.modules.importApply ./presets.nix {
+    (lib.modules.importApply ../common/presets.nix {
       inherit id;
       inherit (specs) vendors;
+      inherit (import ./presets.nix) overruled presets;
+      sets = [
+        "policies"
+        "localState"
+      ];
     })
     (lib.modules.importApply ../common/shortcuts.nix {
       inherit specs;

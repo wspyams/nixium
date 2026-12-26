@@ -1,5 +1,6 @@
 {
   browser,
+  defaultPackage,
   lib,
   pkgs,
   specs,
@@ -52,6 +53,13 @@ let
 in
 {
   options = preferenceOptions // {
+    package = mkOption {
+      type = types.nullOr types.package;
+      default = defaultPackage;
+      defaultText = lib.literalMD "the package of ${browser.name}, or `null` where there is none";
+      description = "The package, or `null` to only manage the settings.";
+    };
+
     finalPackage = mkOption {
       type = types.nullOr types.package;
       readOnly = true;
