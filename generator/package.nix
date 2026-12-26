@@ -7,6 +7,7 @@
   pkg-config,
   rustPlatform,
   sources,
+  versions,
   writers,
 }:
 rustPlatform.buildRustPackage {
@@ -34,5 +35,6 @@ rustPlatform.buildRustPackage {
       --prefix PATH : ${lib.makeBinPath [ git ]} \
       --add-flags ${writers.writeJSON "sources.json" sources}
   '';
+  passthru = { inherit versions; };
   meta.mainProgram = "nixium-generate";
 }

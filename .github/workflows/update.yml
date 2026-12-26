@@ -27,21 +27,31 @@ jobs:
 
       - name: Update the browsers and their options
         run: |
+          nix eval --json .#generate.versions > "$RUNNER_TEMP/before.json"
           nix flake update
           nix flake update --flake ./dev
           nix run .#generate
+          nix eval --json .#generate.versions > "$RUNNER_TEMP/after.json"
 
       - name: Open a pull request
         run: |
-          if git diff --quiet; then exit 0; fi
+          changes=$(jq --raw-output --slurpfile before "$RUNNER_TEMP/before.json" '
+            to_entries[]
+            | select(.value != $before[0][.key])
+            | "- \(.key): \($before[0][.key]) -> \(.value)"
+          ' "$RUNNER_TEMP/after.json")
+          if [ -z "$changes" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch --create "$BRANCH"
-          git commit --all --message "Update the browsers"
+          git commit --all --message "Update the browsers" --message "$changes"
           git push --force origin "$BRANCH"
-          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
-            gh pr create --head "$BRANCH" --title "Update the browsers" \
-              --body "New versions of the browsers, with the options generated from them."
+          number=$(gh pr list --head "$BRANCH" --json number --jq '.[].number')
+          if [ -z "$number" ]; then
+            gh pr create --head "$BRANCH" --title "Update the browsers" --body "$changes"
+          else
+            gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" \
+              --raw-field body="$changes"
           fi
           # A push with this token starts no workflows
           gh workflow run check.yml --ref "$BRANCH"

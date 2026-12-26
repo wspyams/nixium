@@ -37,11 +37,15 @@
               inherit sources;
               pkgs = unfree;
             };
+            browsers = import ./browsers { inherit lib; };
           in
           pkgs.callPackage ./generator/package.nix {
             sources = lib.mapAttrs (
               _: browser: browser.source (arguments // { package = browser.package arguments; })
-            ) (import ./browsers { inherit lib; });
+            ) browsers;
+            versions = lib.mapAttrs' (
+              _: browser: lib.nameValuePair browser.name (lib.getVersion (browser.package arguments))
+            ) browsers;
           };
       });
 
