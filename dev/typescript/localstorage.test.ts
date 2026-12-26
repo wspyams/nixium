@@ -5,7 +5,7 @@ import { changeText } from "../../modules/firefox/scripts/website";
 
 type Step = { website?: Record<string, string | null>; declared?: Values };
 type Case = { before?: Record<string, string>; steps: Step[] };
-// Those of ../checks/localstorage.nix for Firefox, one website without its database
+// Those of ../checks/storage/localstorage for Firefox, one website without its database
 const cases: Record<string, Case> = JSON.parse(readFileSync(process.env.CASES!, "utf8"));
 const blocks = readFileSync(process.env.EXPECTED!, "utf8").split(/^(?=\S)/m);
 

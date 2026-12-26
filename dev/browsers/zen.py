@@ -10,9 +10,11 @@ NO_PAGES = ()  # Zen opens one in a small window without workspaces
 profile = Path("zen").absolute()
 failures = []
 
+
 def compare(step, actual, expected):
     if actual != expected:
         failures.append(f"{step}:\n  {actual}\ninstead of\n  {expected}")
+
 
 def run(call, script):
     """Runs JavaScript in the window, and gives what it returns"""
@@ -31,6 +33,7 @@ def run(call, script):
     result = call("WebDriver:ExecuteAsyncScript", script=script)["value"]
     assert "error" not in result, result["error"]
     return result.get("value")
+
 
 def keys(call, name):
     script = f"""
@@ -80,6 +83,7 @@ def outline(call):
 
 
 def store_mods(call):
+    """What the mods from the store of Zen change"""
     script = """
       const styleOf = (id) => window.getComputedStyle(document.getElementById(id));
       const { fontSize } = styleOf("tabbrowser-tabs");
@@ -91,6 +95,7 @@ def store_mods(call):
     """
     return run(call, script)
 
+
 def check_errors(call):
     script = """
       return Services.console.getMessageArray()
@@ -98,6 +103,7 @@ def check_errors(call):
         .filter((message) => message.includes("nixium: "));
     """
     compare("errors", run(call, script), [])
+
 
 profile.mkdir()
 (profile / "user.js").write_text(

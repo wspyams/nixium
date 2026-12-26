@@ -1,8 +1,7 @@
 {
-  callPackage,
+  checks,
   formats,
   lib,
-  python3,
   runCommand,
   testers,
   util-linux,
@@ -10,8 +9,7 @@
 }:
 let
   json = formats.json { };
-  typescript = "${callPackage ../typescript { }}/dev/typescript";
-  tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { });
+  tool = checks.storageTool "storage";
 
   unreadable = lib.mapAttrs (_: _secret: { inherit _secret; }) {
     binary = runCommand "binary" { } "printf '\\xff' > $out";
@@ -178,7 +176,7 @@ let
     };
   };
 
-  # Chromium keeps apart what was set as a secret, so `storage.py` has its own steps for them
+  # Chromium keeps apart what was set as a secret, so `test.py` has its own steps for them
   databases = removeAttrs cases [ "secrets" ];
   merges = removeAttrs cases [
     "corrupt"
@@ -199,16 +197,16 @@ testers.testEqualContents {
     runCommand "actual.json"
       {
         nativeBuildInputs = [
-          (python3.withPackages (python: [ python.plyvel ]))
+          checks.pythonWithLevelDB
           util-linux
         ];
       }
       ''
         mkfifo /build/pipe
 
-        HOME=$PWD CASES=${json.generate "merges.json" merges} \
-          ${typescript}/node_modules/.bin/vitest run --root ${typescript} merge feature
+        CASES=${json.generate "merges.json" merges} \
+          ${checks.vitest "merge"}
 
-        python ${./storage.py} ${tool} ${json.generate "unreadable.json" unreadable} ${json.generate "cases.json" databases} > "$out"
+        python ${./test.py} ${tool} ${json.generate "unreadable.json" unreadable} ${json.generate "cases.json" databases} > "$out"
       '';
 }

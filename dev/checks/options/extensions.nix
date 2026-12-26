@@ -1,8 +1,7 @@
 {
+  checks,
   formats,
   lib,
-  pkgs,
-  sources,
   testers,
 }:
 let
@@ -12,15 +11,11 @@ let
   evaluate = evaluateWith [ ];
   evaluateWith =
     modules: settings:
-    lib.evalModules {
-      specialArgs = { inherit pkgs; };
-      modules = [
-        (import ../../modules/common sources)
+    checks.evaluateWith {
+      modules = modules ++ [
         { programs.nixium.extensionDefinitions = [ ./definitions/example.nix ]; }
-        { programs.nixium = settings; }
-      ]
-      ++ modules;
-    };
+      ];
+    } settings;
   extensionsOf =
     browser: extensions:
     lib.mapAttrs (_: entry: removeAttrs entry [ "updateUrl" ])
@@ -95,9 +90,9 @@ let
     inherit settings;
   };
 
-  read = import ../../modules/common/read-definition.nix { inherit lib; };
+  read = import ../../../modules/common/read-definition.nix { inherit lib; };
   definitions = map read (
-    lib.filter (lib.hasSuffix ".nix") (lib.filesystem.listFilesRecursive ../../extensions)
+    lib.filter (lib.hasSuffix ".nix") (lib.filesystem.listFilesRecursive ../../../extensions)
   );
 
   suboptions = option: option.type.getSubOptions [ ];
@@ -237,12 +232,12 @@ testers.testEqualContents {
         );
     websites = {
       firefox = onTwitch [ ] "firefox";
-      unsafe = onTwitch [ ../../modules/chromium/unsafe.nix ] "helium";
+      unsafe = onTwitch [ ../../../modules/chromium/unsafe.nix ] "helium";
     };
     written = {
       firefox = written [ ] "firefox" oneOfEach;
       helium = written [ ] "helium" oneOfEach;
-      unsafe = written [ ../../modules/chromium/unsafe.nix ] "helium" {
+      unsafe = written [ ../../../modules/chromium/unsafe.nix ] "helium" {
         frankerfacez."chat.font-size" = 15;
       };
     };

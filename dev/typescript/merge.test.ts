@@ -22,7 +22,7 @@ type Case = {
   after?: Stored | null;
   fails?: boolean;
 };
-// Those of ../checks/storage.nix
+// Those of ../checks/storage/extension
 const cases: Record<string, Case> = JSON.parse(readFileSync(process.env.CASES!, "utf8"));
 
 const parse = (data: Stored | null = {}): Values =>

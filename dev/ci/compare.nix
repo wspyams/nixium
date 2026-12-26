@@ -106,7 +106,7 @@ let
         ) all
       ) browsers;
       nothing = written { };
-      example = written (repository + "/dev/checks/example.nix");
+      example = written (repository + "/dev/checks/systems/example.nix");
       presets = written {
         programs.nixium = lib.mapAttrs (
           _: options:
@@ -214,7 +214,7 @@ in
   report =
     section "Options" "options"
     + section "Written when nothing is set" "nothing"
-    + section "Written for <code>dev/checks/example.nix</code>" "example"
+    + section "Written for <code>dev/checks/systems/example.nix</code>" "example"
     + section "Written when all presets, such as <code>telemetry</code>, are off" "presets";
   # What a user evaluates, to measure it
   sample = new.example;

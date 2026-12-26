@@ -1,17 +1,13 @@
 {
-  callPackage,
+  checks,
   formats,
   lib,
-  python3,
   runCommand,
   testers,
 }:
 let
   json = formats.json { };
-  typescript = "${callPackage ../typescript { }}/dev/typescript";
-  tool = lib.getExe (
-    callPackage ../../modules/chromium/storage/package.nix { name = "localstorage"; }
-  );
+  tool = checks.storageTool "localstorage";
 
   # What the website has stored. Each step is a run on the result of the one before, with what is
   # declared for it or with what the website changes first
@@ -246,18 +242,18 @@ let
 in
 testers.testEqualContents {
   assertion = "The localStorage of websites changes only where declared";
-  expected = ./localstorage.txt;
+  expected = ./expected.txt;
   actual =
     runCommand "actual.txt"
       {
         nativeBuildInputs = [
-          (python3.withPackages (python: [ python.plyvel ]))
+          checks.pythonWithLevelDB
         ];
       }
       ''
-        HOME=$PWD CASES=${json.generate "merges.json" merges} EXPECTED=${./localstorage.txt} \
-          ${typescript}/node_modules/.bin/vitest run --root ${typescript} localstorage
+        CASES=${json.generate "merges.json" merges} EXPECTED=${./expected.txt} \
+          ${checks.vitest "localstorage"}
 
-        python ${./localstorage.py} ${tool} ${json.generate "cases.json" cases} > "$out"
+        python ${./test.py} ${tool} ${json.generate "cases.json" cases} > "$out"
       '';
 }

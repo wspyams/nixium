@@ -12,7 +12,7 @@ type Step = {
   expires?: number;
 };
 type Stored = { value: string; httpOnly?: boolean };
-// Those of ../checks/cookies.nix for Firefox
+// Those of ../checks/storage/cookies for Firefox
 const cases: Record<string, Step[]> = JSON.parse(readFileSync(process.env.CASES!, "utf8"));
 const blocks = readFileSync(process.env.EXPECTED!, "utf8").split(/^(?=\S)/m);
 

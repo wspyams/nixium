@@ -1,9 +1,9 @@
 {
+  checks,
   formats,
   lib,
   pkgs,
   runCommand,
-  sources,
   testers,
   writeText,
 }:
@@ -17,17 +17,11 @@ let
     let
       package = lib.makeOverridable (arguments: pkgs.emptyFile // { inherit arguments; }) old;
       inherit
-        ((lib.evalModules {
-          specialArgs = { inherit pkgs; };
-          modules = [
-            (import ../../modules/common sources)
-            {
-              programs.nixium.${browser} = settings // {
-                inherit package;
-              };
-            }
-          ];
-        }).config.programs.nixium.${browser}.finalPackage
+        ((checks.evaluate {
+          ${browser} = settings // {
+            inherit package;
+          };
+        }).${browser}.finalPackage
         )
         arguments
         ;
@@ -79,7 +73,7 @@ let
       };
 
   tests = {
-    testNothing = {
+    nothing = {
       expr = (firefox { }).arguments;
       expected = {
         extraPolicies = { };
@@ -87,7 +81,7 @@ let
       };
     };
 
-    testPackage = {
+    package = {
       expr =
         let
           own = writeText "own.cfg" "";
@@ -115,7 +109,7 @@ let
       };
     };
 
-    testAI = {
+    AI = {
       expr =
         (evaluate "firefox" { extraPolicies.AIControls.PDFAltText.Value = "available"; } {
           ai.enable = false;
@@ -140,7 +134,7 @@ let
       };
     };
 
-    testTelemetry = {
+    telemetry = {
       expr =
         let
           inherit (firefox { telemetry = false; }) policies preferences;
@@ -163,7 +157,7 @@ let
       };
     };
 
-    testPolicies = {
+    policies = {
       expr =
         (firefox {
           homeButton = true;
@@ -172,7 +166,7 @@ let
       expected.ShowHomeButton = true;
     };
 
-    testProfiles = {
+    profiles = {
       expr = {
         inherit
           (firefox {
@@ -190,7 +184,7 @@ let
     };
 
     # The policy would set it only once
-    testBookmarksBar = {
+    bookmarksBar = {
       expr = {
         inherit
           (firefox {
@@ -209,12 +203,12 @@ let
       };
     };
 
-    testSuggest = {
+    suggest = {
       expr = (firefox { preferences."browser.urlbar.suggest.quicksuggest.all" = false; }).policies;
       expected.FirefoxSuggest.WebSuggestions = false;
     };
 
-    testSearch = {
+    search = {
       expr = {
         inherit
           (firefox {
@@ -256,7 +250,7 @@ let
       };
     };
 
-    testCookieRules = {
+    cookieRules = {
       expr = {
         firefox =
           (firefox {
@@ -282,7 +276,7 @@ let
       };
     };
 
-    testContainers = {
+    containers = {
       expr =
         let
           result = firefox {
@@ -309,7 +303,7 @@ let
       };
     };
 
-    testCSS = {
+    CSS = {
       expr =
         let
           result = firefox {
@@ -335,7 +329,7 @@ let
       };
     };
 
-    testExtension = {
+    extension = {
       expr =
         let
           inherit
@@ -363,7 +357,7 @@ let
       };
     };
 
-    testExtensionUpdates = {
+    extensionUpdates = {
       expr =
         (librewolf {
           extensions.${id} = {
@@ -378,7 +372,7 @@ let
       };
     };
 
-    testStorage = {
+    storage = {
       expr =
         (firefox {
           extensions.${id}.storage.sync.theme = {
@@ -402,7 +396,7 @@ let
         };
     };
 
-    testWebsites = {
+    websites = {
       expr =
         let
           inherit
@@ -459,7 +453,7 @@ let
       };
     };
 
-    testLibreWolf = {
+    libreWolf = {
       expr = {
         inherit (librewolfPolicies) preferences profiles;
         own =
@@ -480,7 +474,7 @@ let
       };
     };
 
-    testLibreWolfSuggestions = {
+    libreWolfSuggestions = {
       expr = (librewolf { searchSuggestions = false; }).preferences;
       expected = {
         "browser.search.suggest.enabled" = false;
@@ -489,11 +483,10 @@ let
     };
   };
 
-  failures = lib.debug.runTests tests;
   installed =
     (firefox { extensions.${id} = { inherit xpi; }; }).policies.ExtensionSettings.${id}.install_url;
 in
-lib.throwIf (failures != [ ]) (lib.generators.toPretty { } failures) testers.testEqualContents {
+lib.seq (checks.compare tests) testers.testEqualContents {
   assertion = "The policies of LibreWolf leave out what a preference sets";
   expected = json.generate "expected.json" {
     policies = {

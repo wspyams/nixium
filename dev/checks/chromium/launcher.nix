@@ -1,11 +1,9 @@
 {
+  checks,
   formats,
   jq,
   lib,
-  pkgs,
-  python3,
   runCommand,
-  sources,
   testers,
   util-linux,
   writeShellScriptBin,
@@ -13,23 +11,19 @@
 let
   json = formats.json { };
 
+  # Another instance could start now
+  package = writeShellScriptBin "helium" ''
+    ${lib.getExe' util-linux "flock"} --nonblock net.imput.helium/nixium-apply.lock \
+      echo started >> starts
+  '';
   launch =
     settings:
     lib.getExe
-      (lib.evalModules {
-        specialArgs = { inherit pkgs; };
-        modules = [
-          (import ../../modules/common sources)
-          { programs.nixium.helium = settings; }
-          {
-            # Another instance could start now
-            programs.nixium.helium.package = writeShellScriptBin "helium" ''
-              ${lib.getExe' util-linux "flock"} --nonblock net.imput.helium/nixium-apply.lock \
-                echo started >> starts
-            '';
-          }
-        ];
-      }).config.programs.nixium.helium.finalPackage;
+      (checks.evaluate {
+        helium = settings // {
+          inherit package;
+        };
+      }).helium.finalPackage;
 
   before = {
     bookmark_bar.visibility_state = 0;
@@ -140,7 +134,7 @@ testers.testEqualContents {
       {
         nativeBuildInputs = [
           jq
-          (python3.withPackages (python: [ python.plyvel ]))
+          checks.pythonWithLevelDB
           util-linux
         ];
         env.XDG_CONFIG_HOME = ".";

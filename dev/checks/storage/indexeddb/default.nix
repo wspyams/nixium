@@ -1,19 +1,17 @@
 {
-  callPackage,
+  checks,
   formats,
   lib,
-  python3,
   runCommand,
   testers,
   writeText,
 }:
 let
   json = formats.json { };
-  typescript = "${callPackage ../typescript { }}/dev/typescript";
-  tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { name = "indexeddb"; });
+  tool = checks.storageTool "indexeddb";
 
-  # Made by Chromium 159 with `create` of ../browsers/storage.ts, all in hexadecimal
-  database = lib.importJSON ./indexeddb.json;
+  # Made by Chromium 159 with `create` of dev/browsers/extension.ts, all in hexadecimal
+  database = lib.importJSON ./database.json;
 
   counted = declared: { test.counted = declared; };
   named = declared: { test.named = declared; };
@@ -252,12 +250,12 @@ testers.testEqualContents {
   actual =
     runCommand "actual.txt"
       {
-        nativeBuildInputs = [ (python3.withPackages (python: [ python.plyvel ])) ];
+        nativeBuildInputs = [ checks.pythonWithLevelDB ];
       }
       ''
-        HOME=$PWD ${typescript}/node_modules/.bin/vitest run --root ${typescript} record
+        ${checks.vitest "record"}
 
-        python ${./indexeddb.py} ${tool} ${
+        python ${./test.py} ${tool} ${
           json.generate "cases.json" (
             lib.mapAttrs (
               _: case:

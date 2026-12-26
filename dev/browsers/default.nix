@@ -7,7 +7,7 @@ let
   ) (lib.substring 0 32 (builtins.hashString "sha256" "nixium"));
   extension = pkgs.linkFarm "extension" {
     "storage.js" = pkgs.runCommandLocal "storage.js" { nativeBuildInputs = [ pkgs.esbuild ]; } ''
-      esbuild ${./storage.ts} --bundle --outfile="$out"
+      esbuild ${./extension.ts} --bundle --outfile="$out"
     '';
     "manifest.json" = pkgs.writeText "manifest.json" (
       builtins.toJSON {
@@ -368,7 +368,7 @@ lib.genAttrs byEngine.firefox (
       install -D ${policies} /etc/${browser.policyDir}/managed/policies.json
       exec "$@"
       EOF
-      unshare --user --map-root-user --mount sh with-policies python ${./test.py} ${name} ${
+      unshare --user --map-root-user --mount sh with-policies python ${./chromium.py} ${name} ${
         lib.getExe' package (package.meta.mainProgram or name)
       } \
         "$directory" ${extension} ${id} \

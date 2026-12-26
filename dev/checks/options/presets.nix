@@ -1,8 +1,7 @@
 {
+  checks,
   formats,
   lib,
-  pkgs,
-  sources,
   testers,
 }:
 let
@@ -10,25 +9,9 @@ let
 
   evaluate =
     settings:
-    let
-      inherit
-        (lib.evalModules {
-          specialArgs = { inherit pkgs; };
-          modules = [
-            (import ../../modules/common sources)
-            { programs.nixium = settings; }
-          ];
-        })
-        config
-        ;
-    in
     lib.mapAttrs (
-      id: _:
-      let
-        browser = config.programs.nixium.${id};
-      in
-      browser.allPolicies // lib.filterAttrs (_: value: value != null) browser.localState
-    ) settings;
+      _: browser: browser.allPolicies // lib.filterAttrs (_: value: value != null) browser.localState
+    ) (lib.intersectAttrs settings (checks.evaluate settings));
 
   ai = evaluate {
     brave.ai.enable = false;

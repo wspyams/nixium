@@ -19,5 +19,5 @@ evaluate report "$PWD" --raw
 } | jq --raw-output --slurp '
   def change($name): map(getpath($name)) as [$before, $after]
     | "\($after / 1e5 | round / 10) million (\(($after / $before - 1) * 1000 | round / 10 | if . > 0 then "+\(.)" elif . == 0 then 0 else . end) %)";
-  "**Evaluation of <code>dev/checks/example.nix</code>**: thunks \(change(["nrThunks"])), bytes \(change(["gc", "totalBytes"]))"
+  "**Evaluation of <code>dev/checks/systems/example.nix</code>**: thunks \(change(["nrThunks"])), bytes \(change(["gc", "totalBytes"]))"
 '

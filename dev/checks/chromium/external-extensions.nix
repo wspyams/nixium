@@ -1,10 +1,8 @@
 {
+  checks,
   jq,
   lib,
-  libarchive,
-  pkgs,
   runCommand,
-  sources,
   testers,
   writeText,
 }:
@@ -17,21 +15,11 @@ let
     without = "e";
   };
 
-  crx = runCommand "extension.crx" { nativeBuildInputs = [ libarchive ]; } ''
-    echo '{ "version": "1.2.3" }' > manifest.json
-    { printf 'Cr24header'; bsdtar --format=zip -cf - manifest.json; } > "$out"
-  '';
-
+  inherit (checks) crx;
   apply =
     extensions:
     lib.getExe
-      (lib.evalModules {
-        specialArgs = { inherit pkgs; };
-        modules = [
-          (import ../../modules/common sources)
-          { programs.nixium.ungoogled-chromium = { inherit extensions; }; }
-        ];
-      }).config.programs.nixium.ungoogled-chromium.apply;
+      (checks.evaluate { ungoogled-chromium = { inherit extensions; }; }).ungoogled-chromium.apply;
 
   preferences = writeText "preferences.json" (
     builtins.toJSON {

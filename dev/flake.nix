@@ -40,9 +40,9 @@
     in
     {
       checks = {
-        x86_64-linux = callFor "x86_64-linux" ./checks/linux.nix;
-        aarch64-linux = callFor "aarch64-linux" ./checks/linux.nix;
-        aarch64-darwin = callFor "aarch64-darwin" ./checks/darwin.nix;
+        x86_64-linux = callFor "x86_64-linux" ./checks;
+        aarch64-linux = callFor "aarch64-linux" ./checks;
+        aarch64-darwin = callFor "aarch64-darwin" ./checks;
       };
 
       # Not among the checks, because they download every browser or extension

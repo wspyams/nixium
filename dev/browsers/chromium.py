@@ -49,6 +49,7 @@ RULES = {
     "http://127.0.0.2:8000": ("", None),
 }
 
+
 class Page(BaseHTTPRequestHandler):
     logins = {}  # what the browser sent, by path
     first = {}  # the cookies of the first request, by website
@@ -159,7 +160,7 @@ def browser(program, directory, extension, identifier, *arguments):
             evaluate_on(website, expression) if website else evaluate(expression)
         )
         call("Browser.close")
-        assert process.wait(LIMIT) == 0, "The browser did not exit cleanly"
+        assert process.wait(LIMIT) == 0, "the browser did not exit cleanly"
     finally:
         process.kill()
         process.wait()

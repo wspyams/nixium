@@ -72,5 +72,5 @@ in
     }
     // lib.optionalAttrs (id == "vivaldi") { addressBar.position = "bottom"; }
     // lib.optionalAttrs (id == "zen") { layout = "collapsed"; }
-  ) (import ../../browsers { inherit lib; });
+  ) (import ../../../browsers { inherit lib; });
 }

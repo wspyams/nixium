@@ -1,29 +1,17 @@
 {
+  checks,
   lib,
-  libarchive,
-  pkgs,
   runCommand,
-  sources,
   testers,
   writeText,
 }:
 let
   id = "oboonakemofpalcgghocfoadofidjkkk";
 
-  # A CRX is a zip file after a header
-  crx = runCommand "extension.crx" { nativeBuildInputs = [ libarchive ]; } ''
-    echo '{ "version": "1.2.3" }' > manifest.json
-    { printf 'Cr24header'; bsdtar --format=zip -cf - manifest.json; } > "$out"
-  '';
-
+  inherit (checks) crx;
   policy =
-    (lib.evalModules {
-      specialArgs = { inherit pkgs; };
-      modules = [
-        (import ../../modules/common sources)
-        { programs.nixium.helium.extensions.${id} = { inherit crx; }; }
-      ];
-    }).config.programs.nixium.helium.allPolicies.ExtensionSettings.${id};
+    (checks.evaluate { helium.extensions.${id} = { inherit crx; }; })
+    .helium.allPolicies.ExtensionSettings.${id};
   pin = lib.removeSuffix "/updates.xml" (lib.removePrefix "file://" policy.update_url);
 in
 testers.testEqualContents {

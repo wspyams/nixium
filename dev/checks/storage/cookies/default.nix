@@ -1,5 +1,5 @@
 {
-  callPackage,
+  checks,
   formats,
   lib,
   python3,
@@ -7,8 +7,7 @@
   testers,
 }:
 let
-  typescript = "${callPackage ../typescript { }}/dev/typescript";
-  tool = lib.getExe (callPackage ../../modules/chromium/storage/package.nix { name = "cookies"; });
+  tool = checks.storageTool "cookies";
 
   # What the website does with the cookie, a value or null, and what is then declared for a start
   a.declared = "a";
@@ -72,12 +71,12 @@ let
 in
 testers.testEqualContents {
   assertion = "Cookies change only where declared";
-  expected = ./cookies.txt;
+  expected = ./expected.txt;
   actual = runCommand "actual.txt" { nativeBuildInputs = [ python3 ]; } ''
     cases=${(formats.json { }).generate "cases.json" cases}
-    HOME=$PWD CASES=$cases EXPECTED=${./cookies.txt} \
-      ${typescript}/node_modules/.bin/vitest run --root ${typescript} cookie
+    CASES=$cases EXPECTED=${./expected.txt} \
+      ${checks.vitest "cookie"}
 
-    python ${./cookies.py} ${tool} $cases > "$out"
+    python ${./test.py} ${tool} $cases > "$out"
   '';
 }
