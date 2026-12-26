@@ -28,6 +28,7 @@ nix run ./dev#compare -- origin/main
 Do not edit `data/` by hand. It is generated, on `x86_64-linux` only:
 
 ```sh
+nix run ./dev#catalog -- waterfox # only for the newest Waterfox
 nix run .#generate
 ```
 

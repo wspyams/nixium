@@ -23,6 +23,7 @@ jobs:
             command: |
               nix flake update
               nix flake update --flake ./dev
+              nix run ./dev#catalog -- waterfox
               nix run .#generate
             versions: nix eval --json .#generate.versions
           - name: extensions

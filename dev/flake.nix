@@ -61,7 +61,7 @@
         // {
           extensions = pkgs.linkFarm "extensions" extensions;
 
-          # What `generator` can do for the catalog: `nix run ./dev#catalog -- --help`
+          # All that `generator` can do, such as for the catalog: `nix run ./dev#catalog -- --help`
           catalog = pkgs.callPackage ../generator/package.nix { };
 
           plan = pkgs.writeShellApplication {

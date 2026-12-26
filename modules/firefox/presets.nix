@@ -11,6 +11,13 @@ in
         Value = "blocked";
         Locked = true;
       }) (lib.intersectAttrs specs.policies.AIControls.options blocked);
+      waterfox.preferences."waterfox.search.disableAIFeatures" = true;
+    };
+
+    promotions = {
+      description = "Whether to have advertisements and announcements of the project behind the browser.";
+      except = [ ];
+      waterfox.preferences."waterfox.blocker.allowSearchPartnerAds" = false;
     };
 
     telemetry = {
@@ -18,6 +25,7 @@ in
       # They are built without telemetry
       except = [
         "librewolf"
+        "waterfox"
         "zen"
       ];
       firefox = {

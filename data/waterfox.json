@@ -1,0 +1,8 @@
+{
+  "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
+  "sha512": {
+    "aarch64-linux": "108f1c1c5941585b26047f0930590131dab76097d2d3968d1a39e88c843af5aa1c69ebb6dc7ea3c6a8c899c6c340952761b587b500f4b1d350989724300e0c56",
+    "x86_64-linux": "18a240ded5c17fe5297747186e55ae8afc9eb7d44c28a1478795962ce239523bda23303d7c2e808d32ddfea350620686c310ecaabc9f4fed1e73e525607cf00d"
+  },
+  "version": "6.7.10"
+}

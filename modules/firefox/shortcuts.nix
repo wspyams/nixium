@@ -70,6 +70,16 @@ in
             "zen.tabs.vertical.right-side"
             "Whether the tabs are on the right side of the window."
           ];
+
+          # Waterfox
+          statusBar = [
+            "browser.statusbar.enabled"
+            "Whether to show the status bar."
+          ];
+          "tabs.tree" = [
+            "browser.tabs.verticalTabs.tree.enabled"
+            "Whether tabs are below the one that opened them. This needs `tabs.vertical`."
+          ];
         }
         // lib.optionalAttrs (id != "zen") {
           "tabs.vertical" = [
@@ -134,8 +144,27 @@ in
               "zen.view.use-single-toolbar" = config.layout == "single";
             }
           )
+          ++ lib.optional (id == "waterfox") (
+            mkIf (config.style != null) {
+              "browser.nova.enabled" = config.style == "nova";
+              "browser.theme.waterfox.browserStyle" = config.style;
+            }
+          )
         );
       };
+    };
+  }
+  // lib.optionalAttrs (id == "waterfox") {
+    style = mkOption {
+      type = types.nullOr (
+        types.enum [
+          "nova"
+          "photon"
+          "proton"
+        ]
+      );
+      default = null;
+      description = "The look of the interface.";
     };
   }
   // lib.optionalAttrs (id == "zen") {

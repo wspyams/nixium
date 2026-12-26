@@ -15,6 +15,8 @@ use crate::spec::{Choice, Kind, Spec, one_line};
 
 const SCHEMA: &str = "modules/policies/policies-schema.json";
 const SETTINGS: &str = "chrome/browser/content/browser/preferences/";
+const WATERFOX_SETTINGS: &str = "chrome/browser/content/browser/waterfox/settings/";
+const DEFAULTS: &str = "defaults/preferences/";
 const ZEN_SETTINGS: &str = "zen-settings-window.xhtml";
 const WINDOW: &str = "chrome/browser/content/browser/browser.xhtml";
 
@@ -111,7 +113,7 @@ pub fn policies(directory: &Path) -> Result<Policies> {
         .collect())
 }
 
-/// Firefox ESR has a schema without descriptions
+/// Firefox ESR, and Waterfox which is based on it, have a schema without descriptions
 pub fn describe(spec: &mut Spec, newer: &Spec) {
     if spec.caption.is_none() {
         spec.caption.clone_from(&newer.caption);
@@ -147,6 +149,36 @@ fn keys(window: &str) -> BTreeSet<String> {
         .collect()
 }
 
+fn defaults(files: &[String]) -> BTreeMap<String, Value> {
+    let entry =
+        Regex::new(r#"(?m)^\s*pref\(\s*"([^"]+)",\s*(true|false|-?\d+|"(?:[^"\\]|\\.)*")\s*\)"#)
+            .unwrap();
+    files
+        .iter()
+        .flat_map(|file| entry.captures_iter(file))
+        .filter_map(|found| Some((found[1].to_owned(), serde_json::from_str(&found[2]).ok()?)))
+        .collect()
+}
+
+fn choices(page: &str) -> BTreeMap<String, Vec<Choice>> {
+    let part = Regex::new(r#"pref: "([^"]+)"|\soptions: \[([^\]]*)\]"#).unwrap();
+    let option = Regex::new(r#"value: (\d+),\s*l10nId: "([^"]+)""#).unwrap();
+    let mut found = BTreeMap::new();
+    let mut name = None;
+    for part in part.captures_iter(page) {
+        if let Some(preference) = part.get(1) {
+            name = Some(preference.as_str());
+        } else if let Some(name) = name.take() {
+            let choices = option.captures_iter(&part[2]).map(|option| Choice {
+                value: option[1].parse::<i64>().unwrap().into(),
+                caption: option[2].to_owned(),
+            });
+            found.insert(name.to_owned(), choices.collect());
+        }
+    }
+    found
+}
+
 pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Browser> {
     let constant = Regex::new(r#"const ([A-Z_]+) =\s*"([^"]+)""#).unwrap();
     let entry = Regex::new(r#"\{\s*id: (?:"([^"]+)"|([A-Z_]+)),\s*type: "(bool|int|string|file)""#)
@@ -157,20 +189,28 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
         .file_names()
         .map(|name| Ok(name?.into_owned()))
         .collect::<Result<_>>()?;
-    let mut page = String::new();
-    for file in files.iter().filter(|file| file.starts_with(SETTINGS)) {
-        archive.by_name(file)?.read_to_string(&mut page)?;
-    }
+    let mut read = |wanted: &str| {
+        files
+            .iter()
+            .filter(|file| file.contains(wanted))
+            .map(|file| {
+                let mut text = String::new();
+                archive.by_name(file)?.read_to_string(&mut text)?;
+                Ok(text)
+            })
+            .collect::<Result<Vec<_>>>()
+    };
 
-    let mut names = computed.clone();
-    names.extend(
-        constant
-            .captures_iter(&page)
-            .map(|found| (found[1].to_owned(), found[2].to_owned())),
-    );
-    let mut preferences: BTreeMap<_, _> = entry
-        .captures_iter(&page)
-        .map(|found| {
+    let mut preferences = BTreeMap::new();
+    for pages in [read(SETTINGS)?, read(WATERFOX_SETTINGS)?] {
+        let page = pages.concat();
+        let mut names = computed.clone();
+        names.extend(
+            constant
+                .captures_iter(&page)
+                .map(|found| (found[1].to_owned(), found[2].to_owned())),
+        );
+        preferences.extend(entry.captures_iter(&page).map(|found| {
             let kind = match &found[3] {
                 "bool" => Kind::Boolean,
                 "int" => Kind::Integer,
@@ -181,26 +221,46 @@ pub fn read(directory: &Path, computed: &BTreeMap<String, String>) -> Result<Bro
                 None => names[&found[2]].clone(),
             };
             (name, Spec::from(kind))
-        })
-        .collect();
+        }));
+    }
 
     // A switch of this page has other attributes too, unless it is for a boolean
     let switch = Regex::new(r#"data-pref="([^"]+)"/>"#).unwrap();
-    let mut page = String::new();
-    for file in files.iter().filter(|file| file.ends_with(ZEN_SETTINGS)) {
-        archive.by_name(file)?.read_to_string(&mut page)?;
-    }
-    for found in switch.captures_iter(&page) {
+    let zen = read(ZEN_SETTINGS)?.concat();
+    for found in switch.captures_iter(&zen) {
         preferences
             .entry(found[1].to_owned())
             .or_insert(Spec::from(Kind::Boolean));
     }
 
-    let mut keys = BTreeSet::new();
-    if !page.is_empty() {
-        let mut window = String::new();
-        archive.by_name(WINDOW)?.read_to_string(&mut window)?;
-        keys = self::keys(&window);
+    let keys = if zen.is_empty() {
+        BTreeSet::new()
+    } else {
+        keys(&read(WINDOW)?.concat())
+    };
+
+    let waterfox = read(WATERFOX_SETTINGS)?.concat();
+    for (name, value) in defaults(&read(DEFAULTS)?) {
+        if waterfox.contains(&format!("\"{name}\"")) {
+            let kind = match value {
+                Value::Bool(_) => Kind::Boolean,
+                Value::Number(_) => Kind::Integer,
+                _ => Kind::String,
+            };
+            preferences.entry(name).or_insert(Spec::from(kind)).default = Some(value);
+        }
+    }
+    for (name, choices) in choices(&waterfox) {
+        if let Some(spec) = preferences.get_mut(&name) {
+            let labels = choices
+                .iter()
+                .map(|choice| (choice.caption.as_str(), &choice.value));
+            spec.names = names::clean("", labels);
+            spec.values = choices;
+            for choice in &mut spec.values {
+                choice.caption.clear();
+            }
+        }
     }
 
     Ok(Browser {

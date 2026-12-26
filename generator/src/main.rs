@@ -14,6 +14,7 @@ mod script;
 mod spec;
 mod tree;
 mod vivaldi;
+mod waterfox;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -38,6 +39,12 @@ enum Args {
         /// Directory to write
         #[arg(default_value = "data")]
         out: PathBuf,
+    },
+    /// Writes the version of Waterfox that is the newest, which `browsers` then reads
+    Waterfox {
+        /// File to write
+        #[arg(default_value = "data/waterfox.json")]
+        file: PathBuf,
     },
     /// Writes the settings of extensions
     Extensions {
@@ -97,9 +104,11 @@ fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&str, Polici
         }
     }
     let newer = templates["firefox"].clone();
-    for (name, spec) in templates.get_mut("firefox-esr").unwrap() {
-        if let Some(newer) = newer.get(name) {
-            firefox::describe(spec, newer);
+    for browser in ["firefox-esr", "waterfox"] {
+        for (name, spec) in templates.get_mut(browser).unwrap() {
+            if let Some(newer) = newer.get(name) {
+                firefox::describe(spec, newer);
+            }
         }
     }
     Ok(templates)
@@ -108,6 +117,7 @@ fn templates(sources: &BTreeMap<String, Source>) -> Result<BTreeMap<&str, Polici
 fn main() -> Result<()> {
     match Args::parse() {
         Args::Browsers { sources, out } => browsers(&sources, &out),
+        Args::Waterfox { file } => write(&file, waterfox::newest()?),
         Args::Extensions {
             update,
             definitions,

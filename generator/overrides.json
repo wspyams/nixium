@@ -56,6 +56,11 @@
       "zen.view.compact.enable-at-startup": "boolean",
       "zen.view.sidebar-expanded": "boolean",
       "zen.view.use-single-toolbar": "boolean"
+    },
+    "waterfox": {
+      "browser.theme.waterfox.browserStyle": "string",
+      "browser.theme.waterfox.color": "string",
+      "browser.theme.waterfox.mode": "string"
     }
   },
   "disabledFlags": {
