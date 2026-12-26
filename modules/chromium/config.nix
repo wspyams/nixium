@@ -137,7 +137,7 @@ in
       pkgs.jq
     ]
     ++ lib.optional (databases != { }) (pkgs.callPackage ./storage/package.nix { })
-    ++ lib.optional hasIndexedDB (pkgs.callPackage ./storage/package.nix { indexedDB = true; });
+    ++ lib.optional hasIndexedDB (pkgs.callPackage ./storage/package.nix { name = "indexeddb"; });
     text = ''
       desired=${desired}
       dir=${

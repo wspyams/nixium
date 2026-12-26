@@ -1,31 +1,33 @@
 {
-  indexedDB ? false,
+  name ? "storage",
   leveldb,
   lib,
   nlohmann_json,
   snappy,
   stdenv,
 }:
-let
-  name = if indexedDB then "indexeddb" else "storage";
-in
 stdenv.mkDerivation {
   name = "nixium-${name}";
   src = lib.fileset.toSource {
     root = ./.;
-    fileset = lib.fileset.unions [
-      ./storage.h
-      (./. + "/${name}.cc")
-    ];
+    fileset = lib.fileset.unions (
+      [
+        ./storage.h
+        (./. + "/${name}.cc")
+      ]
+      ++ lib.optional (name != "storage") ./text.h
+    );
   };
   buildInputs = [
     leveldb
     nlohmann_json
   ]
-  ++ lib.optional indexedDB snappy;
+  ++ lib.optional (name == "indexeddb") snappy;
   buildPhase = ''
     runHook preBuild
-    $CXX -std=c++20 -O2 -Wall -Wextra ${name}.cc -lleveldb ${lib.optionalString indexedDB "-lsnappy"} \
+    $CXX -std=c++20 -O2 -Wall -Wextra ${name}.cc -lleveldb ${
+      lib.optionalString (name == "indexeddb") "-lsnappy"
+    } \
       -o nixium-${name}
     runHook postBuild
   '';
