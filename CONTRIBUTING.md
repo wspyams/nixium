@@ -18,6 +18,12 @@ nix fmt
 nix flake check ./dev
 ```
 
+The checks of a pull request leave out what it cannot affect. To see what is left:
+
+```sh
+nix run ./dev#plan -- origin/main
+```
+
 Do not edit `data/` by hand. It is generated, on `x86_64-linux` only:
 
 ```sh

@@ -5,33 +5,79 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
+  schedule:
+    - cron: "43 3 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.ref }}
+  # A push to `main` is only compared with the one before, so another does not replace it
+  group: check-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  modules:
-    name: Modules (${{ matrix.runner }})
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      checks: read
+      contents: read
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      data: ${{ steps.plan.outputs.data }}
+      definitions: ${{ steps.plan.outputs.definitions }}
+      tests: ${{ steps.plan.outputs.tests }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Find what the changes can affect
+        id: plan
+        shell: bash # with `pipefail`, which the default does not have
+        env:
+          BASE: >-
+            ${{ github.event_name == 'pull_request' && 'HEAD^'
+            || github.event_name == 'push' && github.event.before
+            || github.ref != 'refs/heads/main' && 'origin/main' || '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A test that did not change since a commit that failed can be what failed
+          everything=yes
+          if commit=$(git merge-base HEAD "$BASE") &&
+            result=$(gh api "repos/$GITHUB_REPOSITORY/commits/$commit/check-runs?check_name=required" \
+              --jq '.check_runs[0].conclusion') && [ "$result" = success ]; then
+            everything=
+          fi
+          nix run ./dev#plan -- "$BASE" "$everything" | tee --append "$GITHUB_OUTPUT"
+
+  tests:
+    name: ${{ matrix.name }}
+    needs: plan
+    if: needs.plan.outputs.tests != '[]'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+        include: ${{ fromJSON(needs.plan.outputs.tests) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - run: nix flake check ./dev --print-build-logs
+      - run: xargs nix build --no-link --print-build-logs --keep-going --max-jobs 2 <<< "$TESTS"
+        env:
+          TESTS: ${{ matrix.tests }}
 
   data:
     name: Data
+    needs: plan
+    if: needs.plan.outputs.data != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -48,26 +94,12 @@ jobs:
             data/policies "$RUNNER_TEMP/data/policies"
           diff --unified data/tracked.json "$RUNNER_TEMP/data/tracked.json"
 
-  browsers:
-    name: Browsers (${{ matrix.engine }})
+  # Without `plan`, because a pull request can change what that says
+  names:
+    name: Names and IDs of extensions
+    if: github.ref != 'refs/heads/main' # reviewed by then
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, firefox] # apart, because all of them do not fit on the disk
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
-      - name: Let every browser read the storage that nixium writes
-        run: nix build "./dev#storage-in-${{ matrix.engine }}-browsers" --keep-going --no-link --print-build-logs
-
-  extensions:
-    name: Extensions
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,45 +107,48 @@ jobs:
           persist-credentials: false
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
       - name: Compare the names and IDs with those before, and new ones with addons.mozilla.org
-        if: github.event_name != 'push' # reviewed by then
         shell: bash # with `pipefail`, which the default does not have
         env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^' || 'origin/main' }}
           # An ID decides what runs in a browser, so only a person can let one change. Only the run that
           # the label starts allows it: after another push, it has to be set again
           ALLOW_CHANGES: ${{ github.event.action == 'labeled' && github.event.label.name == 'extension-ids' || '' }}
         run: |
           before="$RUNNER_TEMP/before"
-          git worktree add "$before" HEAD^
+          git worktree add "$before" "$(git merge-base HEAD "$BASE")"
           # The check as it was, so that a pull request cannot turn it off
           checker="$before/dev"
           if [ ! -e "$before/data/extensions.json" ]; then checker=./dev; fi
           nix run "$checker#catalog" -- check "$before" ${ALLOW_CHANGES:+--allow-changes} |
             tee --append "$GITHUB_STEP_SUMMARY"
-      - name: Compare changed settings with the extensions, and try them in Firefox
+
+  settings:
+    name: Settings of extensions
+    needs: plan
+    if: needs.plan.outputs.definitions != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Compare the settings with the source of the extensions
+        env:
+          DEFINITIONS: ${{ needs.plan.outputs.definitions }}
         run: |
-          mapfile -t changed < <(
-            git diff --name-only --diff-filter=d HEAD^ -- extensions | sed 's/json$/nix/' | sort --unique
-          )
-          files=("${changed[@]}")
-          # These decide what is read from all of them
-          if ! git diff --quiet HEAD^ -- generator modules/common/{catalog,definition,read-definition}.nix; then
-            files=(extensions/*.nix)
-          fi
-          if [ ${#files[@]} -eq 0 ]; then exit 0; fi
-          nix run .#extension -- "${files[@]}"
+          xargs nix run .#extension -- <<< "$DEFINITIONS"
           git add extensions
           git diff --cached --exit-code
-          if [ ${#changed[@]} -eq 0 ]; then exit 0; fi
-          names=("${changed[@]##*/}")
-          names=("${names[@]%.nix}")
-          nix build --no-link --print-build-logs --keep-going --max-jobs 2 "${names[@]/#/./dev#extension-}"
 
   required:
     if: always()
-    needs: [modules, data, browsers, extensions]
+    needs: [plan, tests, data, names, settings]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: test "$RESULTS" = "success success success success"
-        env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+      # The others are only skipped because `plan` says so, or because it failed, and `names` on `main`
+      - if: >-
+          needs.plan.result != 'success' || contains(needs.*.result, 'failure')
+          || contains(needs.*.result, 'cancelled')
+        run: exit 1

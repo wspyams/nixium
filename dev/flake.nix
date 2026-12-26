@@ -18,7 +18,7 @@
   };
 
   outputs =
-    { nixpkgs, ... }@inputs:
+    { nixpkgs, self, ... }@inputs:
     let
       withoutFlakes = import ../default.nix;
       nixium = (import ../flake.nix).outputs (withoutFlakes.sources // { inherit nixpkgs; });
@@ -53,26 +53,58 @@
             inherit pkgs;
             inherit (withoutFlakes) sources;
           };
-          browsers = import ../browsers { inherit lib; };
           tests = import ./browsers arguments;
           extensions = import ./extensions arguments;
         in
         lib.mapAttrs' (name: lib.nameValuePair "storage-in-${name}") tests
-        // lib.genAttrs' [ "chromium" "firefox" ] (
-          engine:
-          lib.nameValuePair "storage-in-${engine}-browsers" (
-            pkgs.linkFarm "storage-in-${engine}-browsers" (
-              lib.filterAttrs (name: _: browsers.${name}.engine == engine) tests
-            )
-          )
-        )
         // lib.mapAttrs' (name: lib.nameValuePair "extension-${name}") extensions
         // {
           extensions = pkgs.linkFarm "extensions" extensions;
 
           # What `generator` can do for the catalog: `nix run ./dev#catalog -- --help`
           catalog = pkgs.callPackage ../generator/package.nix { };
+
+          # What the jobs of the CI are for a change since a commit
+          plan = pkgs.writeShellApplication {
+            name = "plan";
+            runtimeInputs = [
+              pkgs.git
+              pkgs.jq
+            ];
+            text = lib.readFile ./ci/plan.sh;
+          };
         }
       );
+
+      jobs =
+        let
+          job = runner: prefix: tests: {
+            inherit runner;
+            tests = lib.mapAttrs' (name: test: lib.nameValuePair (prefix + name) test.drvPath) tests;
+          };
+          packages = self.packages.x86_64-linux;
+          testsIn =
+            engine:
+            lib.mapAttrs (name: _: packages."storage-in-${name}") (
+              lib.filterAttrs (_: browser: browser.engine == engine) (import ../browsers { inherit lib; })
+            );
+        in
+        {
+          x86_64-linux = {
+            "Modules (x86_64-linux)" = job "ubuntu-24.04" "checks.x86_64-linux." self.checks.x86_64-linux;
+            # Apart, because all browsers do not fit on the disk
+            "Browsers (chromium)" = job "ubuntu-24.04" "storage-in-" (testsIn "chromium");
+            "Browsers (firefox)" = job "ubuntu-24.04" "storage-in-" (testsIn "firefox");
+            Extensions = job "ubuntu-24.04" "" (
+              lib.filterAttrs (name: _: lib.hasPrefix "extension-" name) packages
+            );
+          };
+          aarch64-linux."Modules (aarch64-linux)" =
+            job "ubuntu-24.04-arm" "checks.aarch64-linux."
+              self.checks.aarch64-linux;
+          aarch64-darwin."Modules (aarch64-darwin)" =
+            job "macos-15" "checks.aarch64-darwin."
+              self.checks.aarch64-darwin;
+        };
     };
 }

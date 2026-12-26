@@ -230,7 +230,7 @@ in
       ];
     # The whole engine of the user
     assert !((enforced twoDefaults).brave ? DefaultSearchProviderSuggestURL);
-    assert lib.importJSON (recommended systemAndUser) == lib.importJSON (recommended system);
+    assert recommended systemAndUser == recommended system;
     # Only where the machine sets the policy
     assert systemAndUser.programs.nixium.brave.resetsSearch;
     assert !homeManagerAlone.programs.nixium.brave.resetsSearch;
@@ -288,16 +288,29 @@ in
         builtins.toJSON (lib.mapAttrs (_: f: f.source) hjemAlone.hjem.users.alice.xdg.config.files)
       );
     };
-
+}
+// lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
   formatting =
+    let
+      isFormatted =
+        file:
+        lib.any file.hasExt [
+          "nix"
+          "rs"
+          "sh"
+          "yml"
+        ];
+      source = lib.fileset.toSource {
+        root = ../..;
+        fileset = lib.fileset.fileFilter isFormatted ../..;
+      };
+    in
     pkgs.runCommand "nixium-formatting"
       { nativeBuildInputs = [ nixium.formatter.${pkgs.stdenv.hostPlatform.system} ]; }
       ''
-        cp -r --no-preserve=mode ${../..} source
+        cp -r --no-preserve=mode ${source} source
         cd source
         treefmt --ci
         touch "$out"
       '';
-}
-// lib.optionalAttrs pkgs.stdenv.hostPlatform.isx86_64 {
 }
