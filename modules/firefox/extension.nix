@@ -38,7 +38,7 @@ in
     settings = mkOption {
       type = types.attrsOf types.anything;
       default = { };
-      description = "Managed storage, for extensions that support it.";
+      description = "Managed storage, for extensions that support it. Others need `storage`.";
     };
   };
 }

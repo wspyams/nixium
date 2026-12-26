@@ -52,11 +52,16 @@ let
                 inherit xpi;
                 pinned = true;
                 settings.theme = null;
+                storage.sync.theme = {
+                  brightness = 80;
+                  name = "\"); */";
+                };
               };
               profileSettings.work = {
                 bookmarksBar.show = false;
                 startup = "home";
                 preferences."browser.ai.control.smartWindow" = "enabled";
+                extensions.${id}.storage.sync.theme.brightness = 70;
               };
             };
             librewolf = {
@@ -104,6 +109,12 @@ let
     ;
 
   controls = Value: Locked: { inherit Locked Value; };
+  theme = brightness: {
+    ${id}.sync.theme = {
+      inherit brightness;
+      name = "\"); */";
+    };
+  };
 in
 assert !(librewolf ? telemetry);
 testers.testEqualContents {
@@ -159,6 +170,14 @@ testers.testEqualContents {
           };
         }
       };"
+      "const declared = JSON.parse(${
+        builtins.toJSON (
+          builtins.toJSON {
+            shared = theme 80;
+            profiles.work = theme 70;
+          }
+        )
+      });"
     ]
     {
       extraAutoConfig = "pref(\"general.config.sandbox_enabled\", false);\n";
@@ -215,7 +234,7 @@ testers.testEqualContents {
     show() {
       jq 'del(.extraPoliciesFiles, .extraPrefsFiles)' "$1"
       jq -r '.extraPoliciesFiles[]?' "$1" | xargs -r cat
-      jq -r '.extraPrefsFiles[]' "$1" | xargs cat | grep '^const [a-z]* = [1{].*;$' | jq -Rs 'split("\n")[:-1]'
+      jq -r '.extraPrefsFiles[]' "$1" | xargs cat | grep -E '^const [a-z]* = ([1{]|JSON).*;$' | jq -Rs 'split("\n")[:-1]'
     }
     { show ${firefox.finalPackage}; show ${librewolf.finalPackage}; } | jq -s --sort-keys '
       .[0].extraPolicies.ExtensionSettings["${id}"].install_url = "file://extension.xpi"

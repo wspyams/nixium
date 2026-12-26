@@ -70,6 +70,17 @@ let
         WebSuggestions = "browser.urlbar.suggest.quicksuggest.all";
       };
   profiles = lib.mapAttrs (_: preferencesOf) config.profileSettings;
+
+  storageOf = lib.mapAttrs (_: ext: declared ext.storage);
+  storage = rec {
+    shared = storageOf config.extensions;
+    profiles = lib.mapAttrs (
+      _: profile: lib.recursiveUpdate shared (storageOf profile.extensions)
+    ) config.profileSettings;
+  };
+  hasStorage = lib.any (ext: ext != { }) (
+    lib.concatMap lib.attrValues ([ storage.shared ] ++ lib.attrValues storage.profiles)
+  );
 in
 {
   allPolicies = mergePolicies false ([ presetPolicies ] ++ policies);
@@ -134,14 +145,24 @@ in
     in
     {
       extraPolicies = removeAttrs all (lib.optional replaced "DisplayBookmarksToolbar");
-      extraPrefsFiles = old.extraPrefsFiles or [ ] ++ [
-        (pkgs.writeText "nixium-preferences.js" ''
-          {
-          const shared = ${builtins.toJSON shared};
-          const profiles = ${builtins.toJSON profiles};
-          ${lib.readFile ../scripts/firefox-preferences.js}}
-        '')
-      ];
+      extraPrefsFiles =
+        old.extraPrefsFiles or [ ]
+        ++ [
+          (pkgs.writeText "nixium-preferences.js" ''
+            {
+            const shared = ${builtins.toJSON shared};
+            const profiles = ${builtins.toJSON profiles};
+            ${lib.readFile ../scripts/firefox-preferences.js}}
+          '')
+        ]
+        ++ lib.optional hasStorage (
+          pkgs.writeText "nixium-storage.js" ''
+            {
+            const declared = JSON.parse(${builtins.toJSON (builtins.toJSON storage)});
+            ${lib.readFile ../scripts/firefox-merge.js}
+            ${lib.readFile ../scripts/firefox-storage.js}}
+          ''
+        );
     }
     // lib.optionalAttrs (removed != [ ] && old ? extraPoliciesFiles) {
       extraPoliciesFiles = map (
@@ -152,8 +173,8 @@ in
         ''
       ) old.extraPoliciesFiles;
     }
-    // lib.optionalAttrs (profiles != { }) {
-      # The sandbox of these files hides which profile is running
+    // lib.optionalAttrs (profiles != { } || hasStorage) {
+      # The sandbox of these files hides which profile is running, and the storage of extensions
       extraAutoConfig = old.extraAutoConfig or "" + ''
         pref("general.config.sandbox_enabled", false);
       '';

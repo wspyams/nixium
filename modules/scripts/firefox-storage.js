@@ -1,0 +1,185 @@
+// `declared` and `firefox-merge.js` come before this file. Their names are only visible in it.
+const start = () => {
+  Cu.importGlobalProperties(["IOUtils", "PathUtils"]);
+  const load = (module) => ChromeUtils.importESModule(`resource://gre/modules/${module}.sys.mjs`);
+  const { ExtensionParent } = load("ExtensionParent");
+  const { ExtensionStorageIDB } = load("ExtensionStorageIDB");
+  const { extensionStorageSync } = load("ExtensionStorageSync");
+
+  const { currentProfile } = Cc["@mozilla.org/toolkit/profile-service;1"].getService(
+    Ci.nsIToolkitProfileService,
+  );
+  const storage = own(declared.profiles, currentProfile?.name) ?? declared.shared;
+
+  const read = async (path) => {
+    if (!(await IOUtils.exists(path))) return {};
+    const data = await IOUtils.readJSON(path).catch(() => null);
+    if (kindOf(data) === "object") return data;
+    await IOUtils.move(path, `${path}.corrupt`);
+    return {};
+  };
+  const write = (path, data) =>
+    IOUtils.writeJSON(path, data, { tmpPath: `${path}.new`, flush: true });
+
+  // What was declared last time. A change writes it before and after, so that a kill in between
+  // leaves both the old and the new values known.
+  const statePath = PathUtils.join(PathUtils.profileDir, "nixium-storage.json");
+  const loaded = read(statePath);
+  let saved = Promise.resolve();
+  const save = (state, id, name, sets) => {
+    if (isEqual(own(own(state, id) ?? {}, name), sets)) return saved;
+    state[id] = { ...own(state, id), [name]: sets };
+    const saving = saved.then(() => write(statePath, state));
+    saved = saving.catch(() => {});
+    return saving;
+  };
+
+  const areas = {
+    local: async (extension) => {
+      // This also moves data from the file that older versions of the browser used.
+      const { backendEnabled } = await ExtensionStorageIDB.selectBackend({ extension });
+      if (!backendEnabled) throw new Error("the database is not in use");
+      const database = await ExtensionStorageIDB.open(
+        ExtensionStorageIDB.getStoragePrincipal(extension),
+        extension.hasPermission("unlimitedStorage"),
+      );
+      return {
+        get: (keys) => database.get(keys),
+        // In one transaction, because a page of the extension can write at any time.
+        change: async (keys, changesOf) => {
+          const [name] = database.objectStoreNames;
+          const transaction = database.transaction(name, "readwrite");
+          const completed = transaction.promiseComplete();
+          const changes = {};
+          try {
+            const store = transaction.objectStore(name);
+            const values = [];
+            for (const key of keys) values.push([key, await store.get(key)]);
+            const before = Object.fromEntries(values);
+            for (const [key, newValue] of changesOf(before)) {
+              if (newValue === undefined) await store.delete(key);
+              else await store.put(newValue, key);
+              changes[key] = { oldValue: before[key], newValue };
+            }
+          } catch (error) {
+            completed.catch(() => {});
+            transaction.abort();
+            throw error;
+          }
+          await completed;
+          if (!isEmpty(changes)) ExtensionStorageIDB.notifyListeners(extension.id, changes);
+        },
+      };
+    },
+    sync: (extension) => ({
+      get: (keys) => extensionStorageSync.get(extension, keys),
+      change: async (keys, changesOf) => {
+        const changes = changesOf(await extensionStorageSync.get(extension, keys));
+        const changed = changes.filter(([, value]) => value !== undefined);
+        const removed = changes.filter(([, value]) => value === undefined);
+        if (changed.length > 0)
+          await extensionStorageSync.set(extension, Object.fromEntries(changed));
+        if (removed.length > 0)
+          await extensionStorageSync.remove(extension, removed.map(([key]) => key));
+      },
+    }),
+  };
+
+  // Adds the values that are not in the backup yet, and returns all of it.
+  const backUp = async (path, values) => {
+    const backup = await read(path);
+    const added = values.filter(
+      ([key, value]) => !Object.hasOwn(backup, key) && isJSON(value),
+    );
+    if (added.length === 0) return backup;
+    const all = { ...backup, ...Object.fromEntries(added) };
+    await IOUtils.makeDirectory(PathUtils.parent(path), { permissions: 0o700 });
+    await write(path, all);
+    return all;
+  };
+
+  const apply = async (extension, name) => {
+    const state = await loaded;
+    const { id } = extension;
+    const previous = [own(own(state, id) ?? {}, name) ?? []]
+      .flat()
+      .filter((set) => kindOf(set) === "object");
+    const wanted = own(own(storage, id) ?? {}, name) ?? {};
+    const keys = Object.keys(Object.assign({}, ...previous, wanted));
+    if (keys.length === 0) return;
+
+    const area = await areas[name](extension);
+    const find = (before) => changesOf(before, previous, wanted, name);
+    const before = await area.get(keys);
+    const found = find(before);
+    const kept = new Set();
+    if (found.length > 0) {
+      const backup = await backUp(
+        PathUtils.join(PathUtils.profileDir, "nixium-backup", `${id}.${name}.json`),
+        found.map(([key]) => [key, own(before, key)]).filter(([, value]) => value !== undefined),
+      );
+      const isKnown = previous.some((set) => isEqual(set, wanted));
+      await save(state, id, name, isKnown ? previous : [...previous, wanted]);
+      // The extension can have changed something since then.
+      await area.change(keys, (before) =>
+        find(before).filter(([key]) => {
+          const isSafe = own(before, key) === undefined || Object.hasOwn(backup, key);
+          if (!isSafe) kept.add(key);
+          return isSafe;
+        }),
+      );
+    }
+
+    await save(state, id, name, [
+      ...previous.map((set) => pick(set, (key) => kept.has(key))).filter((set) => !isEmpty(set)),
+      pick(wanted, (key) => !kept.has(key)),
+    ]);
+    if (kept.size > 0) throw new Error(`${name}: no backup of ${[...kept].join(", ")}`);
+  };
+
+  // An update can start the extension again before this is done.
+  const running = new Map();
+  const applyAll = (extension) => {
+    const applied = Promise.resolve(running.get(extension.id)).then(() => applyAreas(extension));
+    running.set(extension.id, applied);
+    return applied;
+  };
+  const applyAreas = async (extension) => {
+    const results = await Promise.allSettled(
+      Object.keys(areas).map((name) => apply(extension, name)),
+    );
+    for (const { reason } of results)
+      if (reason)
+        Cu.reportError(`nixium: could not change the storage of ${extension.id}: ${reason}`);
+  };
+
+  ExtensionParent.apiManager.on("startup", (_, extension) => {
+    if (!extension.hasPermission("storage")) return;
+
+    // The background scripts wait, because they read the storage when they start.
+    const { emit, runManifest } = extension;
+    if (extension.startupReason !== "APP_STARTUP") {
+      const applied = applyAll(extension);
+      extension.runManifest = async (manifest) => {
+        await applied;
+        if (!extension.hasShutdown) await runManifest.call(extension, manifest);
+      };
+    } else if (!extension.updateReason) {
+      // The rest does not wait, so that an ad blocker does not miss the first requests. After an
+      // update nothing could wait alone, so the values follow at the next start.
+      const applied = applyAll(extension);
+      extension.emit = (event, ...values) => {
+        const send = () => emit.call(extension, event, ...values);
+        return event === "start-background-script" ? applied.then(send) : send();
+      };
+    }
+  });
+};
+
+// The add-on manager is ready then, and no extension has started yet.
+const topic = "profile-after-change";
+const observer = () => {
+  Services.obs.removeObserver(observer, topic);
+  start();
+};
+Services.obs.addObserver(observer, topic);

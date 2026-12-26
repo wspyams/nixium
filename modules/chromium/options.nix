@@ -15,7 +15,7 @@ let
     mkSettings
     ;
 
-  storage = lib.modules.importApply ./storage/options.nix { inherit json; };
+  storage = lib.modules.importApply ../common/storage.nix { inherit json; };
 
   preferenceOptions = {
     preferences = mkSettings specs.preferences ''

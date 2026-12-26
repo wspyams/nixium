@@ -2,6 +2,7 @@
   callPackage,
   formats,
   lib,
+  nodejs,
   python3,
   runCommand,
   testers,
@@ -142,6 +143,11 @@ let
       fails = true;
     };
   };
+
+  merges = removeAttrs cases [
+    "corrupt"
+    "locked"
+  ];
 in
 testers.testEqualContents {
   assertion = "The storage of an extension changes only where declared";
@@ -158,10 +164,14 @@ testers.testEqualContents {
       {
         nativeBuildInputs = [
           (python3.withPackages (python: [ python.plyvel ]))
+          nodejs
           util-linux
         ];
       }
       ''
+        node --input-type=module --eval "$(cat ${../../modules/scripts/firefox-merge.js} ${./merge.js})" \
+          ${json.generate "merges.json" merges}
+
         python ${./storage.py} ${tool} ${json.generate "cases.json" cases} > "$out"
       '';
 }

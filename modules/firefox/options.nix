@@ -20,6 +20,17 @@ let
     mkSettings
     ;
 
+  storage = lib.modules.importApply ../common/storage.nix {
+    inherit json;
+    note = ''
+      Values are also merged when the extension is enabled or updated. When an update is installed at
+      a start, they follow at the next one.
+
+      With this, configuration files of the browser such as `librewolf.overrides.cfg` run with full
+      access to it.
+    '';
+  };
+
   preferenceOptions = {
     preferences = mkSettings specs.preferences ''
       Settings of a profile. They can be changed in the browser, until it starts again. A policy that
@@ -52,7 +63,16 @@ let
         };
       })
     ];
-    options = preferenceOptions;
+    options = preferenceOptions // {
+      extensions = mkOption {
+        type = types.attrsOf (types.submodule storage);
+        default = { };
+        description = ''
+          Storage of extensions in this profile, by ID. It goes before that of all profiles. An entry
+          does not install the extension.
+        '';
+      };
+    };
     config._module.args = { inherit pkgs; };
   };
 in
@@ -104,7 +124,12 @@ in
     };
 
     extensions = mkOption {
-      type = types.attrsOf (types.submodule ./extension.nix);
+      type = types.attrsOf (
+        types.submodule [
+          ./extension.nix
+          storage
+        ]
+      );
       default = { };
       description = "Extensions to install in every profile, by ID.";
     };
