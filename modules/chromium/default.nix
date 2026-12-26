@@ -7,6 +7,7 @@ in
   imports = [
     ./options.nix
     ./config.nix
+    ./cookies.nix
     (lib.modules.importApply ../common/bookmarks.nix { inherit specs; })
     (lib.modules.importApply ../common/presets.nix {
       inherit id;

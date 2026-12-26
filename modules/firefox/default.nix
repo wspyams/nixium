@@ -7,6 +7,7 @@ in
   imports = [
     ./options.nix
     ./config.nix
+    ./cookies.nix
     containers
     ./css.nix
     ./search.nix

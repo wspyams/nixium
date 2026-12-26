@@ -31,6 +31,10 @@ let
                 };
               };
               ai.enable = false;
+              cookies = {
+                default = "session-only";
+                allow = [ "https://example.org" ];
+              };
               telemetry = false;
               homeButton = true;
               css.interface = "/* text */";
@@ -104,6 +108,7 @@ let
               };
               ai.enable = false;
               searchSuggestions = false;
+              thirdPartyCookies = "block";
               policies.LocalNetworkAccess.Enabled = false;
               extraPreferences."network.lna.enabled" = true;
               preferences = lib.mkDefault {
@@ -149,6 +154,7 @@ testers.testEqualContents {
           SmartTabGroups = controls "blocked" true;
           SpeechRecognition = controls "available" false;
         };
+        Cookies.Allow = [ "https://example.org" ];
         DisableFirefoxStudies = true;
         ExtensionSettings = {
           "other@example.org".installation_mode = "blocked";
@@ -163,6 +169,10 @@ testers.testEqualContents {
         GenerativeAI = {
           Chatbot = true;
           TabGroups = false;
+        };
+        SanitizeOnShutdown = {
+          Cookies = true;
+          Exceptions = [ "https://example.org" ];
         };
         SearchEngines = {
           Add = [
@@ -264,6 +274,10 @@ testers.testEqualContents {
           SmartWindow = controls "blocked" true;
           SpeechRecognition = controls "blocked" true;
           Translations = controls "blocked" true;
+        };
+        Cookies = {
+          Behavior = "reject-foreign";
+          Locked = true;
         };
         ExtensionSettings.${id} = {
           default_area = "menupanel";

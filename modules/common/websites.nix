@@ -4,33 +4,7 @@ let
   inherit (lib) mkOption types;
   inherit (import ./values.nix { inherit lib; }) object;
 
-  # As browsers write it, so without the default port. This leaves out some that are rare: names whose
-  # last part starts with a digit, and most addresses of IPv6
-  origin =
-    types.addCheck types.str (
-      text:
-      let
-        host = "([a-z0-9_-]+\\.)*[a-z_][a-z0-9_-]*|([0-9]{1,3}\\.){3}[0-9]{1,3}|\\[::1]";
-        parts = lib.match "(https?)://(${host})(:([1-9][0-9]{0,4}))?" text;
-        port = lib.last parts;
-      in
-      parts != null
-      && (
-        port == null
-        || (
-          lib.toInt port <= 65535
-          &&
-            port != {
-              http = "80";
-              https = "443";
-            }
-            .${lib.head parts}
-        )
-      )
-    )
-    // {
-      description = "origin of a website, such as `https://example.org`, without a path";
-    };
+  origin = import ./origin.nix { inherit lib; };
 in
 {
   options.websites = mkOption {
@@ -40,7 +14,7 @@ in
         {
           options = {
             origin = mkOption {
-              type = origin;
+              type = origin.type;
               default = name;
               internal = true;
               readOnly = true;

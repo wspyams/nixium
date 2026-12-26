@@ -70,6 +70,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Allow user namespaces, in which the tests of browsers have an /etc of their own
+        if: runner.os == 'Linux'
+        run: sudo sysctl --write kernel.apparmor_restrict_unprivileged_userns=0
       - run: xargs nix build --no-link --print-build-logs --keep-going --max-jobs 2 <<< "$TESTS"
         env:
           TESTS: ${{ matrix.tests }}
