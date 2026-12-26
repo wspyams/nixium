@@ -35,16 +35,30 @@ let
     // lib.mapAttrs (
       _: profile: lib.recursiveUpdate (storageOf config.extensions) (storageOf profile.extensions)
     ) config.profileSettings;
-  directories = {
-    local = "Local Extension Settings";
-    sync = "Sync Extension Settings";
-  };
-  databases = lib.concatMapAttrs (
-    profile:
+  databasesIn =
+    paths:
     lib.concatMapAttrs (
-      extension: lib.mapAttrs' (area: lib.nameValuePair "${profile}/${directories.${area}}/${extension}")
+      profile:
+      lib.concatMapAttrs (
+        extension: areas:
+        lib.mapAttrs' (area: lib.nameValuePair "${profile}/${paths.${area} extension}") (
+          lib.intersectAttrs paths areas
+        )
+      )
+    ) storage;
+  databases = databasesIn {
+    local = extension: "Local Extension Settings/${extension}";
+    sync = extension: "Sync Extension Settings/${extension}";
+  };
+  # Only the unsafe modules have this option. With them, the tool also runs for what is gone
+  hasIndexedDB = lib.any (lib.any (areas: areas ? indexedDB)) (
+    map (profile: map (ext: ext.storage) (lib.attrValues profile.extensions)) (
+      [ config ] ++ lib.attrValues config.profileSettings
     )
-  ) storage;
+  );
+  indexedDB = databasesIn {
+    indexedDB = extension: "IndexedDB/chrome-extension_${extension}_0.indexeddb.leveldb";
+  };
 
   extensionSettings =
     policies.ExtensionSettings or { }
@@ -122,7 +136,8 @@ in
       pkgs.coreutils
       pkgs.jq
     ]
-    ++ lib.optional (databases != { }) (pkgs.callPackage ./storage/package.nix { });
+    ++ lib.optional (databases != { }) (pkgs.callPackage ./storage/package.nix { })
+    ++ lib.optional hasIndexedDB (pkgs.callPackage ./storage/package.nix { indexedDB = true; });
     text = ''
       desired=${desired}
       dir=${
@@ -137,6 +152,13 @@ in
     + lib.optionalString (databases != { }) (
       "storage=${json.generate "nixium-${id}-storage.json" databases}\n"
       + lib.readFile ../scripts/storage.sh
+    )
+    # The same with another tool and a state of its own
+    + lib.optionalString hasIndexedDB (
+      "storage=${json.generate "nixium-${id}-indexeddb.json" indexedDB}\n"
+      + lib.replaceStrings [ "nixium-storage" ] [ "nixium-indexeddb" ] (
+        lib.readFile ../scripts/storage.sh
+      )
     );
   };
 

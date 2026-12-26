@@ -35,6 +35,13 @@ let
     withoutFlakes.nixosModules.default
     ./example.nix
   ];
+  unsafe = nixos [
+    nixium.unsafe.nixosModules.default
+    ./example.nix
+    {
+      programs.nixium.brave.extensions.oboonakemofpalcgghocfoadofidjkkk.storage.indexedDB.a.b.c = 1;
+    }
+  ];
   withHomeManager = nixos [
     home-manager.nixosModules.default
     nixium.nixosModules.default
@@ -92,10 +99,12 @@ in
   presets = pkgs.callPackage ./presets.nix { inherit (withoutFlakes) sources; };
   extension = pkgs.callPackage ./extension.nix { inherit (withoutFlakes) sources; };
   storage = pkgs.callPackage ./storage.nix { };
+  indexeddb = pkgs.callPackage ./indexeddb.nix { };
   firefox = pkgs.callPackage ./firefox.nix { inherit (withoutFlakes) sources; };
 
   modules =
     assert policies system == policies systemWithoutFlakes;
+    assert policies system == policies unsafe;
     assert policies system == policies withHomeManager;
     assert policies system == policies withHjem;
 
