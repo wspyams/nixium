@@ -179,3 +179,27 @@ jobs:
           needs.plan.result != 'success' || contains(needs.*.result, 'failure')
           || contains(needs.*.result, 'cancelled')
         run: exit 1
+
+  # Publishes the browser packages for users. Only `main` builds are pushed, and only the
+  # browser packages, to stay inside Cachix's free 5 GB
+  cache:
+    name: Binary cache
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Set up Cachix
+        if: env.CACHIX_AUTH_TOKEN != ''
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
+        with:
+          name: nixium
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - name: Build the browser packages
+        if: env.CACHIX_AUTH_TOKEN != ''
+        run: nix build --no-link --print-build-logs --keep-going --max-jobs 2 ./dev#browserPackages
