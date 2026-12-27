@@ -1,6 +1,6 @@
 ## Unversioned
 
-- Minor: Halved the options that manuals and searches list, without removing any. (#10)
+- Minor: Manuals and searches list each option once, 4,403 instead of 25,091. All of them still work. (#10)
 
 ## 0.2.0
 

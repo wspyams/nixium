@@ -1,6 +1,5 @@
 {
   name = "Firefox Nightly";
-  variantOf = "firefox";
   engine = "firefox";
   package =
     arguments:

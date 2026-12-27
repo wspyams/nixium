@@ -25,44 +25,53 @@ let
       vendors = data.policies;
       aliases = import ./aliases.nix { inherit lib policies; };
     };
+
+  browsers = import ../../browsers { inherit lib; };
+  hideRepeated = import ./listing.nix { inherit lib; };
+
+  types = lib.mapAttrs (
+    id: browser:
+    let
+      specs = specsOf id;
+    in
+    lib.types.submodule {
+      imports = [
+        ./options.nix
+        (lib.modules.importApply (../. + "/${browser.engine}") {
+          inherit id specs;
+        })
+      ];
+      _module.args = {
+        inherit
+          browser
+          catalog
+          extensionIndex
+          id
+          pkgs
+          sources
+          specs
+          ;
+        unsafe = lib.mkDefault false;
+        defaultPackage =
+          if browser.linuxOnly && !isLinux then null else browser.package { inherit pkgs sources; };
+      };
+    }
+  ) browsers;
 in
 {
   imports = [ ./catalog.nix ];
 
   options.programs.nixium = lib.mapAttrs (
     id: browser:
-    let
-      specs = specsOf id;
-    in
     lib.mkOption {
-      type = lib.types.submodule {
-        imports = [
-          ./options.nix
-          (lib.modules.importApply (../. + "/${browser.engine}") { inherit id specs; })
-        ];
-        _module.args = {
-          inherit
-            browser
-            catalog
-            extensionIndex
-            id
-            pkgs
-            sources
-            specs
-            ;
-          unsafe = lib.mkDefault false;
-          defaultPackage =
-            if browser.linuxOnly && !isLinux then null else browser.package { inherit pkgs sources; };
-        };
-      };
+      type = if browser.base == id then types.${id} else hideRepeated types.${browser.base} types.${id};
       default = { };
-      # A manual would list nearly the same options again
-      visible = if browser.variantOf == null then true else "shallow";
       description =
         "${browser.name}."
-        + lib.optionalString (browser.variantOf != null) (
-          " It has nearly the same options as `programs.nixium.${browser.variantOf}`."
+        + lib.optionalString (browser.base != id) (
+          " Only lists what is different from `programs.nixium.${browser.base}`, most options of which"
+          + " work here too."
         );
     }
-  ) (import ../../browsers { inherit lib; });
+  ) browsers;
 }

@@ -2,82 +2,72 @@
 { checks, lib }:
 let
   inherit (checks.evaluateWith { } { }) options;
-  names = map (option: option.loc) (
-    lib.filter (option: option.visible && !option.internal) (lib.optionAttrSetToDocList options)
+  listed = lib.listToAttrs (
+    map (option: lib.nameValuePair (lib.showOption (lib.drop 2 option.loc)) null) (
+      lib.filter (option: option.visible && !option.internal) (lib.optionAttrSetToDocList options)
+    )
   );
-  listed = path: lib.filter (loc: lib.take (lib.length path) loc == path) names;
-  below = path: lib.length (lib.filter (loc: lib.length loc > lib.length path) (listed path));
-  nixium =
-    path:
-    [
-      "programs"
-      "nixium"
-    ]
-    ++ path;
+  isListed = lib.flip lib.hasAttr listed;
 
-  fails = settings: !(builtins.tryEval (builtins.toJSON (get (checks.evaluate settings)))).success;
-  get = config: {
-    inherit (config.firefox-beta) allPolicies;
-    helium = config.helium.profileSettings;
-  };
+  accepts =
+    browser: settings:
+    (builtins.tryEval (
+      lib.deepSeq (
+        let
+          config = (checks.evaluate { ${browser} = settings; }).${browser};
+        in
+        [
+          config.allPolicies
+          config.preferences
+          config.profileSettings
+        ]
+      ) true
+    )).success;
 in
 checks.compare {
-  "variants and profiles are single entries" = {
-    expr =
-      map
-        (path: {
-          listed = lib.elem (nixium path) names;
-          below = below (nixium path);
-        })
-        [
-          [ "brave-origin" ]
-          [ "firefox-nightly" ]
-          [
-            "helium"
-            "profileSettings"
-          ]
-          [
-            "firefox"
-            "profileSettings"
-          ]
-        ];
-    expected = lib.replicate 4 {
-      listed = true;
-      below = 0;
-    };
+  "what is the same is listed once" = {
+    expr = lib.filter isListed [
+      "chromium.policies.SyncDisabled"
+      "helium.policies.SyncDisabled"
+      "firefox.policies.DisableTelemetry"
+      "firefox-beta.policies.DisableTelemetry"
+      "zen.policies.DisableTelemetry"
+    ];
+    expected = [
+      "chromium.policies.SyncDisabled"
+      "firefox.policies.DisableTelemetry"
+    ];
   };
-  "the others list their options" = {
-    expr = lib.all (path: below (nixium path) > 100) [
-      [ "brave" ]
-      [
-        "firefox"
-        "policies"
-      ]
-      [
-        "helium"
-        "preferences"
-      ]
+  "what is different is listed" = {
+    expr = lib.all isListed [
+      "brave.policies.BraveRewardsDisabled"
+      "firefox-nightly.policies.CompressionDictionaryTransportEnabled"
+      "helium.enable"
+      "zen.workspaces"
     ];
     expected = true;
   };
+  "a profile is one entry" = {
+    expr = lib.filter (lib.hasInfix ".profileSettings") (lib.attrNames listed);
+    expected = [
+      "chromium.profileSettings"
+      "firefox.profileSettings"
+    ];
+  };
   "options that are not listed" = {
     expr = {
-      policy =
-        (checks.evaluate { firefox-beta.policies.DisableTelemetry = true; })
-        .firefox-beta.allPolicies.DisableTelemetry;
-      profile =
-        (checks.evaluate { helium.profileSettings.Work.doNotTrack = true; })
-        .helium.profileSettings.Work.doNotTrack;
-      wrongPolicy = fails { firefox-beta.policies.DisableTelemetry = "yes"; };
-      unknownPolicy = fails { firefox-beta.policies.DisableTelemetri = true; };
-      unknownInProfile = fails { helium.profileSettings.Work.doNotTrak = true; };
+      policy = accepts "helium" { policies.SyncDisabled = true; };
+      wrongPolicy = accepts "helium" { policies.SyncDisabled = "yes"; };
+      unknownPolicy = accepts "helium" { policies.SyncDisable = true; };
+      profile = accepts "helium" { profileSettings.Work.doNotTrack = true; };
+      unknownInProfile = accepts "helium" { profileSettings.Work.doNotTrak = true; };
     };
     expected = {
       policy = true;
+      wrongPolicy = false;
+      unknownPolicy = false;
       profile = true;
-      wrongPolicy = true;
-      unknownPolicy = true;
-      unknownInProfile = true;
+      unknownInProfile = false;
     };
   };
 }

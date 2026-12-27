@@ -1,6 +1,6 @@
 {
   name = "Brave Origin";
-  variantOf = "brave";
+  base = "brave";
   package = { pkgs, ... }: pkgs.brave-origin;
   source = { package, ... }: { brave = package.version; };
   linuxDir = "BraveSoftware/Brave-Origin";
