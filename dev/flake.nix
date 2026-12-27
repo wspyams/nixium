@@ -72,6 +72,19 @@
         // {
           extensions = pkgs.linkFarm "extensions" extensions;
 
+          # What the binary cache has. The others are in the one of NixOS, or have a license that does
+          # not let us publish them
+          browserPackages = pkgs.linkFarm "browser-packages" (
+            lib.mapAttrs (_: browser: browser.package arguments) (
+              lib.getAttrs [
+                "floorp"
+                "helium"
+                "waterfox"
+                "zen"
+              ] (import ../browsers { inherit lib; })
+            )
+          );
+
           # All that `generator` can do, such as for the catalog: `nix run ./dev#catalog -- --help`
           catalog = pkgs.callPackage ../generator/package.nix { };
 
@@ -96,23 +109,6 @@
             text = lib.readFile ./ci/compare.sh;
           };
         }
-      );
-
-      # The browser packages themselves, without the test scripts, for the binary cache
-      browserPackages = callFor "x86_64-linux" (
-        {
-          pkgs,
-          withoutFlakes,
-          lib,
-          ...
-        }:
-        let
-          arguments = {
-            inherit pkgs;
-            inherit (withoutFlakes) sources;
-          };
-        in
-        lib.mapAttrs (_: browser: browser.package arguments) (import ../browsers { inherit lib; })
       );
 
       jobs =
