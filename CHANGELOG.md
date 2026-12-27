@@ -1,5 +1,3 @@
-# Changelog
-
 ## Unreleased
 
 - #3: added user scripts for Violentmonkey and styles for Stylus
