@@ -57,6 +57,8 @@ Add the input to your `flake.nix`:
 }
 ```
 
+This follows `main`. To stay at a [version](CHANGELOG.md), add it to the URL, such as `github:wspyams/nixium/v0.1.0`.
+
 Save the example above as `browser.nix`. Then import it with the module of your system, which needs `inputs` in its `specialArgs`:
 
 <details open>

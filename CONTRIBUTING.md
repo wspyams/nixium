@@ -52,6 +52,24 @@ To also give an extension settings, write a file for it in [`extensions`](extens
 
 `nix build ./dev#extensions --keep-going` tries all of them.
 
+## Changelog and versions
+
+A pull request that changes something for users adds a line under "Unreleased" in [`CHANGELOG.md`](CHANGELOG.md). Updates of browsers and extensions need none, a release lists their pull requests by itself.
+
+Versions are `0.<minor>.<patch>` until the options are stable:
+
+- **minor:** new features, and whatever can break a configuration that worked. Start the line of the latter with **Breaking:** and say what to change.
+- **patch:** only fixes and updates.
+
+The unsafe modules are alpha and can change in any version.
+
+To release, a maintainer merges a pull request that gives "Unreleased" the version and date, such as `## 0.2.0 - 2027-01-31`, with an empty "Unreleased" above it. A tag on that commit then makes the release:
+
+```sh
+git tag v0.2.0 <commit>
+git push origin v0.2.0
+```
+
 ## Commits and pull requests
 
 - Keep each commit to one purpose, with a short message that starts with the part it changes, such as `modules: support nix-darwin`.
