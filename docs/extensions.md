@@ -1,6 +1,8 @@
 # Extensions
 
 - [Settings](#settings)
+- [User scripts](#user-scripts)
+- [User styles (alpha)](#user-styles-alpha)
 - [Secrets](#secrets)
 - [A fixed version](#a-fixed-version)
 - [Options for another extension](#options-for-another-extension)
@@ -31,6 +33,51 @@
 - What has no `settings` can have `storage.sync` and `storage.local`. To see the names and values, open the extension's options, press F12 and run `await chrome.storage.sync.get()` in the console, or the same with `local`.
 
 The data from before the first change stays in `nixium-backup`, in the directory of the browser. For Firefox, it is in the profile and has each changed value. To restore those, remove the declaration and pass what the file contains to `chrome.storage.local.set()` in that console, or to the same with `sync`.
+
+## User scripts
+
+```nix
+{
+  programs.nixium.helium = {
+    enable = true;
+    extensions.violentmonkey = {
+      enable = true;
+      scripts.example.source = ./example.user.js;
+      # Each `@require` of the scripts
+      libraries."https://code.jquery.com/jquery-3.7.1.min.js" = ./jquery.js;
+    };
+  };
+}
+```
+
+A script is stored under a number made from its name, so with another name it loses the values that it had stored. Set `id` to keep the number.
+
+## User styles (alpha)
+
+```nix
+{
+  programs.nixium.helium = {
+    enable = true;
+    extensions.stylus = {
+      enable = true;
+      styles = {
+        github = {
+          source = ./github.user.less;
+          variables.accentColor = "mauve";
+        };
+        "No underlines".sections = [
+          {
+            code = "a { text-decoration: none; }";
+            domains = [ "example.org" ];
+          }
+        ];
+      };
+    };
+  };
+}
+```
+
+This needs the [unsafe modules](#indexeddb-alpha). A style with `source` only shows once Stylus has downloaded and compiled it, at its next search for updates.
 
 ## Secrets
 

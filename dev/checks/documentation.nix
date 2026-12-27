@@ -37,6 +37,20 @@ let
       "./work.css"
     ] (_: "${../../LICENSE}")
     // {
+      "./example.user.js" = builtins.toFile "example.user.js" ''
+        // ==UserScript==
+        // @name Example
+        // @require https://code.jquery.com/jquery-3.7.1.min.js
+        // ==/UserScript==
+      '';
+      "./github.user.less" = builtins.toFile "github.user.less" ''
+        /* ==UserStyle==
+        @name Example
+        @updateURL https://example.org/github.user.less
+        @var select accentColor "Accent" ["blue:Blue*", "mauve:Mauve"]
+        ==/UserStyle== */
+      '';
+      "./jquery.js" = "${../../LICENSE}";
       "./librezam.nix" = "${./options/definitions}/example.nix";
       librezam = "example";
     };

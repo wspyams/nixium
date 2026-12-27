@@ -11,6 +11,7 @@
 let
   inherit (lib) mkOption types;
   inherit (import ./settings.nix { inherit lib json; }) mkSettings;
+  allContents = import ./contents { inherit lib; };
 
   describe =
     name: id:
@@ -62,8 +63,17 @@ let
       { storage = lib.recursiveUpdate known.fixed { ${known.storage} = values; }; };
 
   named =
-    known:
+    name: known:
     { config, options, ... }:
+    let
+      contents = lib.filterAttrs (_: contents: lib.elem contents.storage areas) (
+        lib.intersectAttrs { ${name} = null; } allContents
+      );
+      contentOptions = lib.concatMapAttrs (_: contents: contents.options) contents;
+      stored = lib.mapAttrsToList (_: contents: {
+        ${contents.storage} = contents.toStorage config;
+      }) contents;
+    in
     {
       imports = [ extension ] ++ lib.optionals (!isWritten known) byId;
       options = {
@@ -80,17 +90,21 @@ let
         settings = mkSettings (lib.importJSON known.data).settings (
           "Settings of ${known.name}." + lib.optionalString (known.note != null) " ${known.note}"
         );
-      };
+      }
+      // contentOptions;
       # With their own priorities, so that an entry by ID with another value is a conflict
       config.addedToEntryOfId = [
         (lib.mapAttrs (_: option: lib.mkOverride option.highestPrio option.value) (
-          removeAttrs options [
-            "_module"
-            "addedToEntryOfId"
-            "enable"
-            "settings"
-            "storage"
-          ]
+          removeAttrs options (
+            [
+              "_module"
+              "addedToEntryOfId"
+              "enable"
+              "settings"
+              "storage"
+            ]
+            ++ lib.attrNames contentOptions
+          )
         ))
         (
           if isWritten known then
@@ -98,7 +112,8 @@ let
           else
             { storage = lib.filterAttrs (_: values: values != null) config.storage; }
         )
-      ];
+      ]
+      ++ map (storage: { storage = lib.filterAttrs (_: values: values != { }) storage; }) stored;
     };
 
   unavailable = mkOption {
@@ -115,7 +130,7 @@ let
         name: known:
         if isAvailable known then
           mkOption {
-            type = types.submodule (named known);
+            type = types.submodule (named name known);
             # A manual would list all settings again for every browser
             visible = "shallow";
             description =
