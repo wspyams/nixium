@@ -33,5 +33,4 @@ jobs:
             echo "::error::CHANGELOG.md has nothing for ${TAG#v}"
             exit 1
           fi
-      # The list of pull requests that this adds also has the updates of browsers and extensions
-      - run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
+      - run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
