@@ -200,6 +200,10 @@ jobs:
         with:
           name: nixium
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      - name: Build the browser packages
+          skipPush: true # it would also push the downloads that the packages are made from
+      - name: Build and push the browser packages
         if: env.CACHIX_AUTH_TOKEN != ''
-        run: nix build --no-link --print-build-logs --keep-going --max-jobs 2 ./dev#browserPackages
+        shell: bash # with `pipefail`, which the default does not have
+        run: |
+          nix build --no-link --print-out-paths --print-build-logs --max-jobs 2 ./dev#browserPackages |
+            cachix push nixium
