@@ -52,15 +52,6 @@ To also give an extension settings, write a file for it in [`extensions`](extens
 
 `nix build ./dev#extensions --keep-going` tries all of them.
 
-## Binary cache
-
-The `cache` job of `check.yml` publishes the browser packages of `main` to the public Cachix cache `nixium`. To set it up once:
-
-1. Create a public cache named `nixium` on [Cachix](https://app.cachix.org/), with signing managed by Cachix.
-2. Generate a per-cache write token in its settings and add it to the repository secrets as `CACHIX_AUTH_TOKEN`.
-
-The free plan holds 5 GB and evicts the least recently used paths, so the job pushes only `main` builds of `./dev#browserPackages`.
-
 ## Commits and pull requests
 
 - Keep each commit to one purpose, with a short message that starts with the part it changes, such as `modules: support nix-darwin`.
