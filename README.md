@@ -162,8 +162,6 @@ Helium, Zen, Waterfox and Floorp for `x86_64-linux` are in a binary cache:
 }
 ```
 
-Switch to this configuration once before you add a browser, because Nix only uses the cache afterwards. With Home Manager alone, you also have to be in `trusted-users`. The cache only has builds with nixium's own nixpkgs, so `inputs.nixium.inputs.nixpkgs.follows` can miss it.
-
 ## License
 
 [MIT](LICENSE), with parts of others in [NOTICE](NOTICE). Not affiliated with any browsers supported.
