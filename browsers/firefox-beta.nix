@@ -1,5 +1,6 @@
 {
   name = "Firefox Beta";
+  variantOf = "firefox";
   engine = "firefox";
   package =
     arguments:

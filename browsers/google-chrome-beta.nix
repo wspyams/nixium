@@ -1,5 +1,6 @@
 {
   name = "Google Chrome Beta";
+  variantOf = "google-chrome";
   package =
     { pkgs, sources }:
     pkgs.callPackage "${sources.browser-previews}/google-chrome" { channel = "beta"; };

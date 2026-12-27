@@ -1,5 +1,7 @@
 ## Unversioned
 
+- Minor: Halved the options that manuals and searches list, without removing any. (#10)
+
 ## 0.2.0
 
 - Minor: Added user scripts for Violentmonkey and styles for Stylus. (#3)

@@ -56,7 +56,13 @@ in
         };
       };
       default = { };
-      description = "${browser.name}.";
+      # A manual would list nearly the same options again
+      visible = if browser.variantOf == null then true else "shallow";
+      description =
+        "${browser.name}."
+        + lib.optionalString (browser.variantOf != null) (
+          " It has nearly the same options as `programs.nixium.${browser.variantOf}`."
+        );
     }
   ) (import ../../browsers { inherit lib; });
 }
