@@ -1,6 +1,17 @@
 {
   description = "Checks of nixium, apart so that its users do not get these inputs";
 
+  nixConfig = {
+    extra-substituters = [
+      "https://nixium.cachix.org"
+      "https://nix-community.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "nixium.cachix.org-1:4oUyDNpsp/YOKD5qrHs+UuNLRyhgeL4rebshFmhZVlE="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
@@ -85,6 +96,23 @@
             text = lib.readFile ./ci/compare.sh;
           };
         }
+      );
+
+      # The browser packages themselves, without the test scripts, for the binary cache
+      browserPackages = callFor "x86_64-linux" (
+        {
+          pkgs,
+          withoutFlakes,
+          lib,
+          ...
+        }:
+        let
+          arguments = {
+            inherit pkgs;
+            inherit (withoutFlakes) sources;
+          };
+        in
+        lib.mapAttrs (_: browser: browser.package arguments) (import ../browsers { inherit lib; })
       );
 
       jobs =

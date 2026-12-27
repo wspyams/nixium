@@ -145,6 +145,10 @@ in
 
 Fully quit the browser and start it again to load your settings.
 
+### Binary cache
+
+Browser builds from `main` are published to the public Cachix cache `nixium`. The flake trusts it and [nix-community.cachix.org](https://nix-community.cachix.org) through `nixConfig`; accept the flake configuration (`--accept-flake-config`, or be a trusted Nix user) to use them. Without flakes, run `nix run nixpkgs#cachix -- use nixium` to add the cache to `nix.conf`
+
 ## License
 
 [MIT](LICENSE), with parts of others in [NOTICE](NOTICE). Not affiliated with any browsers supported.
