@@ -1,5 +1,7 @@
 ## Unversioned
 
+## 0.2.0
+
 - Minor: Added user scripts for Violentmonkey and styles for Stylus. (#3)
 - Bugfix: Fixed the binary cache. (#5)
 
