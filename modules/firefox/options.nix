@@ -153,6 +153,8 @@ in
 
     profileSettings = mkOption {
       type = types.attrsOf (types.submodule profile);
+      # A manual would list the preferences twice
+      visible = "shallow";
       default = { };
       example = {
         work.startup = "home";
