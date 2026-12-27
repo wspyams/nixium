@@ -1,48 +1,48 @@
-## Unreleased
+## Unversioned
 
-- #3: added user scripts for Violentmonkey and styles for Stylus
-- #5: fixed the binary cache
+- Minor: Added user scripts for Violentmonkey and styles for Stylus. (#3)
+- Bugfix: Fixed the binary cache. (#5)
 
-## 0.1.0 - 2026-12-27
+## 0.1.0
 
-- d34363e: added Chromium and ungoogled-chromium
-- 1638486: added Google Chrome
-- 61e3c76: added Brave, Edge and Vivaldi
-- a05b062: added Helium
-- 573be4c: added options for policies and preferences
-- 4925ad1: added short options for common settings
-- 5a63991: added support for NixOS
-- 187d209: added support for Home Manager and hjem
-- f2190c5: added support for nix-darwin
-- d73b838: added the flake and an entry point without flakes
-- e3e24ef: added extensions at a fixed version
-- 6014d30: added presets for AI, telemetry and web3
-- 0970b10: added preferences of a single profile
-- 75f9e39: fixed extensions from the web store in Helium
-- eea73ff: added the storage of extensions
-- c99ad31: added Firefox and LibreWolf
-- c7bba23: added the IndexedDB of extensions (unsafe modules)
-- 3feadd3: added Zen
-- f7fbc14: added the storage of extensions in Firefox
-- 7a67fc8: added the localStorage of websites (unsafe modules)
-- 60fcab5: added the localStorage of websites in Firefox
-- 368e2a0: added bookmarks
-- 402de7a: added search engines
-- ee3f431: added secrets from files
-- f775642: added style sheets for Firefox
-- ce6c005: added containers
-- 7fe7dbf: added extensions by name
-- f925a6e: added settings of popular extensions
-- 6095dbc: added settings of BetterTTV
-- 58337b4: added extensions from packages in ungoogled-chromium
-- 36f978f: added the Chrome Web Store in ungoogled-chromium
-- 680ec64: added which websites may keep cookies
-- f153dac: added cookies of websites
-- 1587a18: added the IndexedDB of websites
-- 34b157b: added workspaces, mods and keyboard shortcuts of Zen
-- 3962b05: added Waterfox
-- 4108779: added Floorp
-- f02cc57: added mods from the store of Zen
-- 440ad8a: added Firefox Beta and Nightly
-- #1: added a binary cache
-- #2: updated SingleFile to 1.49.0
+- Major: Added Chromium and ungoogled-chromium. (d34363e)
+- Major: Added support for NixOS. (5a63991)
+- Major: Added support for Home Manager and hjem. (187d209)
+- Major: Added support for nix-darwin. (f2190c5)
+- Major: Added Firefox and LibreWolf. (c99ad31)
+- Major: Added extensions by name. (7fe7dbf)
+- Minor: Added Google Chrome. (1638486)
+- Minor: Added Brave, Edge and Vivaldi. (61e3c76)
+- Minor: Added Helium. (a05b062)
+- Minor: Added options for policies and preferences. (573be4c)
+- Minor: Added short options for common settings. (4925ad1)
+- Minor: Added the flake and an entry point without flakes. (d73b838)
+- Minor: Added extensions at a fixed version. (e3e24ef)
+- Minor: Added presets for AI, telemetry and web3. (6014d30)
+- Minor: Added preferences of a single profile. (0970b10)
+- Minor: Added the storage of extensions. (eea73ff)
+- Minor: Added the IndexedDB of extensions (unsafe modules). (c7bba23)
+- Minor: Added Zen. (3feadd3)
+- Minor: Added the storage of extensions in Firefox. (f7fbc14)
+- Minor: Added the localStorage of websites (unsafe modules). (7a67fc8)
+- Minor: Added the localStorage of websites in Firefox. (60fcab5)
+- Minor: Added bookmarks. (368e2a0)
+- Minor: Added search engines. (402de7a)
+- Minor: Added secrets from files. (ee3f431)
+- Minor: Added style sheets for Firefox. (f775642)
+- Minor: Added containers. (ce6c005)
+- Minor: Added settings of popular extensions. (f925a6e)
+- Minor: Added settings of BetterTTV. (6095dbc)
+- Minor: Added extensions from packages in ungoogled-chromium. (58337b4)
+- Minor: Added the Chrome Web Store in ungoogled-chromium. (36f978f)
+- Minor: Added which websites may keep cookies. (680ec64)
+- Minor: Added cookies of websites. (f153dac)
+- Minor: Added the IndexedDB of websites. (1587a18)
+- Minor: Added workspaces, mods and keyboard shortcuts of Zen. (34b157b)
+- Minor: Added Waterfox. (3962b05)
+- Minor: Added Floorp. (4108779)
+- Minor: Added mods from the store of Zen. (f02cc57)
+- Minor: Added Firefox Beta and Nightly. (440ad8a)
+- Minor: Added a binary cache. (#1)
+- Minor: Updated SingleFile to 1.49.0. (#2)
+- Bugfix: Fixed extensions from the web store in Helium. (75f9e39)
