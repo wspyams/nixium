@@ -24,6 +24,7 @@ else
     presets = call ./options/presets.nix;
     firefox = call ./options/firefox.nix;
     extensions = call ./options/extensions.nix;
+    contents = call ./options/contents.nix;
 
     # What happens when a browser based on Chromium starts
     launcher = call ./chromium/launcher.nix;
