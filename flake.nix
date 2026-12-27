@@ -68,13 +68,20 @@
         let
           generator = pkgs.callPackage ./generator/package.nix { };
           command =
-            arguments:
-            pkgs.writeShellScriptBin "nixium-generate" ''
-              exec ${lib.getExe generator} ${arguments} "$@"
-            '';
+            description: arguments:
+            lib.addMetaAttrs
+              {
+                inherit description;
+                license = lib.licenses.mit;
+              }
+              (
+                pkgs.writeShellScriptBin "nixium-generate" ''
+                  exec ${lib.getExe generator} ${arguments} "$@"
+                ''
+              );
         in
         {
-          extension = command "extensions";
+          extension = command "Write the options for the settings of an extension" "extensions";
         }
         // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
           generate =
@@ -89,7 +96,7 @@
               };
               browsers = import ./browsers { inherit lib; };
             in
-            command "browsers ${
+            command "Write the options of the browsers from their source" "browsers ${
               pkgs.writers.writeJSON "sources.json" (
                 lib.mapAttrs (
                   _: browser: browser.source (arguments // { package = browser.package arguments; })
