@@ -1,8 +1,8 @@
 {
   "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
   "package": {
-    "sha256": "2608a6a658cead5ef3408dfc3214255b8df55695dfebab5ed39d04811469b3e0",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5443268/uaswitcher-1.4.120.xpi"
+    "sha256": "3ae655a14dd3f8b230d78e89008c2a0290abc25fac4f138dd49c6d27dcb79ce2",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5484994/uaswitcher-1.4.121.xpi"
   },
   "settings": {
     "random-enabled": {
@@ -16,5 +16,5 @@
       "type": "boolean"
     }
   },
-  "version": "1.4.120"
+  "version": "1.4.121"
 }
