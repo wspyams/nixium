@@ -1,8 +1,8 @@
 {
   "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
   "package": {
-    "sha256": "02ed3fdcfe02f42987afb9ec95a60d3cd3f65a55a24e9c0a6d1d6c72b660be6e",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5426742/7tv_new-1.12.1.xpi"
+    "sha256": "de7bbd90a8b93b48369c1209217ea1413d79a8a524b318ffc5df1f65cc486d9c",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5485068/7tv_new-1.12.2.xpi"
   },
   "settings": {
     "chat.emote_scale_factor": {
@@ -149,5 +149,5 @@
       ]
     }
   },
-  "version": "1.12.1"
+  "version": "1.12.2"
 }
