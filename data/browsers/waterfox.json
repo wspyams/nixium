@@ -1002,6 +1002,9 @@
     "privacy.clearOnShutdown_v2.cookiesAndStorage": {
       "type": "boolean"
     },
+    "privacy.clearOnShutdown_v2.formdata": {
+      "type": "boolean"
+    },
     "privacy.clearOnShutdown_v2.siteSettings": {
       "type": "boolean"
     },
