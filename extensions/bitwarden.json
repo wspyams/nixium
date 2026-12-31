@@ -1,8 +1,8 @@
 {
   "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
   "package": {
-    "sha256": "c14295d6e4f72220ad9123eb4ea79e081292c8573b7cb35aaa08febdbb843448",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5423211/bitwarden_password_manager-2026.11.2.xpi"
+    "sha256": "a0dd86d3aaac4ac187ca7a28d79b4afa07768a8a0ef5dc0c2be2dd26cbccada0",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5492877/bitwarden_password_manager-2026.11.3.xpi"
   },
   "settings": {
     "environment": {
@@ -40,5 +40,5 @@
       "type": "object"
     }
   },
-  "version": "2026.11.2"
+  "version": "2026.11.3"
 }
