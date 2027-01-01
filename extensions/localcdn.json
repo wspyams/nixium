@@ -1,8 +1,8 @@
 {
   "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
   "package": {
-    "sha256": "e5a1dd02166c487f0409cd09df8dddb04ab0e4aeb432eeae5330501c615e2dc8",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5189789/localcdn_fork_of_decentraleyes-2.6.87.xpi"
+    "sha256": "b4a901fc53087393f9a02608aa67a9f081560f7889763da24f35b93dbfedc83f",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5503960/localcdn_fork_of_decentraleyes-2.6.88.xpi"
   },
   "settings": {
     "allowedDomainsGoogleFonts": {
@@ -140,5 +140,5 @@
       ]
     }
   },
-  "version": "2.6.87"
+  "version": "2.6.88"
 }
