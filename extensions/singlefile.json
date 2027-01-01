@@ -1,8 +1,8 @@
 {
   "_comment": "This file was generated with nixium-generate. Do not edit it manually.",
   "package": {
-    "sha256": "ea98ef0acfddab03dac8ac69581f85911f4daae9ce664561b91fc8dad1293c81",
-    "url": "https://addons.mozilla.org/firefox/downloads/file/5490950/single_file-1.51.1.xpi"
+    "sha256": "1087a0dd3acf26650ccd1c66ec96625afa9843f76fb9e669690e745af3d1bfdb",
+    "url": "https://addons.mozilla.org/firefox/downloads/file/5498642/single_file-1.52.0.xpi"
   },
   "settings": {
     "animateInfobar": {
@@ -522,5 +522,5 @@
       "type": "boolean"
     }
   },
-  "version": "1.51.1"
+  "version": "1.52.0"
 }
